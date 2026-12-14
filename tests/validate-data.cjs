@@ -9,6 +9,7 @@ if (!(config.reward > 0)) fail('config.reward musí být kladné');
 if (!(config.path.end > config.path.start)) fail('config.path.end musí být za start');
 for (const k of ['scream', 'fakeFaint', 'faint']) if (!(config[k] > 0)) fail(`config.${k} musí být kladné`);
 if (!(config.otters >= 1)) fail('config.otters (počet vyder v kole) musí být alespoň 1');
+if (!(config.hitsToFaint >= 1)) fail('config.hitsToFaint musí být alespoň 1');
 if (!(config.spawn.interval > 0)) fail('spawn.interval musí být kladný');
 if (config.speed.max < config.speed.base) fail('speed.max nesmí být menší než base');
 
@@ -27,6 +28,8 @@ for (const p of parts) if (!new RegExp(`\\b${p.id}\\s*\\(\\)\\s*\\{`).test(parts
 const fixed = parts.filter((p) => p.fixed);
 if (fixed.length !== 1 || fixed[0].id !== 'bait') fail('musí existovat právě jedna pevná návnada (bait, fixed)');
 if (!(config.bait.x > config.path.start && config.bait.x < config.path.end)) fail('config.bait.x musí ležet na cestě');
+for (const p of parts.filter((x) => !x.fixed)) if (!(p.hits >= 1)) fail(`díl ${p.id}: chybí hits (>=1)`);
+if (parts.filter((x) => !x.fixed).reduce((n, p) => n + p.hits, 0) < config.hitsToFaint) fail('dílů pasti je dohromady méně než hitsToFaint');
 if (parts.filter((p) => !p.fixed).length < 1) fail('musí existovat alespoň jeden díl pasti k pokládání');
 
 console.log(bad ? `\n${bad} chyb v datech` : 'Data jsou v pořádku'); process.exit(bad ? 1 : 0);

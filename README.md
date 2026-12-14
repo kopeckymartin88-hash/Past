@@ -8,8 +8,10 @@ kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař…). Když 
 ## Pravidla pasti
 - Ovládání jen myší: vyber díl v liště dole, klikni na cestu. Pravé tlačítko díl smaže.
 - **Návnada je jedna, už nachystaná na cestě** (`data/config.json` → `bait.x`) – vydra se jí nemůže vyhnout.
-- Díly pasti (kovadlina, koule, pružina, sud) se pokládají **na cestičku**. Jejich rozložení je úplně jedno:
+- Díly pasti se pokládají **na cestičku**: kovadlina (padá a po dopadu jde rázová vlna), koule a sud (rozjedou se na vydru), pružina (vystřelí desku), záchytná síť (spadne na vydru) a nášlapná deska (spustí se šlápnutím, kopne kladivem). Jejich rozložení je úplně jedno:
   **past se vždycky spustí**, díly jsou jen představení.
+- Samotná návnada není past: bez dílů se při šlápnutí nic nestane.
+- **Vydra vydrží:** každý díl dá jeden úder a vydra omdlí až od 2 úderů (`hitsToFaint`). Při jednom úderu se na 1 s zastaví a jde dál. Úder se počítá až ve chvíli, kdy díl na vydru dopadne.
 - Díly jsou **jednorázové**: po spuštění se rozpadnou, návnada je hned zase nachystaná.
 - Helma vydru nechrání, je jen vzhled.
 

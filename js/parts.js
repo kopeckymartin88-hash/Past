@@ -1,7 +1,11 @@
 import * as THREE from '../vendor/three.module.js';
 
-// Díly pasti. Každý díl má userData.fire(t, ctx): animace t sekund po spuštění pasti.
-// ctx.dir = jednotkový vektor od dílu k návnadě. Poloha dílu nikdy nerozhoduje o tom, jestli past funguje.
+// Díly pasti. Každý díl má:
+//   userData.fire(t, ctx)  – animace t sekund po spuštění (opravdový pohyb: pád se zrychlením, kutálení, oblouk…)
+//   userData.impact(ctx)   – za kolik sekund po spuštění díl DOPADNE na vydru (v tu chvíli se počítá úder)
+//   userData.step          – nášlapná deska: spouští se sama šlápnutím, ne návnadou
+// ctx = { target (poloha vydry), dx, dz, dist (vzdálenost dílu od vydry), dir (jednotkový směr k vydře) }
+// Poloha dílu nikdy nerozhoduje o tom, jestli past funguje – jen za jak dlouho úder dorazí.
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
 const mk = (geo, m, x, y, z, parent) => {
   const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z);
@@ -10,6 +14,13 @@ const mk = (geo, m, x, y, z, parent) => {
 const clamp01 = (t) => Math.max(0, Math.min(1, t));
 const easeOut = (u) => 1 - (1 - u) * (1 - u);
 const baseOf = (g) => (g.userData.base ||= g.position.clone());
+const GRAV = 14;                       // „tíha“ ve hře (jednotek/s²)
+const wood = () => mat(0x7b5a3a);
+
+function gallows(g, h) {               // sloupky po stranách cesty a trám přes ni – vydra projde pod ním
+  for (const z of [-0.75, 0.75]) mk(new THREE.BoxGeometry(0.16, h, 0.16), wood(), 0, h / 2, z, g);
+  mk(new THREE.BoxGeometry(0.16, 0.16, 1.66), wood(), 0, h, 0, g);
+}
 
 export const BUILDERS = {
   bait() {
@@ -30,34 +41,55 @@ export const BUILDERS = {
     g.userData.reset = () => { plate.position.y = 0.05; fish.position.y = 0.32; fish.rotation.z = 0; };   // návnada je zase nachystaná
     return g;
   },
+
+  // Kotva: lano praskne, kotva padá se zrychlením (y = H − ½·g·t²), dopadne, odskočí a po zemi se rozběhne rázová vlna k vydře.
   anvil() {
-    const g = new THREE.Group(), wood = mat(0x7b5a3a);
-    for (const z of [-0.75, 0.75]) mk(new THREE.BoxGeometry(0.16, 3, 0.16), wood, 0, 1.5, z, g);   // sloupky po stranách cesty,
-    mk(new THREE.BoxGeometry(0.16, 0.16, 1.66), wood, 0, 3, 0, g);                                 // vydra projde pod trámem
+    const g = new THREE.Group();
+    gallows(g, 3);
     const rope = mk(new THREE.CylinderGeometry(0.02, 0.02, 0.8, 6), mat(0x444444), 0, 2.55, 0, g);
-    const a = new THREE.Group(); a.position.y = 2.0; a.rotation.y = Math.PI / 2; g.add(a);
+    const H = 2.0, Tf = Math.sqrt((2 * H) / GRAV), SPEED = 7;
+    const a = new THREE.Group(); a.position.y = H; a.rotation.y = Math.PI / 2; g.add(a);
     const iron = mat(0x607d8b, { metalness: 0.6, roughness: 0.4 });
     mk(new THREE.BoxGeometry(0.9, 0.3, 0.5), iron, 0, 0.15, 0, a);
     mk(new THREE.BoxGeometry(1.1, 0.26, 0.6), iron, 0, 0.43, 0, a);
     mk(new THREE.ConeGeometry(0.2, 0.5, 8), iron, 0.75, 0.43, 0, a).rotation.z = -Math.PI / 2;
-    g.userData.fire = (t) => {
-      rope.visible = t < 0.02;
-      a.position.y = t < 0.35 ? 2.0 * (1 - (t / 0.35) ** 2) : Math.abs(Math.sin((t - 0.35) * 13)) * 0.3 * Math.exp(-(t - 0.35) * 6);
+    const wave = new THREE.Mesh(new THREE.RingGeometry(0.93, 1, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+    wave.rotation.x = -Math.PI / 2; wave.position.y = 0.06; wave.visible = false; g.add(wave);
+    g.userData.impact = (c) => Tf + c.dist / SPEED;
+    g.userData.probe = () => a.position.y;               // pro testy: výška kotvy
+    g.userData.fire = (t, c) => {
+      rope.visible = t < 0.08;
+      if (t < Tf) { a.position.y = H - 0.5 * GRAV * t * t; a.rotation.z = Math.sin(t * 18) * 0.06 * (1 - t / Tf); }
+      else {
+        const tb = t - Tf, k = Math.exp(-tb * 12);
+        a.position.y = Math.abs(Math.sin(tb * 11)) * 0.3 * Math.exp(-tb * 5.5); a.rotation.z = 0;
+        a.scale.set(1 + 0.15 * k, 1 - 0.22 * k, 1);
+        const r = SPEED * tb, R = c.dist + 1.2;
+        wave.visible = r < R; wave.scale.setScalar(Math.max(0.01, r)); wave.material.opacity = Math.max(0, 0.85 * (1 - r / R));
+      }
     };
     return g;
   },
+
+  // Koule: rozjede se k vydře se zrychlením, narazí do ní a odskočí.
   ball() {
-    const g = new THREE.Group(); g.position.y = 0;
+    const g = new THREE.Group();
     const b = new THREE.Group(); b.position.y = 0.45; g.add(b);
     mk(new THREE.SphereGeometry(0.45, 24, 16), mat(0xe53935), 0, 0, 0, b);
     mk(new THREE.TorusGeometry(0.45, 0.06, 8, 32), mat(0xffffff), 0, 0, 0, b);
-    g.userData.fire = (t, ctx) => {
-      const base = baseOf(g), s = 2.6 * easeOut(clamp01(t / 1.1)), d = ctx.dir;
+    const A = 7, stop = (c) => Math.max(c.dist - 0.8, 0.01);
+    g.userData.impact = (c) => Math.sqrt((2 * stop(c)) / A);
+    g.userData.fire = (t, c) => {
+      const base = baseOf(g), S = stop(c), T = Math.sqrt((2 * S) / A), d = c.dir;
+      const s = t < T ? 0.5 * A * t * t : S - 0.5 * (1 - Math.exp(-(t - T) * 5));            // po nárazu odskočí zpět
       g.position.set(base.x + d.x * s, base.y, base.z + d.z * s);
+      b.position.y = 0.45 + (t > T ? Math.abs(Math.sin((t - T) * 10)) * 0.4 * Math.exp(-(t - T) * 5) : 0);
       b.quaternion.setFromAxisAngle(new THREE.Vector3(d.z, 0, -d.x), s / 0.45);
     };
     return g;
   },
+
+  // Pružina: stlačí se, svrchní deska vystřelí obloukem k vydře a trefí ji.
   spring() {
     const g = new THREE.Group();
     mk(new THREE.CylinderGeometry(0.5, 0.55, 0.12, 20), mat(0x546e7a), 0, 0.06, 0, g);
@@ -66,23 +98,72 @@ export const BUILDERS = {
     const top = new THREE.Group(); top.position.y = 0.9; g.add(top);
     mk(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 20), mat(0xfdd835), 0, 0, 0, top);
     mk(new THREE.OctahedronGeometry(0.22), mat(0xffee58), 0, 0.25, 0, top);
-    g.userData.fire = (t) => {
-      const u = clamp01(t / 1.0);
-      top.position.y = 0.9 + 2.8 * Math.sin(u * Math.PI); top.rotation.y = u * 9;
-      coil.scale.y = 1 + 0.6 * Math.sin(u * Math.PI);
+    const Tw = 0.3, flight = (c) => 0.55 + 0.04 * c.dist;
+    g.userData.impact = (c) => Tw + flight(c);
+    g.userData.fire = (t, c) => {
+      if (t < Tw) { coil.scale.y = 1 - 0.35 * Math.sin((t / Tw) * Math.PI / 2); top.position.y = 0.9 - 0.3 * Math.sin((t / Tw) * Math.PI / 2) * 0.35; return; }
+      const tf = t - Tw, F = flight(c), u = clamp01(tf / F);
+      coil.scale.y = 1 + 0.5 * Math.exp(-tf * 6) * Math.cos(tf * 25);
+      top.rotation.y = tf * 9;
+      if (u < 1) top.position.set(c.dx * u, 0.9 + 0.9 * u + 12 * u * (1 - u) * 0.25 * 3, c.dz * u);
+      else { const tb = tf - F; top.position.set(c.dx, Math.max(0.15, 1.8 - 6 * tb * tb), c.dz); }   // po zásahu spadne
     };
     return g;
   },
+
+  // Sud: převrátí se na bok a rozkutálí se k vydře.
   barrel() {
-    const g = new THREE.Group(), pivot = new THREE.Group(); g.add(pivot);
-    const b = new THREE.Group(); b.position.y = 0.45; pivot.add(b);
+    const g = new THREE.Group();
+    const b = new THREE.Group(); b.position.y = 0.45; g.add(b);
     mk(new THREE.CylinderGeometry(0.38, 0.38, 0.9, 20), mat(0x8d6e63), 0, 0, 0, b);
     for (const y of [-0.28, 0.28]) { const t = mk(new THREE.TorusGeometry(0.385, 0.03, 6, 24), mat(0x37474f), 0, y, 0, b); t.rotation.x = Math.PI / 2; }
-    g.userData.fire = (t, ctx) => {
-      const base = baseOf(g), u = clamp01(t / 0.6), d = ctx.dir, slide = 0.9 * easeOut(clamp01(t / 1.0));
-      g.position.set(base.x + d.x * slide, base.y, base.z + d.z * slide);
-      b.quaternion.setFromAxisAngle(new THREE.Vector3(d.z, 0, -d.x), (Math.PI / 2) * easeOut(u));
-      b.position.y = 0.45 - 0.07 * u + (t > 0.6 ? Math.abs(Math.sin((t - 0.6) * 12)) * 0.12 * Math.exp(-(t - 0.6) * 5) : 0);
+    const A = 5, TIP = 0.4, stop = (c) => Math.max(c.dist - 0.8, 0.01);
+    g.userData.impact = (c) => TIP + Math.sqrt((2 * stop(c)) / A);
+    g.userData.fire = (t, c) => {
+      const base = baseOf(g), S = stop(c), T = Math.sqrt((2 * S) / A), d = c.dir;
+      const tr = Math.max(0, t - TIP), s = tr < T ? 0.5 * A * tr * tr : S - 0.3 * (1 - Math.exp(-(tr - T) * 5));
+      g.position.set(base.x + d.x * s, base.y, base.z + d.z * s);
+      const tip = new THREE.Quaternion().setFromAxisAngle(d, (Math.PI / 2) * easeOut(clamp01(t / TIP)));
+      const roll = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(d.z, 0, -d.x), s / 0.38);
+      b.quaternion.copy(roll).multiply(tip);
+      b.position.y = 0.45 - 0.07 * clamp01(t / TIP);
+    };
+    return g;
+  },
+
+  // Nášlapná deska: spouští se sama, když na ni vydra stoupne. Zahoupne kladivem a vydru kopne.
+  plate() {
+    const g = new THREE.Group();
+    const board = mk(new THREE.BoxGeometry(1.0, 0.1, 0.9), mat(0xa1887f), 0, 0.05, 0, g);
+    for (const x of [-0.25, 0, 0.25]) mk(new THREE.BoxGeometry(0.03, 0.02, 0.9), mat(0x5d4037), x, 0.11, 0, g);
+    mk(new THREE.BoxGeometry(0.25, 0.6, 0.25), wood(), 0, 0.3, 1.0, g);                        // sloupek s kladivem u okraje cesty
+    const pivot = new THREE.Group(); pivot.position.set(0, 0.45, 1.0); pivot.rotation.x = 1.3; g.add(pivot);
+    mk(new THREE.BoxGeometry(0.12, 0.12, 1.2), wood(), 0, 0, -0.6, pivot);
+    mk(new THREE.BoxGeometry(0.4, 0.34, 0.34), mat(0x546e7a, { metalness: 0.4 }), 0, 0, -1.25, pivot);
+    g.userData.step = true;
+    g.userData.impact = () => 0.18;
+    g.userData.fire = (t) => {
+      board.position.y = 0.05 - 0.04 * clamp01(t * 10);
+      pivot.rotation.x = t < 0.18 ? 1.3 * (1 - (t / 0.18) ** 2) : Math.abs(Math.sin((t - 0.18) * 9)) * 0.5 * Math.exp(-(t - 0.18) * 5);
+    };
+    return g;
+  },
+
+  // Záchytná síť: sbalená na trámu, po spuštění se rozvine a spadne na vydru.
+  net() {
+    const g = new THREE.Group();
+    gallows(g, 2.8);
+    const bundle = mk(new THREE.BoxGeometry(0.3, 0.12, 1.5), mat(0xeeeeee), 0, 2.72, 0, g);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.9 }));
+    dome.position.y = 2.7; dome.visible = false; g.add(dome);
+    const T0 = 0.2, flight = (c) => 0.6 + 0.03 * c.dist;
+    g.userData.impact = (c) => T0 + flight(c);
+    g.userData.fire = (t, c) => {
+      bundle.visible = t < T0; dome.visible = t >= T0;
+      const F = flight(c), u = clamp01((t - T0) / F), s = 0.25 + 0.75 * easeOut(u), land = Math.max(0, t - T0 - F);
+      dome.position.set(c.dx * u, 2.7 * (1 - u) + 1.4 * Math.sin(u * Math.PI), c.dz * u);
+      dome.scale.set(s * (1 + 0.06 * Math.sin(land * 14) * Math.exp(-land * 4)), 2.0 * s, s);
+      dome.rotation.y = t * 2;
     };
     return g;
   },

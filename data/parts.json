@@ -1,33 +1,52 @@
 [
   {
-    "id": "bait",
-    "name": "Návnada",
-    "icon": "🐟",
-    "fixed": true,
-    "desc": "Spouštěč pasti. Je už nachystaná na cestě, vydra se jí nevyhne."
-  },
-  {
     "id": "anvil",
     "name": "Kovadlina",
     "icon": "⚓",
-    "desc": "Spadne a bouchne. Pokládá se na cestu."
+    "desc": "Spadne a bouchne. Pokládá se na cestu.",
+    "hits": 1
   },
   {
     "id": "ball",
     "name": "Koule",
     "icon": "🔴",
-    "desc": "Rozkutálí se. Pokládá se na cestu."
+    "desc": "Rozkutálí se. Pokládá se na cestu.",
+    "hits": 1
   },
   {
     "id": "spring",
     "name": "Pružina",
     "icon": "🌀",
-    "desc": "Vystřelí do výšky. Pokládá se na cestu."
+    "desc": "Vystřelí do výšky. Pokládá se na cestu.",
+    "hits": 1
   },
   {
     "id": "barrel",
     "name": "Sud",
     "icon": "🛢️",
-    "desc": "Převrátí se a poskočí. Pokládá se na cestu."
+    "desc": "Převrátí se a poskočí. Pokládá se na cestu.",
+    "hits": 1
+  },
+  {
+    "id": "plate",
+    "name": "Nášlapná deska",
+    "icon": "🪵",
+    "step": true,
+    "hits": 1,
+    "desc": "Spustí se sama, když na ni vydra stoupne: kladivo ji kopne. Pokládá se na cestu."
+  },
+  {
+    "id": "net",
+    "name": "Záchytná síť",
+    "icon": "🕸️",
+    "hits": 1,
+    "desc": "Při spuštění pasti spadne na vydru. Pokládá se na cestu."
+  },
+  {
+    "id": "bait",
+    "name": "Návnada",
+    "icon": "🐟",
+    "fixed": true,
+    "desc": "Spouštěč pasti. Je už nachystaná na cestě, vydra se jí nevyhne."
   }
 ]

@@ -36,35 +36,90 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await p.click('#start'); await G(() => { __game.state.timeScale = 1; __game.state.nextSpawn = 999; });
   await G(() => { __game.spawnOtter().root.position.x = -1; });
   await p.screenshot({ path: path.join(out, 'hra-1-chuze.png') });
-  await p.waitForFunction("__game.state.otters.some(o => o.state === 'scream')", null, { timeout: 10000 });
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'react')", null, { timeout: 10000 });
   const x1 = await G(() => __game.state.otters[0].root.position.x); await p.waitForTimeout(500); const x2 = await G(() => __game.state.otters[0].root.position.x);
   check(Math.abs(x1 - x2) < 0.01, 'vydra stojí, když stoupne na spouštěč');
   await p.waitForTimeout(400); await p.screenshot({ path: path.join(out, 'hra-2-krik.png') });
-  check((await G(() => __game.state.coins)) === 100, 'za vydru je 100 penízků');
+  check((await G(() => __game.state.coins)) === 0, 'peníze nejsou, dokud vydra neomdlela');
   await p.waitForFunction("__game.state.otters.some(o => o.state === 'faint')", null, { timeout: 10000 });
+  check((await G(() => __game.state.otters[0].hits)) === 2, 'dva díly pasti = dva údery');
+  check((await G(() => __game.state.coins)) === 100, 'omdlená vydra = 100 penízků');
   await p.screenshot({ path: path.join(out, 'hra-3-omdleni.png') });
   await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 15000 });
   check(await G(() => __game.state.parts.length === 0 && __game.getBait().position.z === 0 && __game.getBait().children.length > 0), 'díly pasti jsou jednorázové, návnada je zase nachystaná');
 
-  // 3) když se návnada nenachází na cestě, vydra projde koncem = prohra
-  await G(() => { __game.state.timeScale = 12; __game.bait.position.x = 99; __game.spawnOtter(); });
-  await p.waitForFunction("__game.state.status === 'over'", null, { timeout: 15000 });
-  check(true, 'vydra, kterou past nezastaví, projde koncem = prohra');
-  await G(() => { __game.bait.position.x = __game.config.bait.x; });
+  // 2b) samotná návnada není past: bez dílů se nic nestane (vydra nezastaví, nekřičí)
+  await G(() => { __game.state.parts.slice().forEach(() => {}); __game.state.timeScale = 1; });
+  await G(() => { __game.state.parts.length = 0; });                       // pro jistotu žádné díly
+  const x0 = await G(() => { const o = __game.spawnOtter(); o.root.position.x = 0; return o.root.position.x; });
+  await p.waitForTimeout(1500);
+  const info = await G(() => ({ st: __game.state.otters[0].state, x: __game.state.otters[0].root.position.x, hits: __game.state.otters[0].hits }));
+  check(info.st === 'walk' && info.x > 1.5 && info.hits === 0, 'vydra přešla přes samotnou návnadu bez reakce');
+  await G(() => { __game.state.otters.forEach((o) => o.root.position.x = 9); });
+  await p.waitForFunction('__game.state.otters.length === 0 || __game.state.status === "over"', null, { timeout: 15000 });
+  await p.click('#again').catch(() => {});
+  await G(() => { __game.restart(); });
+  await p.click('#start'); await G(() => { __game.state.nextSpawn = 999; });
+  await p.click('.tool[data-id="anvil"]');
+  await p.mouse.click((await G(() => __game.worldToScreen(-4, 0, 0))).x, (await G(() => __game.worldToScreen(-4, 0, 0))).y);
+  await p.click('.tool[data-id="spring"]');
+  await p.mouse.click((await G(() => __game.worldToScreen(5, 0, 0))).x, (await G(() => __game.worldToScreen(5, 0, 0))).y);
+  // 2c) kotva opravdu padá: výška klesá se zrychlením a úder přijde až po dopadu
+  await G(() => { __game.state.timeScale = 0.15; __game.spawnOtter().root.position.x = 0.6; });
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'react')", null, { timeout: 20000 });
+  const ys = [];
+  for (let i = 0; i < 70; i++) { ys.push(await G(() => { const a = __game.state.firing[0]?.parts.find((q) => q.obj.userData.partId === 'anvil'); return a ? a.obj.userData.probe() : null; })); await p.waitForTimeout(90); }
+  const fall = ys.filter((y) => y !== null && y < 2.0 && y > 0.3);
+  check(fall.length >= 4 && fall.every((y, i) => i === 0 || y < fall[i - 1]), `kotva padá (výšky ${fall.map((y) => y.toFixed(2)).join(' > ')})`);
+  await G(() => { __game.state.timeScale = 1; });
+  await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 20000 });
+  check((await G(() => __game.state.caught)) === 1, 'kotva + pružina = 2 údery = vydra omdlela');
+
+  // 2d) nášlapná deska + síť
+  await p.click('.tool[data-id="plate"]');
+  await p.mouse.click((await G(() => __game.worldToScreen(-5, 0, 0))).x, (await G(() => __game.worldToScreen(-5, 0, 0))).y);
+  await p.click('.tool[data-id="net"]');
+  await p.mouse.click((await G(() => __game.worldToScreen(-2, 0, 0))).x, (await G(() => __game.worldToScreen(-2, 0, 0))).y);
+  check((await G(() => __game.state.parts.map((q) => q.userData.partId).join())) === 'plate,net', 'deska i síť jdou položit');
+  await G(() => { __game.state.timeScale = 1; __game.spawnOtter().root.position.x = -6.5; });
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'react' && o.mode === 'flinch')", null, { timeout: 15000 });
+  check(true, 'nášlapná deska se spustila šlápnutím (bez návnady)');
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'walk' && o.hits === 1)", null, { timeout: 15000 });
+  check(await G(() => __game.state.parts.map((q) => q.userData.partId).join() === 'net'), 'deska se spotřebovala, síť čeká');
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'react' && o.mode === 'scream')", null, { timeout: 15000 });
+  await p.waitForFunction("__game.state.otters.some(o => o.hits === 2)", null, { timeout: 15000 });
+  check(true, 'deska (1) + síť (1) = 2 údery');
+  await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 25000 });
+  check((await G(() => __game.state.caught)) === 2, 'vydra s deskou a sítí omdlela');
+  await G(() => { __game.restart(); });
+
+  // 3) jeden úder nestačí: vydra se na 1 s zastaví, ale vydrží a jde dál -> projde koncem = prohra
+  await G(() => { __game.state.timeScale = 0; }); await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; });
+  const c0 = await G(() => [__game.state.caught, __game.state.coins]);
+  await G(() => { __game.state.timeScale = 1; __game.placePart('anvil', -3, 0); __game.spawnOtter().root.position.x = -1.5; });
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'react')", null, { timeout: 10000 });
+  const stopT = await G(() => performance.now());
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'walk' && o.triggered)", null, { timeout: 10000 });
+  const stopped = (await G(() => performance.now())) - stopT;
+  check(stopped > 700 && stopped < 2500, `vydra s 1 úderem se zastavila asi na ${Math.round(stopped)} ms a pak šla dál`);
+  check(await G((c) => __game.state.otters[0].hits === 1 && __game.state.caught === c[0] && __game.state.coins === c[1], c0), 'jeden úder: vydra neomdlela a nejsou za ni penízky');
+  await G(() => { __game.state.timeScale = 12; });
+  await p.waitForFunction("__game.state.status === 'over'", null, { timeout: 20000 });
+  check(true, 'vydra, kterou past nepřemohla, projde koncem = prohra');
   await p.click('#again'); check(await G(() => __game.state.status === 'idle' && __game.state.caught === 0), 'Hrát znovu resetuje hru');
 
-  // 4) past se spustí vždy, ať jsou díly poskládané jakkoli
+  // 4) past se spustí vždy, ať jsou díly (aspoň 2) poskládané jakkoli
   await G(() => { __game.config.otters = 999; __game.state.timeScale = 0; });   // čas stojí, ať se mezitím nespawnuje další vydra
   await p.click('#start'); await G(() => { __game.state.timeScale = 10; __game.state.nextSpawn = 9999; });
   const ids = ['anvil', 'ball', 'spring', 'barrel'];
   for (let i = 0; i < 8; i++) {
     const before = await G(() => __game.state.caught);
     await G((ids2) => {
-      for (let k = 0; k < Math.floor(Math.random() * 7); k++) __game.placePart(ids2[Math.floor(Math.random() * 4)], -8 + Math.random() * 16, (Math.random() - 0.5) * 1.2);
+      for (let k = 0; k < 2 + Math.floor(Math.random() * 5); k++) __game.placePart(ids2[Math.floor(Math.random() * 4)], -8 + Math.random() * 16, (Math.random() - 0.5) * 1.2);
       __game.spawnOtter().root.position.x = __game.getBait().position.x - 3;
     }, ids);
     await p.waitForFunction((n) => __game.state.caught === n + 1, before, { timeout: 15000 }).catch(() => {});
-    check((await G(() => __game.state.caught)) === before + 1, `náhodná past č. ${i + 1} se spustila`);
+    check((await G(() => __game.state.caught)) === before + 1, `náhodná past č. ${i + 1} (2+ díly) vydru přemohla`);
     await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 15000 });
   }
 
@@ -72,7 +127,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await G(() => { __game.config.otters = 3; __game.restart(); __game.state.timeScale = 0; });
   await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
   for (let i = 0; i < 3; i++) {
-    await G(() => { __game.placePart('ball', 0, 0); __game.spawnOtter().root.position.x = -3; });
+    await G(() => { __game.placePart('ball', 0, 0); __game.placePart('barrel', 2, 0); __game.spawnOtter().root.position.x = -3; });
     await p.waitForFunction((n) => __game.state.caught === n + 1, i, { timeout: 15000 });
     await p.waitForFunction('__game.state.otters.length === 0', null, { timeout: 15000 });
   }

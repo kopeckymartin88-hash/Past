@@ -77,7 +77,7 @@ function spawnOtter() {
   root.position.set(P.start, 0, 0); scene.add(root);
   const speed = Math.min(config.speed.max, config.speed.base + state.spawned * config.speed.step);
   state.spawned++;
-  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, bubble: null };
+  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, bubble: null, triggered: false, hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
   o.ud.setEyes(1); state.otters.push(o); updateHint(); return o;
 }
 const setArms = (o, rx, ry) => o.ud.arms.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.x = rx(i); a.rotation.y = s * ry(i); });
@@ -89,25 +89,45 @@ function updateOtter(o, dt, time) {
   o.t += dt; const ud = o.ud, w = o.wrap, C = config;
   ud.update(time);
   if (o.state === 'walk') {
+    ud.head.rotation.x = HEAD_BASE; w.rotation.x = 0; ud.setMouth(0); ud.setEyes(1);
+    if (o.sayT > 0 && (o.sayT -= dt) <= 0) { o.bubble?.remove(); o.bubble = null; }
     o.phase += dt * o.speed * 4.5; o.root.position.x += o.speed * dt;
     o.root.position.y = Math.abs(Math.sin(o.phase)) * 0.07; w.rotation.z = Math.sin(o.phase) * 0.07;
     setArms(o, (i) => Math.sin(o.phase + i * Math.PI) * 0.5, () => 0.15);
-    const bait = getBait();
-    if (bait && o.root.position.x >= bait.position.x - 0.05) trigger(o);
-    else if (o.root.position.x >= P.end) gameOver();
-  } else if (o.state === 'scream') {                       // 1 s stojí, křičí a mává rukama
-    const t = o.t; o.root.position.y = Math.abs(Math.sin(t * 13)) * 0.12; w.rotation.z = Math.sin(t * 31) * 0.1;
-    ud.setMouth(0.6 + 0.4 * Math.sin(t * 22)); ud.setEyes(1);
-    setArms(o, (i) => Math.sin(t * 15 + i * 2) * 0.9, (i) => 1.7 + 1.1 * Math.sin(t * 19 + i * 1.7));
+    const x = o.root.position.x;
+    const plate = state.parts.find((p) => p.userData.step && Math.abs(x - p.position.x) < 0.3);   // nášlapná deska
+    if (plate) stepOn(o, plate);
+    else if (!o.triggered && x >= bait.position.x - 0.05) {                                         // návnada
+      o.triggered = true;                                                                          // každá vydra přes ni jde jednou
+      if (state.parts.some((p) => !p.userData.step)) trigger(o);                                   // samotná návnada není past: bez dílů se nic nestane
+    }
+    else if (x >= P.end) gameOver();
+  } else if (o.state === 'react') {                       // zastavená: křičí (past) nebo se zakymácí (deska)
+    const t = o.t, scream = o.mode === 'scream';
+    o.root.position.y = Math.abs(Math.sin(t * 13)) * (scream ? 0.12 : 0.05); w.rotation.z = Math.sin(t * 31) * (scream ? 0.1 : 0.04);
+    ud.setMouth(scream ? 0.6 + 0.4 * Math.sin(t * 22) : 0.4); ud.setEyes(1);
+    if (scream) setArms(o, (i) => Math.sin(t * 15 + i * 2) * 0.9, (i) => 1.7 + 1.1 * Math.sin(t * 19 + i * 1.7));
+    else setArms(o, () => 0.3, (i) => 0.9 + 0.3 * Math.sin(t * 20 + i));
     ud.head.rotation.x = HEAD_BASE - 0.35 + Math.sin(t * 9) * 0.1;
-    if (o.t >= C.scream) { o.state = 'fake'; o.t = 0; ud.setMouth(0); say(o, 'Ach… omdlévám…'); }
+    while (o.hitPlan.length && t >= o.hitPlan[0].t) {                       // úder dopadl na vydru
+      o.hits += o.hitPlan.shift().n; o.kick = 1; coinPopup(o.root.position, `💥 ${Math.min(o.hits, C.hitsToFaint)}/${C.hitsToFaint}`, 'hit');
+    }
+    o.kick = Math.max(0, o.kick - dt * 2.5); w.rotation.x = Math.sin(t * 50) * 0.22 * o.kick;
+    if (t >= o.decideAt) {
+      ud.setMouth(0);
+      if (o.hits >= C.hitsToFaint) { o.state = 'fake'; o.t = 0; say(o, 'Ach… omdlévám…'); }
+      else { o.state = 'walk'; o.t = 0; o.sayT = 1.6; say(o, o.hits ? 'Au! To nic, jdu dál!' : 'Hm? Nic se nestalo…'); }   // málo úderů: vydra vydrží
+    }
   } else if (o.state === 'fake') {                          // předstírá omdlení… a kouká jedním okem
     const u = o.t / C.fakeFaint, d = easeOut(clamp(u / 0.3, 0, 1));
-    o.root.position.y = 0; w.rotation.z = Math.sin(o.t * 6) * 0.08 * d;
+    o.root.position.y = 0; w.rotation.z = Math.sin(o.t * 6) * 0.08 * d; w.rotation.x = 0;
     ud.head.rotation.x = HEAD_BASE - 0.35 + 1.05 * d;
     setArms(o, () => 0.2 * d, () => 1.7 * (1 - d) + 0.15 * d);
-    ud.setEyes(u > 0.5 && u < 0.8 ? 0.12 : 0.12, u > 0.5 && u < 0.8 ? 1 : 0.12);
-    if (u >= 1) { o.state = 'faint'; o.t = 0; say(o, '*opravdu omdlela*'); }
+    ud.setEyes(0.12, u > 0.5 && u < 0.8 ? 1 : 0.12);
+    if (u >= 1) {
+      o.state = 'faint'; o.t = 0; say(o, '*opravdu omdlela*');
+      state.caught++; addCoins(C.reward); coinPopup(o.root.position, `+${C.reward} 🪙`); updateHint();
+    }
   } else if (o.state === 'faint') {                         // opravdu omdlí ve stoje
     const u = o.t / C.faint;
     ud.setEyes(0.1); ud.head.rotation.x = HEAD_BASE + 0.75 + Math.sin(o.t * 3) * 0.05;
@@ -122,18 +142,31 @@ function removeOtter(o) {
   o.root.traverse((m) => { if (m.geometry) m.geometry.dispose(); });
   state.otters = state.otters.filter((x) => x !== o);
 }
-function trigger(o) {                                       // vydra stoupla na spouštěč
-  o.state = 'scream'; o.t = 0; o.root.position.y = 0; say(o, ['AAAAÁ!', 'NÉÉÉÉ!', 'PANIKAAA!'][state.caught % 3]);
-  state.caught++; addCoins(config.reward); coinPopup(o.root.position, `+${config.reward} 🪙`);
-  const bp = bait.position.clone(), parts = state.parts.splice(0);   // díly pasti jsou jednorázové, návnada se po animaci znovu nachystá
-  state.firing.push({
-    t: 0, baitDone: false,
-    parts: parts.map((p) => {
-      const d = new THREE.Vector3(bp.x - p.position.x, 0, bp.z - p.position.z);
-      return { obj: p, delay: Math.min(0.6, d.length() * 0.06), dir: d.length() < 0.3 ? new THREE.Vector3(1, 0, 0) : d.normalize() };
-    }),
-  });
+// kontext pro díl: kam míří (vydra) a jak daleko to má
+function ctxFor(p, target) {
+  const dx = target.x - p.position.x, dz = target.z - p.position.z, dist = Math.hypot(dx, dz);
+  return { target, dx, dz, dist, dir: dist < 0.3 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(dx / dist, 0, dz / dist) };
+}
+const hitsOf = (p) => partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1;
+function trigger(o) {                                       // vydra stoupla na návnadu: spustí se všechny díly (kromě nášlapné desky)
+  o.state = 'react'; o.mode = 'scream'; o.t = 0; o.root.position.y = 0;
+  say(o, ['AAAAÁ!', 'NÉÉÉÉ!', 'PANIKAAA!'][(state.spawned + o.phase | 0) % 3]);
+  const target = o.root.position.clone().setY(0), bp = bait.position;
+  const fired = state.parts.filter((p) => !p.userData.step); state.parts = state.parts.filter((p) => p.userData.step);   // díly jsou jednorázové
+  const entries = fired.map((p) => ({ obj: p, ctx: ctxFor(p, target), delay: Math.min(0.5, Math.hypot(bp.x - p.position.x, bp.z - p.position.z) * 0.05) }));
+  o.hitPlan = entries.map((e) => ({ t: e.delay + e.obj.userData.impact(e.ctx), n: hitsOf(e.obj) })).sort((a, b) => a.t - b.t);
+  o.decideAt = Math.max(config.scream, ...o.hitPlan.map((h) => h.t + 0.35));
+  state.firing.push({ t: 0, baitDone: false, bait: true, parts: entries });
   updateHint(); refreshHud();
+}
+function stepOn(o, plate) {                                 // vydra šlápla na nášlapnou desku: kladivo, jeden úder
+  state.parts = state.parts.filter((p) => p !== plate);
+  const ctx = ctxFor(plate, o.root.position.clone().setY(0));
+  o.state = 'react'; o.mode = 'flinch'; o.t = 0; o.root.position.y = 0; say(o, 'Au!');
+  const imp = plate.userData.impact(ctx);
+  o.hitPlan = [{ t: imp, n: hitsOf(plate) }]; o.decideAt = imp + 0.45;
+  state.firing.push({ t: 0, bait: false, parts: [{ obj: plate, ctx, delay: 0 }] });
+  updateHint();
 }
 function victory() {
   state.status = 'won'; $('#won-coins').textContent = state.caught * config.reward;
@@ -157,7 +190,7 @@ function groundPoint(ev) {
 function constrain(def, x, z) {
   if (def.fixed) return null;                                                          // návnada je pevná, nedá se pokládat
   if (Math.abs(z) > P.halfWidth + 0.1) return null;                                      // díly pasti se pokládají jen na cestu
-  return { x: clamp(x, P.start + 1.5, P.end - 1.5), z: clamp(z, -0.5, 0.5) };
+  return { x: clamp(x, P.start + 1.5, P.end - 1.5), z: def.step ? 0 : clamp(z, -0.5, 0.5) };   // nášlapná deska leží uprostřed cesty
 }
 function placePart(id, x, z) {
   const def = partDefs.find((p) => p.id === id); if (!def) return null;
@@ -179,8 +212,8 @@ function poof(pos) {
   }
 }
 function toScreen(v) { const p = v.clone().project(camera); return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight }; }
-function coinPopup(pos, text) {
-  const el = document.createElement('div'); el.className = 'coin'; el.textContent = text;
+function coinPopup(pos, text, cls = '') {
+  const el = document.createElement('div'); el.className = 'coin ' + cls; el.textContent = text;
   const s = toScreen(pos.clone().setY(3.4)); el.style.left = `${s.x}px`; el.style.top = `${s.y}px`;
   $('#overlay').appendChild(el); setTimeout(() => el.remove(), 1300);
 }
@@ -197,10 +230,10 @@ function step(dt) {
   if (state.status !== 'over') for (const o of [...state.otters]) updateOtter(o, dt, time);
   for (const tr of [...state.firing]) {
     tr.t += dt;
-    if (tr.t < 1.4) bait.userData.fire(tr.t); else if (!tr.baitDone) { bait.userData.reset(); tr.baitDone = true; }
-    for (const p of tr.parts) { const t = tr.t - p.delay; if (t >= 0) p.obj.userData.fire(t, { dir: p.dir }); }
-    if (tr.t > 2.4) for (const p of tr.parts) p.obj.scale.setScalar(Math.max(0.001, 1 - (tr.t - 2.4) / 0.3));
-    if (tr.t > 2.7) { tr.parts.forEach((p) => disposeObj(p.obj)); state.firing = state.firing.filter((x) => x !== tr); }
+    if (tr.bait) { if (tr.t < 1.4) bait.userData.fire(tr.t); else if (!tr.baitDone) { bait.userData.reset(); tr.baitDone = true; } }
+    for (const p of tr.parts) { const t = tr.t - p.delay; if (t >= 0) p.obj.userData.fire(t, p.ctx); }
+    if (tr.t > 3.2) for (const p of tr.parts) p.obj.scale.setScalar(Math.max(0.001, 1 - (tr.t - 3.2) / 0.3));
+    if (tr.t > 3.5) { tr.parts.forEach((p) => disposeObj(p.obj)); state.firing = state.firing.filter((x) => x !== tr); }
   }
   for (const f of [...state.fx]) {
     f.life += dt; f.m.position.addScaledVector(f.v, dt); f.v.y -= 4 * dt;
@@ -218,12 +251,15 @@ renderer.setAnimationLoop((now) => {
 // ---------- UI ----------
 function refreshHud() { $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
 function addCoins(n) { state.coins += n; persist(); refreshHud(); }
+const hitsNow = () => state.parts.reduce((n, p) => n + (partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1), 0);
 function updateHint() {
   const h = $('#hint'); h.classList.remove('warn');
+  const need = config.hitsToFaint, n = hitsNow(), tail = `Údery pasti: ${n} / ${need}`;
   if (state.status === 'over') h.textContent = 'Vydra prošla! Konec hry.';
   else if (state.status === 'won') h.textContent = 'Všechny vydry zastaveny!';
-  else if (state.status === 'idle') h.textContent = 'Návnada je nachystaná. Vyber díl a polož ho na cestu, pak stiskni Start.';
-  else h.textContent = `Vydra ${Math.min(state.spawned + 1, config.otters)} z ${config.otters}. Pokládej díly pasti na cestu před návnadu i za ni.`;
+  else if (state.status === 'idle') h.textContent = `Samotná návnada není past – polož díly na cestu a stiskni Start. Každý díl dá jeden úder, vydra omdlí až od ${need}. ${tail}`;
+  else h.textContent = `Vydra ${Math.min(state.spawned + 1, config.otters)} z ${config.otters}. ${tail}`;
+  if (state.status !== 'over' && state.status !== 'won' && n < need) h.classList.add('warn');
 }
 function setTool(id) {
   state.tool = state.tool === id ? null : id;
