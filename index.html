@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><title>Pasti na vydry</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#bfe6ff;font-family:Arial,sans-serif}
+#hud{position:fixed;top:0;left:0;right:0;padding:12px 20px;background:#23283aee;color:#ffd54f;font-size:22px;font-weight:bold}
+#hud span{color:#cfd8dc;font-size:16px;margin-left:20px;font-weight:normal}</style></head>
+<body><div id="hud">🦦 Pasti na vydry<span>Koncept: 3D vydra se světle modrou helmou</span></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+import { createOtter } from './js/otter.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbfe6ff); scene.fog = new THREE.Fog(0xbfe6ff, 20, 45);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(-2, 6, 11.5); camera.lookAt(1.2, .8, .6);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6a8f5a, 0.9));
+const sun = new THREE.DirectionalLight(0xfff2cc, 1.6); sun.position.set(-6, 10, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(sun);
+
+const mk = (geo, color, x, y, z, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: .8, ...o })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
+mk(new THREE.BoxGeometry(30, .4, 12), 0x5fae57, 0, -.2, -2);           // tráva
+mk(new THREE.BoxGeometry(30, .05, 2.2), 0xc9a66b, 0, .03, 0.6);        // cesta
+const river = mk(new THREE.BoxGeometry(30, .3, 8), 0x3b8fd0, 0, -.25, 7.4, { transparent: true, opacity: .85 });
+
+// vydra jde po cestě k návnadě
+const otter = createOtter(); otter.position.set(-2.6, 0, .6); otter.rotation.y = Math.PI / 2; otter.scale.setScalar(.85); scene.add(otter);
+
+// návnada (ryba) na spouštěči
+mk(new THREE.CylinderGeometry(.7, .7, .1, 24), 0x6d4c41, 3.6, .1, .6);
+const fish = mk(new THREE.SphereGeometry(.28, 16, 12), 0x90a4ae, 3.6, .3, .6); fish.scale.set(1.8, .8, .7);
+
+// spouštěče (oranžové desky) poskládané jakkoli
+const trig = [[.4, .6], [1.9, 1.2], [3.6, .6], [2.4, -.5]];
+trig.forEach(([x, z]) => mk(new THREE.BoxGeometry(.9, .12, .9), 0xffb300, x, .09, z, { emissive: 0x663d00 }));
+// propojení spouštěčů (provázky)
+const pts = [[3.6, .1, .6], [2.4, .1, -.5], [1.9, .1, 1.2], [.4, .1, .6]].map(p => new THREE.Vector3(...p));
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .035, 6), new THREE.MeshStandardMaterial({ color: 0xff9800, emissive: 0xaa5500 })));
+
+// galgy s kovadlinou nad cestou
+mk(new THREE.BoxGeometry(.2, 4, .2), 0x7b5a3a, -.6, 2, -1.4); mk(new THREE.BoxGeometry(.2, 4, .2), 0x7b5a3a, -.6, 2, 2.6);
+mk(new THREE.BoxGeometry(.25, .25, 4.2), 0x7b5a3a, -.6, 4, .6);
+mk(new THREE.CylinderGeometry(.02, .02, 1.4, 6), 0x444444, -.6, 3.3, .6);
+const anvil = mk(new THREE.BoxGeometry(1.2, .8, .9), 0x607d8b, -.6, 2.3, .6, { metalness: .6, roughness: .4 });
+
+// kameny a strom
+for (const [x, z] of [[5, 3.4], [-5.2, 3.6], [6, -3]]) mk(new THREE.DodecahedronGeometry(.5), 0x8d8d8d, x, .25, z);
+mk(new THREE.CylinderGeometry(.25, .35, 3, 10), 0x7b5a3a, 6.5, 1.5, -2.5);
+mk(new THREE.SphereGeometry(1.6, 16, 12), 0x4e9c4a, 6.5, 3.8, -2.5);
+
+renderer.render(scene, camera);
+(function loop(t) { otter.position.y = Math.abs(Math.sin(t / 220)) * .05; renderer.render(scene, camera); requestAnimationFrame(loop); })(0);
+window.__ready = true;
+</script></body></html>
