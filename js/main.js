@@ -132,6 +132,10 @@ function trigger(o) {                                       // vydra stoupla na 
   });
   updateHint(); refreshHud();
 }
+function victory() {
+  state.status = 'won'; $('#won-coins').textContent = state.caught * config.reward;
+  $('#won').classList.add('show'); updateHint();
+}
 function gameOver() {
   if (state.status !== 'running') return;
   state.status = 'over'; $('#over-caught').textContent = state.caught;
@@ -185,10 +189,8 @@ function step(dt) {
   time += dt;
   if (state.status === 'running') {
     state.nextSpawn -= dt;
-    if (state.nextSpawn <= 0) {
-      spawnOtter();
-      state.nextSpawn = Math.max(config.spawn.minInterval, config.spawn.interval - state.spawned * config.spawn.intervalStep);
-    }
+    if (state.nextSpawn <= 0 && state.spawned < config.otters) { spawnOtter(); state.nextSpawn = config.spawn.interval; }
+    if (state.spawned >= config.otters && state.otters.length === 0) victory();   // všechny vydry zastaveny
   }
   if (state.status !== 'over') for (const o of [...state.otters]) updateOtter(o, dt, time);
   for (const tr of [...state.firing]) {
@@ -211,14 +213,15 @@ renderer.setAnimationLoop((now) => {
 });
 
 // ---------- UI ----------
-function refreshHud() { $('#coins').textContent = state.coins; $('#caught').textContent = state.caught; }
+function refreshHud() { $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
 function addCoins(n) { state.coins += n; persist(); refreshHud(); }
 function updateHint() {
   const h = $('#hint'); h.classList.remove('warn');
   if (state.status === 'over') h.textContent = 'Vydra prošla! Konec hry.';
+  else if (state.status === 'won') h.textContent = 'Všechny vydry zastaveny!';
   else if (state.status === 'idle') h.textContent = getBait() ? 'Past je nastražená. Přidej libovolné díly kamkoli a stiskni Start.' : 'Vyber „Návnada“ a klikni na cestu. Pak můžeš přidat další díly kamkoli mimo cestu.';
   else if (!getBait()) { h.textContent = '⚠ Past není nastražená – postav návnadu na cestu!'; h.classList.add('warn'); }
-  else h.textContent = 'Past je nastražená. Dokud neklapne, můžeš přidávat díly.';
+  else h.textContent = `Past je nastražená. Vydra ${Math.min(state.spawned + 1, config.otters)} z ${config.otters} je na cestě.`;
 }
 function setTool(id) {
   state.tool = state.tool === id ? null : id;
@@ -259,12 +262,12 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
 });
 $('#start').onclick = () => { if (state.status !== 'idle') return; state.status = 'running'; state.nextSpawn = config.spawn.firstDelay; $('#start').style.display = 'none'; updateHint(); };
 $('#clear').onclick = clearParts;
-$('#again').onclick = restart;
+$('#again').onclick = restart; $('#againWon').onclick = restart;
 function restart() {
   [...state.otters].forEach(removeOtter); clearParts();
   state.firing.forEach((tr) => tr.parts.forEach((p) => disposeObj(p.obj))); state.firing = [];
   state.caught = 0; state.spawned = 0; state.status = 'idle'; state.nextSpawn = 0;
-  $('#over').classList.remove('show'); $('#start').style.display = ''; refreshHud(); updateHint();
+  $('#over').classList.remove('show'); $('#won').classList.remove('show'); $('#start').style.display = ''; refreshHud(); updateHint();
 }
 
 // ---------- obchod ----------

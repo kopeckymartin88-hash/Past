@@ -1,9 +1,9 @@
 # Pasti na vydry
 
-Webová 3D hra (Three.js, bez build kroku). Vydry v **světle modrých cyklistických helmách** jdou po dráze a nesmí ji projít.
+Webová 3D hra (Three.js, bez build kroku). Kolo má **jen 3 vydry** v **světle modrých cyklistických helmách**, které jdou po dráze a nesmí ji projít.
 Hráč jim stráží cestu pastí: **návnada** na cestě je spouštěč pasti. Vydra stoupne na návnadu, na 1 s se zastaví,
 křičí a mává rukama, předstírá omdlení a pak omdlí ve stoje. Za každou vydru je **100 penízků**, za ně se v obchodě
-kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař…). Když vydra projde koncem dráhy, hráč prohrál.
+kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař…). Když zastavíš všechny tři, vyhráváš. Když vydra projde koncem dráhy, prohráváš.
 
 ## Pravidla pasti
 - Ovládání jen myší: vyber díl v liště dole, klikni do scény. Pravé tlačítko díl smaže.

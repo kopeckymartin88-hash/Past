@@ -8,7 +8,8 @@ const config = read('data/config.json'), skins = read('data/skins.json'), parts 
 if (!(config.reward > 0)) fail('config.reward musí být kladné');
 if (!(config.path.end > config.path.start)) fail('config.path.end musí být za start');
 for (const k of ['scream', 'fakeFaint', 'faint']) if (!(config[k] > 0)) fail(`config.${k} musí být kladné`);
-if (config.spawn.minInterval > config.spawn.interval) fail('spawn.minInterval nesmí být větší než interval');
+if (!(config.otters >= 1)) fail('config.otters (počet vyder v kole) musí být alespoň 1');
+if (!(config.spawn.interval > 0)) fail('spawn.interval musí být kladný');
 if (config.speed.max < config.speed.base) fail('speed.max nesmí být menší než base');
 
 const ids = (a) => a.map((x) => x.id);

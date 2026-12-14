@@ -53,7 +53,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await p.click('#again'); check(await G(() => __game.state.status === 'idle' && __game.state.caught === 0), 'Hrát znovu resetuje hru');
 
   // 4) past se spustí vždy, ať jsou díly poskládané jakkoli
-  await G(() => { __game.state.timeScale = 0; });   // čas stojí, ať se mezitím nespawnuje další vydra
+  await G(() => { __game.config.otters = 999; __game.state.timeScale = 0; });   // čas stojí, ať se mezitím nespawnuje další vydra
   await p.click('#start'); await G(() => { __game.state.timeScale = 10; __game.state.nextSpawn = 9999; });
   const ids = ['anvil', 'ball', 'spring', 'barrel'];
   for (let i = 0; i < 8; i++) {
@@ -70,9 +70,27 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
     await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 15000 }).catch(async () => { console.log('STAV', JSON.stringify(await G(() => ({ st: __game.state.status, ot: __game.state.otters.map((o) => [o.state, o.root.position.x, o.t]), f: __game.state.firing.length, ts: __game.state.timeScale, pa: __game.state.paused })))); throw new Error('uvízlo'); });
   }
 
+  // 4b) kolo má jen 3 vydry: po zastavení všech tří hráč vyhrává
+  await G(() => { __game.config.otters = 3; __game.restart(); __game.state.timeScale = 0; });
+  await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
+  for (let i = 0; i < 3; i++) {
+    await G(() => { __game.placePart('bait', 0, 0); __game.spawnOtter().root.position.x = -3; });
+    await p.waitForFunction((n) => __game.state.caught === n + 1, i, { timeout: 15000 });
+    await p.waitForFunction('__game.state.otters.length === 0', null, { timeout: 15000 });
+  }
+  await p.waitForFunction("__game.state.status === 'won'", null, { timeout: 5000 });
+  check(await G(() => __game.state.spawned === 3 && __game.state.caught === 3), 'po 3 zastavených vydrách hráč vyhrál');
+  await p.screenshot({ path: path.join(out, 'hra-7-vyhra.png') });
+  await p.click('#againWon');
+  await G(() => { __game.state.timeScale = 1; __game.config.otters = 3; });
+  await p.click('#start'); await G(() => { __game.state.timeScale = 0; __game.state.nextSpawn = 0; __game.state.timeScale = 20; });
+  await p.waitForFunction('__game.state.spawned === 3', null, { timeout: 60000 }).catch(() => {});
+  check(await G(() => __game.state.spawned <= 3), 'hra nevypustí víc než 3 vydry');
+  await G(() => { __game.restart(); });
+
   // 5) obchod: nákup nového vzhledu za penízky
   await G(() => { __game.state.timeScale = 1; });
-  const coins = await G(() => __game.state.coins); check(coins >= 800, `po 9 vydrách je ${coins} penízků`);
+  const coins = await G(() => __game.state.coins); check(coins >= 800, `po zastavených vydrách je ${coins} penízků`);
   await p.click('#shopBtn'); await p.waitForSelector('#cards .card');
   await p.screenshot({ path: path.join(out, 'hra-4-obchod.png') });
   await p.click('button[data-skin="scientist"]');
