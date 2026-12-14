@@ -27,14 +27,15 @@ export const BUILDERS = {
       fish.position.y = 0.32 + Math.abs(Math.sin(t * 9)) * 0.3 * Math.max(0, 1 - t * 0.9);
       fish.rotation.z = Math.sin(t * 14) * 0.3;
     };
+    g.userData.reset = () => { plate.position.y = 0.05; fish.position.y = 0.32; fish.rotation.z = 0; };   // návnada je zase nachystaná
     return g;
   },
   anvil() {
     const g = new THREE.Group(), wood = mat(0x7b5a3a);
-    for (const x of [-0.75, 0.75]) mk(new THREE.BoxGeometry(0.16, 3, 0.16), wood, x, 1.5, 0, g);
-    mk(new THREE.BoxGeometry(1.66, 0.16, 0.16), wood, 0, 3, 0, g);
+    for (const z of [-0.75, 0.75]) mk(new THREE.BoxGeometry(0.16, 3, 0.16), wood, 0, 1.5, z, g);   // sloupky po stranách cesty,
+    mk(new THREE.BoxGeometry(0.16, 0.16, 1.66), wood, 0, 3, 0, g);                                 // vydra projde pod trámem
     const rope = mk(new THREE.CylinderGeometry(0.02, 0.02, 0.8, 6), mat(0x444444), 0, 2.55, 0, g);
-    const a = new THREE.Group(); a.position.y = 2.0; g.add(a);
+    const a = new THREE.Group(); a.position.y = 2.0; a.rotation.y = Math.PI / 2; g.add(a);
     const iron = mat(0x607d8b, { metalness: 0.6, roughness: 0.4 });
     mk(new THREE.BoxGeometry(0.9, 0.3, 0.5), iron, 0, 0.15, 0, a);
     mk(new THREE.BoxGeometry(1.1, 0.26, 0.6), iron, 0, 0.43, 0, a);

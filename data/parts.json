@@ -1,7 +1,33 @@
 [
-  { "id": "bait",   "name": "Návnada",  "icon": "🐟", "onPath": true,  "limit": 1, "desc": "Spouštěč pasti. Stojí na cestě, vydra se mu nevyhne." },
-  { "id": "anvil",  "name": "Kovadlina","icon": "⚓", "onPath": false, "limit": 0, "desc": "Spadne a bouchne." },
-  { "id": "ball",   "name": "Koule",    "icon": "🔴", "onPath": false, "limit": 0, "desc": "Rozkutálí se." },
-  { "id": "spring", "name": "Pružina",  "icon": "🌀", "onPath": false, "limit": 0, "desc": "Vystřelí do výšky." },
-  { "id": "barrel", "name": "Sud",      "icon": "🛢️", "onPath": false, "limit": 0, "desc": "Převrátí se a poskočí." }
+  {
+    "id": "bait",
+    "name": "Návnada",
+    "icon": "🐟",
+    "fixed": true,
+    "desc": "Spouštěč pasti. Je už nachystaná na cestě, vydra se jí nevyhne."
+  },
+  {
+    "id": "anvil",
+    "name": "Kovadlina",
+    "icon": "⚓",
+    "desc": "Spadne a bouchne. Pokládá se na cestu."
+  },
+  {
+    "id": "ball",
+    "name": "Koule",
+    "icon": "🔴",
+    "desc": "Rozkutálí se. Pokládá se na cestu."
+  },
+  {
+    "id": "spring",
+    "name": "Pružina",
+    "icon": "🌀",
+    "desc": "Vystřelí do výšky. Pokládá se na cestu."
+  },
+  {
+    "id": "barrel",
+    "name": "Sud",
+    "icon": "🛢️",
+    "desc": "Převrátí se a poskočí. Pokládá se na cestu."
+  }
 ]

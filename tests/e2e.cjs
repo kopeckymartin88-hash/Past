@@ -18,23 +18,23 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   const G = (fn, arg) => p.evaluate(fn, arg);
 
   check((await G(() => __game.state.coins)) === 0, 'hra začíná s 0 penízky');
-  // 1) ovládání jen myší: výběr návnady a klik na cestu
-  await p.click('.tool[data-id="bait"]');
-  const s = await G(() => __game.worldToScreen(0, 0, 0)); await p.mouse.move(s.x, s.y); await p.mouse.click(s.x, s.y);
-  check(await G(() => !!__game.getBait()), 'klik myší na cestu postaví návnadu');
+  check(await G(() => !!__game.getBait() && __game.getBait().position.z === 0), 'návnada je nachystaná na cestě');
+  check((await p.$$('.tool[data-id="bait"]')).length === 0, 'návnada není v liště nástrojů (pokládat se nedá)');
+  // 1) ovládání jen myší: díly se pokládají na cestu
   await p.click('.tool[data-id="anvil"]');
-  const sc = await G(() => __game.worldToScreen(-3, 0, 3.5)); await p.mouse.click(sc.x, sc.y);
-  check((await G(() => __game.state.parts.length)) === 2, 'kovadlina se položí mimo cestu');
-  const sp = await G(() => __game.worldToScreen(0, 0, 0.0)); await p.click('.tool[data-id="anvil"]'); // vypnout nástroj
-  await p.click('.tool[data-id="ball"]'); await p.mouse.click(sp.x, sp.y);
-  check((await G(() => __game.state.parts.length)) === 2, 'díl se nedá položit na cestu (jen návnada)');
-  await p.mouse.click(await G(() => __game.worldToScreen(0, 0, 0)).then((q) => q.x), 10); // klik mimo scénu nic nezlomí
-  const sa = await G(() => __game.worldToScreen(-3.75, 1.0, 3.5)); await p.mouse.click(sa.x, sa.y, { button: 'right' });
-  check((await G(() => __game.state.parts.length)) === 1, 'pravé tlačítko smaže díl');
+  const s = await G(() => __game.worldToScreen(-4, 0, 0)); await p.mouse.move(s.x, s.y); await p.mouse.click(s.x, s.y);
+  check((await G(() => __game.state.parts.length)) === 1, 'klik myší na cestu položí kovadlinu');
+  await p.click('.tool[data-id="ball"]');
+  const off = await G(() => __game.worldToScreen(-3, 0, 3.5)); await p.mouse.click(off.x, off.y);
+  check((await G(() => __game.state.parts.length)) === 1, 'mimo cestu se díl položit nedá');
+  const sa = await G(() => __game.worldToScreen(-4, 1.0, 0.75)); await p.mouse.click(sa.x, sa.y, { button: 'right' });
+  check((await G(() => __game.state.parts.length)) === 0, 'pravé tlačítko smaže díl');
+  await p.mouse.click(s.x, s.y); await p.click('.tool[data-id="spring"]'); await p.mouse.click((await G(() => __game.worldToScreen(5, 0, 0))).x, s.y);
+  check((await G(() => __game.state.parts.length)) === 2, 'na cestu jde položit víc dílů');
 
   // 2) vydra stoupne na návnadu: zastaví se, křičí, omdlí a hráč dostane 100
   await p.click('#start'); await G(() => { __game.state.timeScale = 1; __game.state.nextSpawn = 999; });
-  await G(() => { __game.spawnOtter().root.position.x = -2; });
+  await G(() => { __game.spawnOtter().root.position.x = -1; });
   await p.screenshot({ path: path.join(out, 'hra-1-chuze.png') });
   await p.waitForFunction("__game.state.otters.some(o => o.state === 'scream')", null, { timeout: 10000 });
   const x1 = await G(() => __game.state.otters[0].root.position.x); await p.waitForTimeout(500); const x2 = await G(() => __game.state.otters[0].root.position.x);
@@ -43,13 +43,14 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check((await G(() => __game.state.coins)) === 100, 'za vydru je 100 penízků');
   await p.waitForFunction("__game.state.otters.some(o => o.state === 'faint')", null, { timeout: 10000 });
   await p.screenshot({ path: path.join(out, 'hra-3-omdleni.png') });
-  await p.waitForFunction('__game.state.otters.length === 0', null, { timeout: 10000 });
-  check(await G(() => __game.state.status === 'running' && !__game.getBait()), 'past je jednorázová (návnada zmizela)');
+  await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 15000 });
+  check(await G(() => __game.state.parts.length === 0 && __game.getBait().position.z === 0 && __game.getBait().children.length > 0), 'díly pasti jsou jednorázové, návnada je zase nachystaná');
 
-  // 3) bez návnady vydra projde a hráč prohraje
-  await G(() => { __game.state.timeScale = 12; __game.spawnOtter(); });
+  // 3) když se návnada nenachází na cestě, vydra projde koncem = prohra
+  await G(() => { __game.state.timeScale = 12; __game.bait.position.x = 99; __game.spawnOtter(); });
   await p.waitForFunction("__game.state.status === 'over'", null, { timeout: 15000 });
-  check(true, 'vydra bez pasti projde koncem = prohra');
+  check(true, 'vydra, kterou past nezastaví, projde koncem = prohra');
+  await G(() => { __game.bait.position.x = __game.config.bait.x; });
   await p.click('#again'); check(await G(() => __game.state.status === 'idle' && __game.state.caught === 0), 'Hrát znovu resetuje hru');
 
   // 4) past se spustí vždy, ať jsou díly poskládané jakkoli
@@ -59,22 +60,19 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   for (let i = 0; i < 8; i++) {
     const before = await G(() => __game.state.caught);
     await G((ids2) => {
-      __game.state.parts.slice().forEach(() => {}); __game.restart; // jen kontrola, že API existuje
-      __game.placePart('bait', -6 + Math.random() * 12, 0);
-      for (let k = 0; k < 1 + Math.floor(Math.random() * 6); k++) __game.placePart(ids2[Math.floor(Math.random() * 4)], (Math.random() - 0.5) * 26, (Math.random() < 0.5 ? -1 : 1) * (2.2 + Math.random() * 4));
+      for (let k = 0; k < Math.floor(Math.random() * 7); k++) __game.placePart(ids2[Math.floor(Math.random() * 4)], -8 + Math.random() * 16, (Math.random() - 0.5) * 1.2);
       __game.spawnOtter().root.position.x = __game.getBait().position.x - 3;
     }, ids);
     await p.waitForFunction((n) => __game.state.caught === n + 1, before, { timeout: 15000 }).catch(() => {});
-    const after = await G(() => __game.state.caught);
-    check(after === before + 1, `náhodná past č. ${i + 1} se spustila`);
-    await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 15000 }).catch(async () => { console.log('STAV', JSON.stringify(await G(() => ({ st: __game.state.status, ot: __game.state.otters.map((o) => [o.state, o.root.position.x, o.t]), f: __game.state.firing.length, ts: __game.state.timeScale, pa: __game.state.paused })))); throw new Error('uvízlo'); });
+    check((await G(() => __game.state.caught)) === before + 1, `náhodná past č. ${i + 1} se spustila`);
+    await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 15000 });
   }
 
   // 4b) kolo má jen 3 vydry: po zastavení všech tří hráč vyhrává
   await G(() => { __game.config.otters = 3; __game.restart(); __game.state.timeScale = 0; });
   await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
   for (let i = 0; i < 3; i++) {
-    await G(() => { __game.placePart('bait', 0, 0); __game.spawnOtter().root.position.x = -3; });
+    await G(() => { __game.placePart('ball', 0, 0); __game.spawnOtter().root.position.x = -3; });
     await p.waitForFunction((n) => __game.state.caught === n + 1, i, { timeout: 15000 });
     await p.waitForFunction('__game.state.otters.length === 0', null, { timeout: 15000 });
   }

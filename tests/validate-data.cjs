@@ -24,6 +24,9 @@ for (const s of skins) {
 }
 const partsCode = src('js/parts.js');
 for (const p of parts) if (!new RegExp(`\\b${p.id}\\s*\\(\\)\\s*\\{`).test(partsCode)) fail(`díl ${p.id} nemá builder v js/parts.js`);
-if (parts.filter((p) => p.onPath).length !== 1 || !parts.find((p) => p.id === 'bait' && p.onPath && p.limit === 1)) fail('musí existovat právě jedna návnada (bait, onPath, limit 1)');
+const fixed = parts.filter((p) => p.fixed);
+if (fixed.length !== 1 || fixed[0].id !== 'bait') fail('musí existovat právě jedna pevná návnada (bait, fixed)');
+if (!(config.bait.x > config.path.start && config.bait.x < config.path.end)) fail('config.bait.x musí ležet na cestě');
+if (parts.filter((p) => !p.fixed).length < 1) fail('musí existovat alespoň jeden díl pasti k pokládání');
 
 console.log(bad ? `\n${bad} chyb v datech` : 'Data jsou v pořádku'); process.exit(bad ? 1 : 0);
