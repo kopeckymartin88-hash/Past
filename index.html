@@ -15,7 +15,8 @@ document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xbfe6ff); scene.fog = new THREE.Fog(0xbfe6ff, 20, 45);
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
-camera.position.set(-2, 6, 11.5); camera.lookAt(1.2, .8, .6);
+const close = location.search.includes('closeup');
+if (close) { camera.position.set(-1.2, 2.2, 3.2); camera.lookAt(-2.3, 1.1, .8); } else { camera.position.set(-2, 6, 11.5); camera.lookAt(1.2, .8, .6); }
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x6a8f5a, 0.9));
 const sun = new THREE.DirectionalLight(0xfff2cc, 1.6); sun.position.set(-6, 10, 6); sun.castShadow = true;

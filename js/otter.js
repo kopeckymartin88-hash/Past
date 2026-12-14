@@ -40,17 +40,49 @@ export function createOtter() {
       w.rotation.z = Math.PI / 2 + s * dy * 3;
     }
   }
-  // helma: půlkoule + pruhy + popruh
-  const dome = add(new THREE.Mesh(new THREE.SphereGeometry(0.47, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), helmet), 0, 0.08, -0.02, head);
-  dome.scale.set(1, 0.95, 1.1);
-  for (const a of [-0.55, 0, 0.55]) {
-    const vent = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.34, 4, 8), white), 0, 0.46, 0, head);
-    vent.rotation.set(Math.PI / 2 - 0.1, 0, 0); vent.rotation.order = 'YXZ'; vent.rotation.y = a;
-    vent.position.set(Math.sin(a) * 0.2, 0.43, 0.02);
+  // helma jako na kolo: protáhlá aerodynamická skořepina, kšilt, větrací otvory, popruhy
+  const helm = new THREE.Group(); helm.position.set(0, 0.15, -0.05); head.add(helm);
+  const R = { x: 0.44, y: 0.42, z: 0.62 }, C = new THREE.Vector3(0, 0, -0.08); // poloosy a střed skořepiny
+  const ventMat = new THREE.MeshStandardMaterial({ color: 0x1b2a38, roughness: 0.6 });
+  const shell = add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 28, 0, Math.PI * 2, 0, Math.PI * 0.5), helmet), C.x, C.y, C.z, helm);
+  shell.scale.set(R.x, R.y, R.z);
+  // spodní okraj (bílá výstelka)
+  const rim = add(new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 8, 48), white), C.x, C.y, C.z, helm);
+  rim.rotation.x = Math.PI / 2; rim.scale.set(R.x, R.z, 0.7);
+  // zúžený týl (aerodynamický ocásek)
+  const rear = add(new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.38, 24, 1, true), helmet), 0, 0.1, -0.72, helm);
+  rear.rotation.x = -Math.PI / 2; rear.scale.set(1, 1, 0.55);
+  // přední kšilt (zešikmená plochá elipsa)
+  const visor = add(new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), helmet), 0, 0.08, 0.5, helm);
+  visor.scale.set(0.26, 0.025, 0.15); visor.rotation.x = 0.3;
+  // otvor na povrchu v pozici (x, z) půdorysu; výška y se dopočítá z elipsoidu
+  const patch = (x, z, w, l, mat = ventMat) => {
+    const dx = (x - C.x) / R.x, dz = (z - C.z) / R.z, t = 1 - dx * dx - dz * dz;
+    if (t <= 0.02) return;
+    const y = C.y + R.y * Math.sqrt(t);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), mat);
+    m.position.set(x, y + 0.004, z); m.scale.set(w, 0.012, l);
+    const n = new THREE.Vector3(dx / R.x, (y - C.y) / (R.y * R.y), dz / R.z).normalize();
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+    helm.add(m); return m;
+  };
+  // 3 podélné řady otvorů od čela k týlu + bílá žebra mezi nimi
+  for (const x of [-0.2, 0, 0.2]) for (const z of [0.34, 0.1, -0.14, -0.38]) patch(x, z, x === 0 ? 0.05 : 0.042, 0.075);
+  for (const x of [-0.1, 0.1]) for (const z of [0.34, 0.1, -0.14, -0.38]) patch(x, z, 0.012, 0.09, white);
+  // zadní stavěcí kolečko
+  const dial = add(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 16), white), 0, 0.02, -0.7, helm);
+  dial.rotation.x = Math.PI / 2;
+  // popruhy z helmy pod bradu + přezka
+  const strapMat = dark;
+  const link = (p1, p2, r = 0.016) => {
+    const d = new THREE.Vector3().subVectors(p2, p1), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 6), strapMat);
+    m.position.copy(p1).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); head.add(m);
+  };
+  const buckle = new THREE.Vector3(0, -0.3, 0.3);
+  for (const s2 of [-1, 1]) {
+    link(new THREE.Vector3(s2 * 0.4, 0.12, 0.05), new THREE.Vector3(s2 * 0.34, -0.12, 0.15));   // u ucha
+    link(new THREE.Vector3(s2 * 0.34, -0.12, 0.15), buckle);                                    // pod bradu
   }
-  const rim = add(new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.025, 8, 32), white), 0, 0.1, -0.02, head);
-  rim.rotation.x = Math.PI / 2; rim.scale.set(1, 1.1, 1);
-  const strap = add(new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.014, 6, 24, Math.PI), dark), 0, 0.02, 0.1, head);
-  strap.rotation.set(Math.PI, 0, 0);
+  add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.04), white), buckle.x, buckle.y, buckle.z, head);
   return g;
 }
