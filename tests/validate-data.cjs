@@ -1,0 +1,28 @@
+// Kontrola dat v repozitáři (data/*.json). Spuštění: node tests/validate-data.cjs
+const fs = require('fs'), path = require('path');
+const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
+const src = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+let bad = 0; const fail = (m) => { console.log('FAIL ' + m); bad++; };
+const config = read('data/config.json'), skins = read('data/skins.json'), parts = read('data/parts.json');
+
+if (!(config.reward > 0)) fail('config.reward musí být kladné');
+if (!(config.path.end > config.path.start)) fail('config.path.end musí být za start');
+for (const k of ['scream', 'fakeFaint', 'faint']) if (!(config[k] > 0)) fail(`config.${k} musí být kladné`);
+if (config.spawn.minInterval > config.spawn.interval) fail('spawn.minInterval nesmí být větší než interval');
+if (config.speed.max < config.speed.base) fail('speed.max nesmí být menší než base');
+
+const ids = (a) => a.map((x) => x.id);
+for (const [name, list] of [['skins', skins], ['parts', parts]]) {
+  if (new Set(ids(list)).size !== list.length) fail(`${name}: duplicitní id`);
+  for (const x of list) if (!x.id || !x.name) fail(`${name}: položka bez id/name: ${JSON.stringify(x)}`);
+}
+if (skins[0].id !== 'classic' || skins[0].price !== 0) fail('první vzhled musí být zdarma (classic), hráč s ním začíná');
+for (const s of skins) {
+  if (!(s.price >= 0)) fail(`skin ${s.id}: neplatná cena`);
+  if (s.id !== 'classic' && !src('js/otter.js').includes(`skin === '${s.id}'`)) fail(`skin ${s.id} nemá kód v js/otter.js`);
+}
+const partsCode = src('js/parts.js');
+for (const p of parts) if (!new RegExp(`\\b${p.id}\\s*\\(\\)\\s*\\{`).test(partsCode)) fail(`díl ${p.id} nemá builder v js/parts.js`);
+if (parts.filter((p) => p.onPath).length !== 1 || !parts.find((p) => p.id === 'bait' && p.onPath && p.limit === 1)) fail('musí existovat právě jedna návnada (bait, onPath, limit 1)');
+
+console.log(bad ? `\n${bad} chyb v datech` : 'Data jsou v pořádku'); process.exit(bad ? 1 : 0);

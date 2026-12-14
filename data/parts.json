@@ -1,0 +1,7 @@
+[
+  { "id": "bait",   "name": "Návnada",  "icon": "🐟", "onPath": true,  "limit": 1, "desc": "Spouštěč pasti. Stojí na cestě, vydra se mu nevyhne." },
+  { "id": "anvil",  "name": "Kovadlina","icon": "⚓", "onPath": false, "limit": 0, "desc": "Spadne a bouchne." },
+  { "id": "ball",   "name": "Koule",    "icon": "🔴", "onPath": false, "limit": 0, "desc": "Rozkutálí se." },
+  { "id": "spring", "name": "Pružina",  "icon": "🌀", "onPath": false, "limit": 0, "desc": "Vystřelí do výšky." },
+  { "id": "barrel", "name": "Sud",      "icon": "🛢️", "onPath": false, "limit": 0, "desc": "Převrátí se a poskočí." }
+]

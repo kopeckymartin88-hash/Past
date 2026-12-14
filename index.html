@@ -1,54 +1,49 @@
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><title>Pasti na vydry</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#bfe6ff;font-family:Arial,sans-serif}
-#hud{position:fixed;top:0;left:0;right:0;padding:12px 20px;background:#23283aee;color:#ffd54f;font-size:22px;font-weight:bold}
-#hud span{color:#cfd8dc;font-size:16px;margin-left:20px;font-weight:normal}</style></head>
-<body><div id="hud">🦦 Pasti na vydry<span>Koncept: 3D vydra se světle modrou helmou</span></div>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasti na vydry</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe6ff;font-family:Arial,Helvetica,sans-serif;user-select:none}
+#game,#game canvas{position:fixed;inset:0;display:block}
+#overlay{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;left:0;top:0;background:#fff;border:3px solid #222;border-radius:16px;padding:6px 12px;font-weight:bold;font-size:18px;white-space:nowrap;box-shadow:0 3px 0 #0003}
+.coin{position:absolute;font-size:30px;font-weight:bold;color:#ffd54f;text-shadow:0 2px 0 #7a5a00,0 0 6px #000a;animation:up 1.3s ease-out forwards;transform:translate(-50%,-100%)}
+@keyframes up{to{transform:translate(-50%,-260%);opacity:0}}
+#top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#23283af0;color:#fff}
+#top h1{margin:0;font-size:22px;color:#ffd54f}
+.pill{background:#37405a;border-radius:18px;padding:6px 14px;font-size:17px}
+#hint{flex:1;font-size:15px;color:#cfd8dc}#hint.warn{color:#ff8a80;font-weight:bold}
+button{font:inherit;cursor:pointer}
+#start{background:#43a047;color:#fff;border:0;border-radius:20px;padding:8px 22px;font-weight:bold;font-size:18px}
+#shopBtn{background:#ffb300;color:#222;border:0;border-radius:20px;padding:8px 16px;font-weight:bold}
+#toolbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:#23283af0;padding:10px;border-radius:16px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:2px;background:#3d4566;color:#fff;border:3px solid transparent;border-radius:12px;padding:6px 14px;min-width:84px;font-size:13px}
+.tool span{font-size:26px}.tool.on{border-color:#ffd54f;background:#4d5780}
+#clear{background:#5a2f2f;color:#fff;border:0;border-radius:12px;padding:6px 12px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.panel{background:#2f3550;color:#fff;border-radius:18px;padding:22px;max-width:94vw;text-align:center}
+.panel h2{margin:0 0 6px;color:#ffd54f}
+#cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.card{background:#3d4566;border-radius:14px;padding:10px;width:200px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.card img{width:150px;height:190px;object-fit:contain;background:#cfe9ff;border-radius:10px}
+.card small{color:#cfd8dc;min-height:34px}
+.card button{background:#43a047;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:bold}
+.card button:disabled{background:#59607a;color:#b0b6c8;cursor:default}
+.panel > button{background:#ffb300;color:#222;border:0;border-radius:12px;padding:8px 20px;font-weight:bold;font-size:16px}
+</style></head>
+<body>
+<div id="game"></div><div id="overlay"></div>
+<div id="top">
+  <h1>🦦 Pasti na vydry</h1>
+  <span class="pill">🪙 <b id="coins">0</b></span><span class="pill">Chyceno: <b id="caught">0</b></span>
+  <span id="hint"></span>
+  <button id="shopBtn">🛍 Obchod</button><button id="start">▶ Start</button>
+</div>
+<div id="toolbar"></div>
+<div style="position:fixed;bottom:22px;right:18px"><button id="clear">🗑 Vyčistit díly</button></div>
+<div id="over" class="modal"><div class="panel"><h2>Vydra prošla!</h2><p>Chyceno vyder: <b id="over-caught">0</b></p><button id="again">Hrát znovu</button></div></div>
+<div id="shop" class="modal"><div class="panel"><h2>Obchod s vydrami</h2><div>Máš <b id="shop-coins">0</b> 🪙</div><div id="cards"></div><button id="shopClose">Zavřít</button></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script type="module">
-import * as THREE from './vendor/three.module.js';
-import { createOtter } from './js/otter.js';
-
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true;
-document.body.appendChild(renderer.domElement);
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xbfe6ff); scene.fog = new THREE.Fog(0xbfe6ff, 20, 45);
-const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
-const close = location.search.includes('closeup');
-if (close) { camera.position.set(1.2, 1.8, 5.2); camera.lookAt(.9, 1.1, .6); } else { camera.position.set(-1, 4.5, 12); camera.lookAt(1.2, 2.2, .6); }
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0x6a8f5a, 0.9));
-const sun = new THREE.DirectionalLight(0xfff2cc, 1.6); sun.position.set(-6, 10, 6); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(sun);
-
-const mk = (geo, color, x, y, z, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: .8, ...o })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
-mk(new THREE.BoxGeometry(30, .4, 12), 0x5fae57, 0, -.2, -2);           // tráva
-mk(new THREE.BoxGeometry(30, .05, 2.2), 0xc9a66b, 0, .03, 0.6);        // cesta
-const river = mk(new THREE.BoxGeometry(30, .3, 8), 0x3b8fd0, 0, -.25, 7.4, { transparent: true, opacity: .85 });
-
-// vydra jde po cestě k návnadě
-const otter = createOtter(); otter.position.set(.4, 0, .6); otter.rotation.y = Math.PI / 2; otter.scale.setScalar(.9); scene.add(otter);
-
-// JEDINÁ návnada = spouštěč pasti (vydra po ní sáhne = past se spustí)
-mk(new THREE.CylinderGeometry(.5, .55, .1, 24), 0x6d4c41, 2.4, .08, .6, { emissive: 0x331a00 });   // podstavec
-const fish = mk(new THREE.SphereGeometry(.26, 16, 12), 0x90a4ae, 2.4, .3, .6); fish.scale.set(1.8, .8, .7);
-mk(new THREE.ConeGeometry(.16, .3, 4), 0x90a4ae, 1.9, .3, .6).rotation.z = Math.PI / 2;
-// lanko od návnady k závaží (spojení spouštěče s pastí)
-scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(2.4, .35, .6), new THREE.Vector3(1.8, 1.8, .6), new THREE.Vector3(2.0, 3.4, .6), new THREE.Vector3(1.9, 5.3, .6)]), 30, .03, 6), new THREE.MeshStandardMaterial({ color: 0xff9800, emissive: 0xaa5500 })));
-
-// šibenice s kovadlinou přímo nad vydrou (sloupky po stranách, ať nezakrývají vydru)
-mk(new THREE.BoxGeometry(.22, 5.4, .22), 0x7b5a3a, -1.1, 2.7, .6); mk(new THREE.BoxGeometry(.22, 5.4, .22), 0x7b5a3a, 1.9, 2.7, .6);
-mk(new THREE.BoxGeometry(3.2, .25, .25), 0x7b5a3a, .4, 5.4, .6);
-mk(new THREE.CylinderGeometry(.02, .02, 1.1, 6), 0x444444, .4, 4.75, .6);
-const anvil = mk(new THREE.BoxGeometry(1.2, .8, .9), 0x607d8b, .4, 3.8, .6, { metalness: .6, roughness: .4 });
-
-// kameny a strom
-for (const [x, z] of [[5, 3.4], [-5.2, 3.6], [6, -3]]) mk(new THREE.DodecahedronGeometry(.5), 0x8d8d8d, x, .25, z);
-mk(new THREE.CylinderGeometry(.25, .35, 3, 10), 0x7b5a3a, 6.5, 1.5, -2.5);
-mk(new THREE.SphereGeometry(1.6, 16, 12), 0x4e9c4a, 6.5, 3.8, -2.5);
-
-renderer.render(scene, camera);
-(function loop(t) { otter.position.y = Math.abs(Math.sin(t / 220)) * .05; renderer.render(scene, camera); requestAnimationFrame(loop); })(0);
-window.__ready = true;
-</script></body></html>
+<script type="module" src="js/main.js"></script>
+</body></html>

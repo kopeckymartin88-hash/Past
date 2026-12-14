@@ -1,2 +1,32 @@
-# Past
-Past – nová hra
+# Pasti na vydry
+
+Webová 3D hra (Three.js, bez build kroku). Vydry v **světle modrých cyklistických helmách** jdou po dráze a nesmí ji projít.
+Hráč jim stráží cestu pastí: **návnada** na cestě je spouštěč pasti. Vydra stoupne na návnadu, na 1 s se zastaví,
+křičí a mává rukama, předstírá omdlení a pak omdlí ve stoje. Za každou vydru je **100 penízků**, za ně se v obchodě
+kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař…). Když vydra projde koncem dráhy, hráč prohrál.
+
+## Pravidla pasti
+- Ovládání jen myší: vyber díl v liště dole, klikni do scény. Pravé tlačítko díl smaže.
+- **Návnada je jen jedna** a leží na cestě – vydra se jí nemůže vyhnout.
+- Ostatní díly (kovadlina, koule, pružina, sud) se pokládají volně kamkoli mimo dráhu. Jejich rozložení je úplně jedno:
+  **past se vždycky spustí**, díly jsou jen představení.
+- Past je **jednorázová**: po spuštění se rozpadne, stačí znovu postavit návnadu.
+- Helma vydru nechrání, je jen vzhled.
+
+## Spuštění
+```
+npm start          # http://localhost:8080
+```
+(nebo libovolný statický server v kořeni repozitáře)
+
+## Data (`data/`)
+- `config.json` – odměna, délka dráhy, časování reakce vydry, vlny a rychlost
+- `skins.json` – vzhledy vyder a jejich ceny (kód vzhledu je v `js/otter.js`)
+- `parts.json` – díly pasti (kód a animace jsou v `js/parts.js`)
+
+## Testy
+```
+npm test           # kontrola dat + end-to-end test v prohlížeči (Playwright)
+```
+E2E test hraje hru myší, ověřuje zastavení vydry, odměnu, prohru, nákup vzhledu a že se **náhodně poskládaná past vždy spustí**.
+Screenshoty z testů se ukládají do `docs/`.

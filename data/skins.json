@@ -1,0 +1,6 @@
+[
+  { "id": "classic",   "name": "Obyčejná vydra", "price": 0,   "desc": "Hnědá vydra v cyklistické helmě." },
+  { "id": "scientist", "name": "Šílený vědec",   "price": 200, "desc": "Laboratorní plášť, brýle a rozcuchané vlasy." },
+  { "id": "beekeeper", "name": "Včelař",         "price": 300, "desc": "Pruhovaný oblek, síťka a věrná včelka." },
+  { "id": "chef",      "name": "Kuchař",         "price": 400, "desc": "Kuchařská zástěra, čepice a knír." }
+]
