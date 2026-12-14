@@ -91,7 +91,7 @@
     <use href="#otter" transform="translate(260,330) scale(.9)"/>
     <path d="M360,395 h70" stroke="#fff" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/>
     <rect x="240" y="270" width="170" height="30" rx="15" fill="#fff" opacity=".92"/>
-    <text x="325" y="291" text-anchor="middle" font-size="14" fill="#333">„Helma mě ochrání!“</text>
+    <text x="325" y="291" text-anchor="middle" font-size="14" fill="#333">„Mám helmu!“</text>
 
     <!-- popisek pravidla -->
     <rect x="22" y="22" width="330" height="78" rx="12" fill="#fff" opacity=".93"/>
@@ -131,7 +131,7 @@
   <rect x="0" y="624" width="980" height="136" fill="#23283a"/>
   <text x="24" y="660" font-size="16" font-weight="bold" fill="#ffd54f">Cíl úrovně</text>
   <text x="24" y="686" font-size="15" fill="#cfd8dc">Postav past a chyť 3 vydry v helmách dřív, než dojdou k návnadě a uplavou.</text>
-  <text x="24" y="712" font-size="15" fill="#cfd8dc">Helma vydru chrání před malými údery – potřebuješ těžký výsledek (kovadlina, síť…).</text>
+  <text x="24" y="712" font-size="15" fill="#cfd8dc">Helma je jen ozdoba – past zasáhne každou vydru, i s helmou.</text>
   <text x="24" y="738" font-size="15" fill="#a5d6a7">Tip: pořadí spouštěčů je jedno – všechny zapojené spouštěče se vždy aktivují.</text>
   <rect x="800" y="640" width="156" height="40" rx="10" fill="#37405a"/><text x="878" y="666" text-anchor="middle" font-size="16" fill="#fff">↶ Zpět</text>
   <rect x="800" y="692" width="156" height="40" rx="10" fill="#37405a"/><text x="878" y="718" text-anchor="middle" font-size="16" fill="#fff">🗑 Vyčistit</text>
