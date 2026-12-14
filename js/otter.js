@@ -3,7 +3,7 @@ import * as THREE from '../vendor/three.module.js';
 // 3D vydra se světle modrou cyklistickou helmou (poskládaná z jednoduchých těles)
 export const HELMET_COLOR = 0x8fd3ff;
 
-export function createOtter() {
+export function createOtter({ upright = true } = {}) {
   const g = new THREE.Group();
   const fur = new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.9 });
   const belly = new THREE.MeshStandardMaterial({ color: 0xd9b48a, roughness: 0.9 });
@@ -19,10 +19,15 @@ export function createOtter() {
   bel.scale.set(1, 0.9, 1.5);
   // ocas
   const tail = add(new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.3, 12), fur), 0, 0.42, -1.1);
-  tail.rotation.x = -Math.PI / 2 - 0.15;
-  // nohy
-  for (const [x, z] of [[-0.28, 0.45], [0.28, 0.45], [-0.28, -0.4], [0.28, -0.4]]) {
-    add(new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.22, 6, 10), fur), x, 0.2, z);
+  tail.rotation.x = -Math.PI / 2 + 0.1; tail.position.set(0, 0.3, -1.45);
+  // nohy: zadní nohy nesou vydru (u vzpřímené pózy), přední „ruce“ visí před břichem
+  for (const x of [-0.26, 0.26]) {
+    const hind = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.35, 6, 10), fur), x, 0.4, -0.62);
+    hind.rotation.x = Math.PI / 2;
+    const foot = add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 8), fur), x, 0.4, -1.05);
+    foot.scale.set(1, 0.6, 1.5);
+    const arm = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.3, 6, 10), fur), x * 1.35, 0.28, 0.4);
+    arm.rotation.x = Math.PI / 2;
   }
   // hlava
   const head = new THREE.Group(); head.position.set(0, 1.05, 0.85); g.add(head);
@@ -84,5 +89,11 @@ export function createOtter() {
     link(new THREE.Vector3(s2 * 0.34, -0.12, 0.15), buckle);                                    // pod bradu
   }
   add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.04), white), buckle.x, buckle.y, buckle.z, head);
-  return g;
+  if (!upright) return g;
+  // postavit na zadní: tělo svisle, hlava zůstává otočená dopředu
+  const wrap = new THREE.Group();
+  g.rotation.x = -1.33; g.position.set(0, 1.15, 0.0);
+  head.rotation.x = 1.15;
+  wrap.add(g);
+  return wrap;
 }

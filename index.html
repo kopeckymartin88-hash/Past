@@ -16,7 +16,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xbfe6ff); scene.fog = new THREE.Fog(0xbfe6ff, 20, 45);
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
 const close = location.search.includes('closeup');
-if (close) { camera.position.set(-1.2, 2.2, 3.2); camera.lookAt(-2.3, 1.1, .8); } else { camera.position.set(-2, 6, 11.5); camera.lookAt(1.2, .8, .6); }
+if (close) { camera.position.set(1.2, 1.8, 5.2); camera.lookAt(.9, 1.1, .6); } else { camera.position.set(-1, 4.5, 12); camera.lookAt(1.2, 2.2, .6); }
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x6a8f5a, 0.9));
 const sun = new THREE.DirectionalLight(0xfff2cc, 1.6); sun.position.set(-6, 10, 6); sun.castShadow = true;
@@ -28,24 +28,20 @@ mk(new THREE.BoxGeometry(30, .05, 2.2), 0xc9a66b, 0, .03, 0.6);        // cesta
 const river = mk(new THREE.BoxGeometry(30, .3, 8), 0x3b8fd0, 0, -.25, 7.4, { transparent: true, opacity: .85 });
 
 // vydra jde po cestě k návnadě
-const otter = createOtter(); otter.position.set(-2.6, 0, .6); otter.rotation.y = Math.PI / 2; otter.scale.setScalar(.85); scene.add(otter);
+const otter = createOtter(); otter.position.set(.4, 0, .6); otter.rotation.y = Math.PI / 2; otter.scale.setScalar(.9); scene.add(otter);
 
-// spouštěče JSOU návnady: každá návnada je spouštěč pasti (vydra po ní sáhne = past se spustí)
-const baits = [[.4, .6, 0xe57373], [1.9, 1.2, 0xffd54f], [3.6, .6, 0x90a4ae], [2.4, -.5, 0xa5d6a7]];
-baits.forEach(([x, z, c]) => {
-  mk(new THREE.CylinderGeometry(.5, .55, .1, 24), 0x6d4c41, x, .08, z, { emissive: 0x331a00 });   // podstavec
-  const f = mk(new THREE.SphereGeometry(.26, 16, 12), c, x, .3, z); f.scale.set(1.8, .8, .7);      // ryba
-  mk(new THREE.ConeGeometry(.16, .3, 4), c, x - .5, .3, z).rotation.z = Math.PI / 2;               // ocas ryby
-});
-// propojení spouštěčů (provázky)
-const pts = [[3.6, .1, .6], [2.4, .1, -.5], [1.9, .1, 1.2], [.4, .1, .6]].map(p => new THREE.Vector3(...p));
-scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .035, 6), new THREE.MeshStandardMaterial({ color: 0xff9800, emissive: 0xaa5500 })));
+// JEDINÁ návnada = spouštěč pasti (vydra po ní sáhne = past se spustí)
+mk(new THREE.CylinderGeometry(.5, .55, .1, 24), 0x6d4c41, 2.4, .08, .6, { emissive: 0x331a00 });   // podstavec
+const fish = mk(new THREE.SphereGeometry(.26, 16, 12), 0x90a4ae, 2.4, .3, .6); fish.scale.set(1.8, .8, .7);
+mk(new THREE.ConeGeometry(.16, .3, 4), 0x90a4ae, 1.9, .3, .6).rotation.z = Math.PI / 2;
+// lanko od návnady k závaží (spojení spouštěče s pastí)
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(2.4, .35, .6), new THREE.Vector3(1.8, 1.8, .6), new THREE.Vector3(2.0, 3.4, .6), new THREE.Vector3(1.9, 5.3, .6)]), 30, .03, 6), new THREE.MeshStandardMaterial({ color: 0xff9800, emissive: 0xaa5500 })));
 
-// galgy s kovadlinou nad cestou
-mk(new THREE.BoxGeometry(.2, 4, .2), 0x7b5a3a, -.6, 2, -1.4); mk(new THREE.BoxGeometry(.2, 4, .2), 0x7b5a3a, -.6, 2, 2.6);
-mk(new THREE.BoxGeometry(.25, .25, 4.2), 0x7b5a3a, -.6, 4, .6);
-mk(new THREE.CylinderGeometry(.02, .02, 1.4, 6), 0x444444, -.6, 3.3, .6);
-const anvil = mk(new THREE.BoxGeometry(1.2, .8, .9), 0x607d8b, -.6, 2.3, .6, { metalness: .6, roughness: .4 });
+// šibenice s kovadlinou přímo nad vydrou (sloupky po stranách, ať nezakrývají vydru)
+mk(new THREE.BoxGeometry(.22, 5.4, .22), 0x7b5a3a, -1.1, 2.7, .6); mk(new THREE.BoxGeometry(.22, 5.4, .22), 0x7b5a3a, 1.9, 2.7, .6);
+mk(new THREE.BoxGeometry(3.2, .25, .25), 0x7b5a3a, .4, 5.4, .6);
+mk(new THREE.CylinderGeometry(.02, .02, 1.1, 6), 0x444444, .4, 4.75, .6);
+const anvil = mk(new THREE.BoxGeometry(1.2, .8, .9), 0x607d8b, .4, 3.8, .6, { metalness: .6, roughness: .4 });
 
 // kameny a strom
 for (const [x, z] of [[5, 3.4], [-5.2, 3.6], [6, -3]]) mk(new THREE.DodecahedronGeometry(.5), 0x8d8d8d, x, .25, z);
