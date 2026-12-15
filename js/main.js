@@ -1,8 +1,12 @@
 import * as THREE from '../vendor/three.module.js';
-import { createOtter, HEAD_BASE } from './otter.js';
-import { createPart, snapshot, blend, restore } from './parts.js';
 
-const load = (n) => fetch(`data/${n}.json`).then((r) => r.json());
+// Verze souborů hry: index.html načítá main.js s `?v=<čas>` a stejná verze se přidá ke všem souborům hry,
+// takže prohlížeč po aktualizaci nikdy nepoužije starou verzi z mezipaměti. (Knihovna three.js se nemění a cachuje se normálně.)
+const V = new URL(import.meta.url).search;
+const { createOtter, HEAD_BASE } = await import('./otter.js' + V);
+const { createPart, snapshot, blend, restore } = await import('./parts.js' + V);
+
+const load = (n) => fetch(`data/${n}.json${V}`, { cache: 'no-store' }).then((r) => r.json());
 const [config, skins, partDefs] = await Promise.all([load('config'), load('skins'), load('parts')]);
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

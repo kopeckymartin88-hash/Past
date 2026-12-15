@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="cs"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pasti na vydry</title>
 <style>
 *{box-sizing:border-box}
@@ -47,5 +48,5 @@ button{font:inherit;cursor:pointer}
 <div id="won" class="modal"><div class="panel"><h2>Level <span id="won-level">1</span> splněn! 🎉</h2><p>Zastavil jsi všechny vydry a získal <b id="won-coins">0</b> 🪙</p><p>V dalším levelu vydrží <b id="won-next">3</b> údery. Budou silnější!</p><button id="againWon">Další level ▶</button></div></div>
 <div id="shop" class="modal"><div class="panel"><h2>Obchod s vydrami</h2><div>Máš <b id="shop-coins">0</b> 🪙</div><div id="cards"></div><button id="shopClose">Zavřít</button></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script type="module" src="js/main.js"></script>
+<script type="module">import('./js/main.js?v=' + Date.now());</script>
 </body></html>

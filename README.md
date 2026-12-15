@@ -17,7 +17,7 @@ kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař…). Když 
 
 ## Spuštění
 ```
-npm start          # http://localhost:8080
+npm start          # http://localhost:8080 (server bez cache, vždy aktuální verze)
 ```
 (nebo libovolný statický server v kořeni repozitáře)
 

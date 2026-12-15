@@ -14,9 +14,11 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await (await b.newContext({ viewport: { width: 1280, height: 760 } })).newPage();
   const errors = []; p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  const requested = []; p.on('request', (r) => requested.push(r.url()));
   await p.goto('http://localhost:8766/'); await p.waitForFunction('window.__ready', null, { timeout: 30000 });
   const G = (fn, arg) => p.evaluate(fn, arg);
 
+  check(['main.js', 'otter.js', 'parts.js', 'config.json', 'skins.json', 'parts.json'].every((f) => requested.some((u) => u.includes(f + '?v='))), 'soubory hry se načítají s číslem verze (po aktualizaci žádná stará cache)');
   check((await G(() => __game.state.coins)) === 0, 'hra začíná s 0 penízky');
   check(await G(() => !!__game.getBait() && __game.getBait().position.z === 0), 'návnada je nachystaná na cestě');
   check((await p.$$('.tool[data-id="bait"]')).length === 0, 'návnada není v liště nástrojů (pokládat se nedá)');
