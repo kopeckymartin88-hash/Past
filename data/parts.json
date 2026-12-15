@@ -48,7 +48,8 @@
     "icon": "💣",
     "hits": 1,
     "blast": true,
-    "desc": "Dolétne k vydře, chvíli syčí a vybuchne: vydru odhodí pryč z dráhy. Pokládá se na cestu."
+    "desc": "Leží tam, kam ho položíš, chvíli syčí a vybuchne na svém místě: udělá díru a vydru odhodí, jen když stojí do 96 cm od něj. Pokládá se na cestu.",
+    "radius": 2.4
   },
   {
     "id": "bait",

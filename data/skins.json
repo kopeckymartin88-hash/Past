@@ -52,5 +52,2048 @@
     "name": "Král",
     "price": 1000,
     "desc": "Červený plášť s hermelínem a zlatá koruna."
+  },
+  {
+    "id": "cowboy",
+    "name": "Kovboj",
+    "price": 600,
+    "desc": "Hnědá vesta, široký klobouk a šátek.",
+    "look": {
+      "coat": "#8d6e63",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#6d4c41",
+          "pos": [
+            0,
+            0.6,
+            0
+          ],
+          "size": [
+            0.62,
+            0.62,
+            0.05
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#6d4c41",
+          "pos": [
+            0,
+            0.78,
+            0
+          ],
+          "size": [
+            0.3,
+            0.38,
+            0.32
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#b71c1c",
+          "pos": [
+            0,
+            0.64,
+            0
+          ],
+          "size": [
+            0.37,
+            0.025
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#c62828",
+          "pos": [
+            0,
+            0.5,
+            0
+          ],
+          "size": [
+            0.46,
+            0.07
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#ffd54f",
+          "pos": [
+            0,
+            -0.1,
+            0.5
+          ],
+          "size": [
+            0.12,
+            0.1,
+            0.04
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "wizard",
+    "name": "Čaroděj",
+    "price": 700,
+    "desc": "Špičatý klobouk plný hvězd a dlouhý vous.",
+    "look": {
+      "coat": "#5e35b1",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#4527a0",
+          "pos": [
+            0,
+            0.6,
+            0
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.04
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cone",
+          "color": "#4527a0",
+          "pos": [
+            0,
+            1.05,
+            0
+          ],
+          "size": [
+            0.38,
+            0.9
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#ffd600",
+          "pos": [
+            0.1,
+            0.85,
+            0.3
+          ],
+          "size": [
+            0.05
+          ],
+          "emissive": "#ffab00"
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#ffd600",
+          "pos": [
+            -0.12,
+            1.0,
+            0.2
+          ],
+          "size": [
+            0.04
+          ],
+          "emissive": "#ffab00"
+        },
+        {
+          "on": "head",
+          "shape": "cone",
+          "color": "#eeeeee",
+          "pos": [
+            0,
+            -0.45,
+            0.3
+          ],
+          "size": [
+            0.22,
+            0.7
+          ],
+          "rot": [
+            180,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "cone",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            0.1,
+            0.48
+          ],
+          "size": [
+            0.05,
+            0.1
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ],
+          "emissive": "#ffab00"
+        }
+      ]
+    }
+  },
+  {
+    "id": "santa",
+    "name": "Santa",
+    "price": 700,
+    "desc": "Červená čepice s bambulí a bílý vous.",
+    "look": {
+      "coat": "#d32f2f",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cone",
+          "color": "#e53935",
+          "pos": [
+            0,
+            0.88,
+            -0.05
+          ],
+          "size": [
+            0.4,
+            0.6
+          ],
+          "rot": [
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#fafafa",
+          "pos": [
+            0,
+            0.6,
+            0
+          ],
+          "size": [
+            0.4,
+            0.07
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#fafafa",
+          "pos": [
+            0.14,
+            1.18,
+            -0.05
+          ],
+          "size": [
+            0.09
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#fafafa",
+          "pos": [
+            0,
+            -0.3,
+            0.3
+          ],
+          "size": [
+            0.2
+          ],
+          "scale": [
+            1.2,
+            1.3,
+            0.7
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#212121",
+          "pos": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            0.47,
+            0.07
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#ffc107",
+          "pos": [
+            0,
+            -0.1,
+            0.5
+          ],
+          "size": [
+            0.14,
+            0.1,
+            0.04
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "clown",
+    "name": "Šašek",
+    "price": 800,
+    "desc": "Barevný oblek, červený nos a duhová paruka.",
+    "look": {
+      "coat": "#fdd835",
+      "items": [
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#e53935",
+          "pos": [
+            0,
+            -0.1,
+            0.42
+          ],
+          "size": [
+            0.12
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#43a047",
+          "pos": [
+            0.38,
+            0.2,
+            0
+          ],
+          "size": [
+            0.16
+          ],
+          "mirror": true
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#e53935",
+          "pos": [
+            0.3,
+            0.4,
+            0.1
+          ],
+          "size": [
+            0.16
+          ],
+          "mirror": true
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#1e88e5",
+          "pos": [
+            0.12,
+            0.1,
+            0.34
+          ],
+          "size": [
+            0.07
+          ],
+          "mirror": true
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#e53935",
+          "pos": [
+            0,
+            0.15,
+            0.5
+          ],
+          "size": [
+            0.08
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#1e88e5",
+          "pos": [
+            0,
+            -0.1,
+            0.5
+          ],
+          "size": [
+            0.08
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#43a047",
+          "pos": [
+            0,
+            -0.35,
+            0.5
+          ],
+          "size": [
+            0.08
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#8e24aa",
+          "pos": [
+            0,
+            0.5,
+            0
+          ],
+          "size": [
+            0.47,
+            0.09
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "doctor",
+    "name": "Doktor",
+    "price": 800,
+    "desc": "Bílý plášť, čelní zrcátko a stetoskop.",
+    "look": {
+      "coat": "#fafafa",
+      "items": [
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#bdbdbd",
+          "pos": [
+            0,
+            0.5,
+            0.1
+          ],
+          "size": [
+            0.4,
+            0.03
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#e0e0e0",
+          "pos": [
+            0,
+            0.55,
+            0.38
+          ],
+          "size": [
+            0.1,
+            0.1,
+            0.03
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "torus",
+          "color": "#37474f",
+          "pos": [
+            0,
+            0.3,
+            0.5
+          ],
+          "size": [
+            0.18,
+            0.025
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#78909c",
+          "pos": [
+            0,
+            0.1,
+            0.55
+          ],
+          "size": [
+            0.06
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#e53935",
+          "pos": [
+            0.15,
+            0.1,
+            0.5
+          ],
+          "size": [
+            0.12,
+            0.03,
+            0.04
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#e53935",
+          "pos": [
+            0.15,
+            0.1,
+            0.5
+          ],
+          "size": [
+            0.03,
+            0.12,
+            0.04
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "police",
+    "name": "Policista",
+    "price": 900,
+    "desc": "Modrá uniforma, čepice, odznak a píšťalka.",
+    "look": {
+      "coat": "#1a237e",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#0d1b5e",
+          "pos": [
+            0,
+            0.62,
+            0
+          ],
+          "size": [
+            0.4,
+            0.43,
+            0.2
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#0d1b5e",
+          "pos": [
+            0,
+            0.5,
+            0.35
+          ],
+          "size": [
+            0.3,
+            0.3,
+            0.03
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            0.65,
+            0.4
+          ],
+          "size": [
+            0.1,
+            0.1,
+            0.03
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#ffd600",
+          "pos": [
+            0.2,
+            0.2,
+            0.5
+          ],
+          "size": [
+            0.12,
+            0.14,
+            0.04
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#111111",
+          "pos": [
+            0,
+            -0.15,
+            0
+          ],
+          "size": [
+            0.47,
+            0.07
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#bdbdbd",
+          "pos": [
+            -0.1,
+            0.4,
+            0.5
+          ],
+          "size": [
+            0.05
+          ],
+          "metal": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "samurai",
+    "name": "Samuraj",
+    "price": 1000,
+    "desc": "Rudá zbroj a rohatá přilba.",
+    "look": {
+      "coat": "#b71c1c",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#37474f",
+          "pos": [
+            0,
+            0.58,
+            0
+          ],
+          "size": [
+            0.45,
+            0.45,
+            0.1
+          ],
+          "metal": true
+        },
+        {
+          "on": "head",
+          "shape": "cone",
+          "color": "#ffd600",
+          "pos": [
+            0.3,
+            0.9,
+            0
+          ],
+          "size": [
+            0.05,
+            0.5
+          ],
+          "rot": [
+            0,
+            0,
+            -25
+          ],
+          "mirror": true,
+          "metal": true
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            0.7,
+            0.4
+          ],
+          "size": [
+            0.3,
+            0.05,
+            0.04
+          ],
+          "metal": true
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#212121",
+          "pos": [
+            0,
+            -0.08,
+            0.33
+          ],
+          "size": [
+            0.5,
+            0.2,
+            0.1
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#37474f",
+          "pos": [
+            0.5,
+            0.55,
+            0
+          ],
+          "size": [
+            0.35,
+            0.2,
+            0.5
+          ],
+          "mirror": true,
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#212121",
+          "pos": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            0.48,
+            0.09
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "viking",
+    "name": "Viking",
+    "price": 1000,
+    "desc": "Rohatá helma, copánky a kožešina.",
+    "look": {
+      "coat": "#795548",
+      "items": [
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#9e9e9e",
+          "pos": [
+            0,
+            0.5,
+            0
+          ],
+          "size": [
+            0.44
+          ],
+          "scale": [
+            1,
+            0.6,
+            1
+          ],
+          "metal": true
+        },
+        {
+          "on": "head",
+          "shape": "cone",
+          "color": "#f5f5dc",
+          "pos": [
+            0.42,
+            0.72,
+            0
+          ],
+          "size": [
+            0.08,
+            0.4
+          ],
+          "rot": [
+            0,
+            0,
+            -35
+          ],
+          "mirror": true
+        },
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#ff8f00",
+          "pos": [
+            0.3,
+            -0.25,
+            0.2
+          ],
+          "size": [
+            0.07,
+            0.05,
+            0.5
+          ],
+          "mirror": true
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#6d4c41",
+          "pos": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.5,
+            0.1
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#4e342e",
+          "pos": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            0.47,
+            0.07
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "superhero",
+    "name": "Superhrdina",
+    "price": 1100,
+    "desc": "Maska, červený plášť a znak na hrudi.",
+    "look": {
+      "coat": "#1565c0",
+      "items": [
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#e53935",
+          "pos": [
+            0,
+            0.08,
+            0.36
+          ],
+          "size": [
+            0.55,
+            0.14,
+            0.08
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#c62828",
+          "pos": [
+            0,
+            0.5,
+            -0.5
+          ],
+          "size": [
+            0.85,
+            0.06,
+            1.4
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            0.2,
+            0.5
+          ],
+          "size": [
+            0.15
+          ],
+          "scale": [
+            1,
+            1,
+            0.3
+          ],
+          "emissive": "#ff8f00"
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            0.47,
+            0.06
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "detective",
+    "name": "Detektiv",
+    "price": 1100,
+    "desc": "Plášť, čepice a lupa.",
+    "look": {
+      "coat": "#8d7b5a",
+      "items": [
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#6d5d3f",
+          "pos": [
+            0,
+            0.52,
+            0
+          ],
+          "size": [
+            0.43
+          ],
+          "scale": [
+            1,
+            0.55,
+            1
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#6d5d3f",
+          "pos": [
+            0,
+            0.55,
+            0.42
+          ],
+          "size": [
+            0.4,
+            0.03,
+            0.25
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#6d5d3f",
+          "pos": [
+            0,
+            0.55,
+            -0.42
+          ],
+          "size": [
+            0.4,
+            0.03,
+            0.25
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "torus",
+          "color": "#424242",
+          "pos": [
+            0.5,
+            0.15,
+            0.4
+          ],
+          "size": [
+            0.14,
+            0.03
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "cylinder",
+          "color": "#5d4037",
+          "pos": [
+            0.5,
+            -0.05,
+            0.4
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.3
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#4e342e",
+          "pos": [
+            0,
+            0.5,
+            0
+          ],
+          "size": [
+            0.48,
+            0.07
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "diver",
+    "name": "Potápěč",
+    "price": 1200,
+    "desc": "Neopren, maska a kyslíková bomba.",
+    "look": {
+      "coat": "#00838f",
+      "items": [
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#37474f",
+          "pos": [
+            0,
+            0.1,
+            0.38
+          ],
+          "size": [
+            0.6,
+            0.28,
+            0.1
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#80deea",
+          "pos": [
+            0,
+            0.1,
+            0.44
+          ],
+          "size": [
+            0.46,
+            0.18,
+            0.03
+          ],
+          "opacity": 0.7
+        },
+        {
+          "on": "body",
+          "shape": "cylinder",
+          "color": "#fdd835",
+          "pos": [
+            0.18,
+            0.3,
+            -0.45
+          ],
+          "size": [
+            0.16,
+            0.16,
+            0.9
+          ],
+          "mirror": true,
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#006064",
+          "pos": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            0.47,
+            0.06
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "painter",
+    "name": "Malíř",
+    "price": 1200,
+    "desc": "Baret, špinavá zástěra a barvy.",
+    "look": {
+      "coat": "#fff3e0",
+      "items": [
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#d32f2f",
+          "pos": [
+            0.05,
+            0.54,
+            0
+          ],
+          "size": [
+            0.4
+          ],
+          "scale": [
+            1.1,
+            0.4,
+            1.1
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#d32f2f",
+          "pos": [
+            0.05,
+            0.76,
+            0
+          ],
+          "size": [
+            0.05
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#1976d2",
+          "pos": [
+            0,
+            0.1,
+            0.5
+          ],
+          "size": [
+            0.12,
+            0.12,
+            0.04
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#43a047",
+          "pos": [
+            -0.2,
+            -0.2,
+            0.5
+          ],
+          "size": [
+            0.09
+          ],
+          "scale": [
+            1,
+            1,
+            0.3
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#fbc02d",
+          "pos": [
+            0.2,
+            -0.3,
+            0.5
+          ],
+          "size": [
+            0.08
+          ],
+          "scale": [
+            1,
+            1,
+            0.3
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "cylinder",
+          "color": "#6d4c41",
+          "pos": [
+            0.55,
+            0.1,
+            0.3
+          ],
+          "size": [
+            0.03,
+            0.03,
+            0.7
+          ],
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "rocker",
+    "name": "Rocker",
+    "price": 1300,
+    "desc": "Kožená bunda, číro a sluneční brýle.",
+    "look": {
+      "coat": "#212121",
+      "items": [
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#e91e63",
+          "pos": [
+            0,
+            0.62,
+            0
+          ],
+          "size": [
+            0.1,
+            0.35,
+            0.5
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#111111",
+          "pos": [
+            0,
+            0.08,
+            0.37
+          ],
+          "size": [
+            0.6,
+            0.12,
+            0.1
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#bdbdbd",
+          "pos": [
+            0.3,
+            0.4,
+            0.5
+          ],
+          "size": [
+            0.1,
+            0.1,
+            0.04
+          ],
+          "mirror": true,
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#bdbdbd",
+          "pos": [
+            0,
+            -0.1,
+            0
+          ],
+          "size": [
+            0.47,
+            0.04
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#8e24aa",
+          "pos": [
+            0.5,
+            0.05,
+            0.2
+          ],
+          "size": [
+            0.12,
+            0.9,
+            0.4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "farmer",
+    "name": "Farmář",
+    "price": 1300,
+    "desc": "Montérky, slamák a stéblo v puse.",
+    "look": {
+      "coat": "#1565c0",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#e6c35c",
+          "pos": [
+            0,
+            0.58,
+            0
+          ],
+          "size": [
+            0.6,
+            0.6,
+            0.04
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#e6c35c",
+          "pos": [
+            0,
+            0.7,
+            0
+          ],
+          "size": [
+            0.33,
+            0.36,
+            0.25
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#c62828",
+          "pos": [
+            0,
+            0.63,
+            0
+          ],
+          "size": [
+            0.36,
+            0.025
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#fbc02d",
+          "pos": [
+            0.1,
+            -0.25,
+            0.5
+          ],
+          "size": [
+            0.01,
+            0.01,
+            0.35
+          ],
+          "rot": [
+            60,
+            0,
+            30
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#1565c0",
+          "pos": [
+            0,
+            0.3,
+            0.5
+          ],
+          "size": [
+            0.45,
+            0.3,
+            0.04
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#ffd600",
+          "pos": [
+            0.15,
+            0.3,
+            0.54
+          ],
+          "size": [
+            0.04
+          ],
+          "mirror": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "fisherman",
+    "name": "Rybář",
+    "price": 1400,
+    "desc": "Žlutý pršiplášť, klobouk a ryba v ruce.",
+    "look": {
+      "coat": "#f9a825",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#f9a825",
+          "pos": [
+            0,
+            0.58,
+            0
+          ],
+          "size": [
+            0.55,
+            0.55,
+            0.05
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#f9a825",
+          "pos": [
+            0,
+            0.6,
+            0
+          ],
+          "size": [
+            0.43
+          ],
+          "scale": [
+            1,
+            0.7,
+            1
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#78909c",
+          "pos": [
+            0.6,
+            -0.1,
+            0.3
+          ],
+          "size": [
+            0.2
+          ],
+          "scale": [
+            0.4,
+            0.7,
+            1.5
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#e65100",
+          "pos": [
+            0,
+            -0.15,
+            0
+          ],
+          "size": [
+            0.47,
+            0.06
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mummy",
+    "name": "Mumie",
+    "price": 1500,
+    "desc": "Pokrytá obvazy od hlavy až k patě.",
+    "look": {
+      "coat": "#e0d4b8",
+      "items": [
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            -0.6,
+            0
+          ],
+          "size": [
+            0.475,
+            0.05
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            -0.3,
+            0
+          ],
+          "size": [
+            0.475,
+            0.05
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            0.0,
+            0
+          ],
+          "size": [
+            0.475,
+            0.05
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            0.3,
+            0
+          ],
+          "size": [
+            0.475,
+            0.05
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            0.6,
+            0
+          ],
+          "size": [
+            0.475,
+            0.05
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            -0.2,
+            0
+          ],
+          "size": [
+            0.4,
+            0.04
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            -0.05000000000000002,
+            0
+          ],
+          "size": [
+            0.4,
+            0.04
+          ],
+          "rot": [
+            98,
+            0,
+            6
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            0.09999999999999998,
+            0
+          ],
+          "size": [
+            0.4,
+            0.04
+          ],
+          "rot": [
+            106,
+            0,
+            12
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "torus",
+          "color": "#f5eedc",
+          "pos": [
+            0,
+            0.24999999999999994,
+            0
+          ],
+          "size": [
+            0.4,
+            0.04
+          ],
+          "rot": [
+            114,
+            0,
+            18
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#ffeb3b",
+          "pos": [
+            0.17,
+            0.08,
+            0.4
+          ],
+          "size": [
+            0.035
+          ],
+          "mirror": true,
+          "emissive": "#ffeb3b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vampire",
+    "name": "Upír",
+    "price": 1500,
+    "desc": "Černý plášť, bledá tvář a tesáky.",
+    "look": {
+      "coat": "#311b92",
+      "items": [
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#1a0033",
+          "pos": [
+            0,
+            0.5,
+            -0.5
+          ],
+          "size": [
+            1.0,
+            0.06,
+            1.4
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#b71c1c",
+          "pos": [
+            0,
+            0.3,
+            -0.46
+          ],
+          "size": [
+            0.7,
+            0.04,
+            1.1
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#212121",
+          "pos": [
+            0.0,
+            0.5,
+            0.45
+          ],
+          "size": [
+            0.9,
+            0.3,
+            0.1
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cone",
+          "color": "#ffffff",
+          "pos": [
+            0.07,
+            -0.27,
+            0.38
+          ],
+          "size": [
+            0.025,
+            0.1
+          ],
+          "rot": [
+            180,
+            0,
+            0
+          ],
+          "mirror": true
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#c62828",
+          "pos": [
+            0.17,
+            0.08,
+            0.4
+          ],
+          "size": [
+            0.03
+          ],
+          "mirror": true,
+          "emissive": "#ff1744"
+        }
+      ]
+    }
+  },
+  {
+    "id": "robot",
+    "name": "Robot",
+    "price": 1600,
+    "desc": "Plechový oblek s anténou a svítícíma očima.",
+    "look": {
+      "coat": "#78909c",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#546e7a",
+          "pos": [
+            0,
+            0.7,
+            0
+          ],
+          "size": [
+            0.02,
+            0.02,
+            0.4
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#ff1744",
+          "pos": [
+            0,
+            0.95,
+            0
+          ],
+          "size": [
+            0.07
+          ],
+          "emissive": "#ff1744"
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#455a64",
+          "pos": [
+            0.42,
+            0.15,
+            0
+          ],
+          "size": [
+            0.12,
+            0.25,
+            0.12
+          ],
+          "mirror": true,
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "box",
+          "color": "#455a64",
+          "pos": [
+            0,
+            0.2,
+            0.5
+          ],
+          "size": [
+            0.5,
+            0.4,
+            0.04
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "sphere",
+          "color": "#00e676",
+          "pos": [
+            0.1,
+            0.2,
+            0.53
+          ],
+          "size": [
+            0.05
+          ],
+          "mirror": true,
+          "emissive": "#00e676"
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#455a64",
+          "pos": [
+            0,
+            -0.3,
+            0
+          ],
+          "size": [
+            0.48,
+            0.05
+          ],
+          "metal": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "alien",
+    "name": "Mimozemšťan",
+    "price": 1800,
+    "desc": "Zelená kombinéza a svítící tykadla.",
+    "look": {
+      "coat": "#43a047",
+      "items": [
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#2e7d32",
+          "pos": [
+            0.15,
+            0.75,
+            0
+          ],
+          "size": [
+            0.015,
+            0.015,
+            0.5
+          ],
+          "rot": [
+            0,
+            0,
+            -15
+          ],
+          "mirror": true
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#76ff03",
+          "pos": [
+            0.23,
+            1.02,
+            0
+          ],
+          "size": [
+            0.09
+          ],
+          "mirror": true,
+          "emissive": "#76ff03"
+        },
+        {
+          "on": "head",
+          "shape": "sphere",
+          "color": "#000000",
+          "pos": [
+            0.17,
+            0.08,
+            0.33
+          ],
+          "size": [
+            0.14
+          ],
+          "scale": [
+            1,
+            1.4,
+            0.6
+          ],
+          "mirror": true
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#9e9e9e",
+          "pos": [
+            0,
+            0.3,
+            0
+          ],
+          "size": [
+            0.47,
+            0.05
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "cylinder",
+          "color": "#a5d6a7",
+          "pos": [
+            0,
+            0.5,
+            0.46
+          ],
+          "size": [
+            0.1,
+            0.1,
+            0.06
+          ],
+          "emissive": "#69f0ae"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pharaoh",
+    "name": "Faraon",
+    "price": 2000,
+    "desc": "Zlato, modré pruhy a posvátný vous.",
+    "look": {
+      "coat": "#fbc02d",
+      "items": [
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#1976d2",
+          "pos": [
+            0,
+            0.55,
+            0
+          ],
+          "size": [
+            0.82,
+            0.12,
+            0.9
+          ]
+        },
+        {
+          "on": "head",
+          "shape": "cone",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            0.75,
+            0.2
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "metal": true
+        },
+        {
+          "on": "head",
+          "shape": "box",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            0.0,
+            -0.3
+          ],
+          "size": [
+            0.8,
+            0.85,
+            0.18
+          ],
+          "metal": true
+        },
+        {
+          "on": "head",
+          "shape": "cylinder",
+          "color": "#1976d2",
+          "pos": [
+            0,
+            -0.5,
+            0.35
+          ],
+          "size": [
+            0.05,
+            0.07,
+            0.6
+          ],
+          "metal": true
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#1976d2",
+          "pos": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.5,
+            0.1
+          ]
+        },
+        {
+          "on": "body",
+          "shape": "ring",
+          "color": "#ffd600",
+          "pos": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.54,
+            0.04
+          ],
+          "metal": true
+        }
+      ]
+    }
   }
 ]

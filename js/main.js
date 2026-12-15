@@ -78,7 +78,7 @@ const bait = createPart('bait'); bait.position.set(config.bait.x, 0, 0); scene.a
 const lifeFor = (level) => config.life.base + (level - 1) * config.life.perLevel;
 function spawnOtter(forceSkin) {
   const skin = forceSkin || state.owned[Math.floor(Math.random() * state.owned.length)];
-  const wrap = createOtter({ skin });
+  const wrap = createOtter({ skin, look: skins.find((s) => s.id === skin)?.look });
   const root = new THREE.Group(); root.add(wrap); root.rotation.y = Math.PI / 2; root.scale.setScalar(1.2);
   root.position.set(P.start, 0, 0); scene.add(root);
   const speed = Math.min(config.speed.max, config.speed.base + state.spawned * config.speed.step);
@@ -117,9 +117,10 @@ function updateOtter(o, dt, time) {
     else setArms(o, () => 0.3, (i) => 0.9 + 0.3 * Math.sin(t * 20 + i));
     ud.head.rotation.x = HEAD_BASE - 0.35 + Math.sin(t * 9) * 0.1;
     while (o.hitPlan.length && t >= o.hitPlan[0].t) {                       // úder dopadl na vydru
-      const h = o.hitPlan.shift(); o.hits += h.n; o.kick = 1;
-      if (h.blast) { startFly(o, h.dir); return; }                       // výbuch: vydra odletí
-      coinPopup(o.root.position, `💥 ${Math.min(o.hits, o.need)}/${o.need}`, 'hit');
+      const h = o.hitPlan.shift(); o.hits += h.n;
+      if (h.hole) blastHole(h.hole.x, h.hole.z);                           // granát vybuchl tam, kde leží: díra
+      if (h.blast) { o.kick = 1; startFly(o, h.dir); return; }              // vydra v dosahu výbuchu odletí
+      if (h.n > 0) { o.kick = 1; coinPopup(o.root.position, `💥 ${Math.min(o.hits, o.need)}/${o.need}`, 'hit'); }
     }
     o.kick = Math.max(0, o.kick - dt * 2.5); w.rotation.x = Math.sin(t * 50) * 0.22 * o.kick;
     if (t >= o.decideAt) {
@@ -137,8 +138,8 @@ function updateOtter(o, dt, time) {
     r.x += o.vx * dt; r.z += o.vz * dt; r.y += o.vy * dt;
     w.rotation.z += o.spin * dt; w.rotation.x += 4 * dt; ud.setMouth(1); ud.setEyes(1);
     setArms(o, () => Math.sin(o.t * 25) * 1.2, () => 2.2);
-    while (o.blasts.length && o.t >= o.blasts[0].t) { o.blasts.shift(); blastHole(0, 0); }   // každý další výbuch zvětší díru o 5 cm
-    if (r.y <= 0 && o.vy < 0) { o.blasts.forEach(() => blastHole(0, 0)); poof(r); removeOtter(o); }
+    while (o.blasts.length && o.t >= o.blasts[0].t) { const b = o.blasts.shift(); blastHole(b.hole.x, b.hole.z); }   // každý další výbuch zvětší díru o 5 cm
+    if (r.y <= 0 && o.vy < 0) { poof(r); removeOtter(o); }
   } else if (o.state === 'fake') {                          // předstírá omdlení… a kouká jedním okem
     const u = o.t / C.fakeFaint, d = easeOut(clamp(u / 0.3, 0, 1));
     o.root.position.y = 0; w.rotation.z = Math.sin(o.t * 6) * 0.08 * d; w.rotation.x = 0;
@@ -187,14 +188,14 @@ function startFall(o, hole) {                               // vydra spadla do d
   state.caught++; addCoins(config.reward); coinPopup(o.root.position, `🕳️ +${config.reward} 🪙`); updateHint();
 }
 function startFly(o, dir) {                                 // vydra, kterou odhodil výbuch, se počítá jako zastavená
-  o.blasts = o.hitPlan.filter((h) => h.blast).map((h) => ({ t: h.t - o.t }));            // další granáty vybuchnou, i když vydra už letí
+  o.blasts = o.hitPlan.filter((h) => h.hole).map((h) => ({ t: h.t - o.t, hole: h.hole }));   // další granáty vybuchnou na svých místech, i když vydra už letí
   o.state = 'fly'; o.t = 0; o.hitPlan = []; o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁÁÁ…!');
   o.vx = dir.x * 5 + (Math.random() - 0.5); o.vz = dir.z * 5 - 4.5; o.vy = 9.5; o.spin = (Math.random() < 0.5 ? -1 : 1) * 9;
   o.root.position.y = 0.01; o.wrap.rotation.set(0, 0, 0);
-  blastHole(o.root.position.x - dir.x * 0.7, o.root.position.z - dir.z * 0.7);            // výbuch udělal do země díru / zvětšil ji
   state.caught++; addCoins(config.reward); coinPopup(o.root.position, `💥 +${config.reward} 🪙`); updateHint();
 }
 function removeOtter(o) {
+  (o.blasts || []).splice(0).forEach((b) => blastHole(b.hole.x, b.hole.z));            // nedohrané výbuchy se projeví vždy
   scene.remove(o.root); o.bubble?.remove();
   o.root.traverse((m) => { if (m.geometry) m.geometry.dispose(); });
   state.otters = state.otters.filter((x) => x !== o);
@@ -202,7 +203,8 @@ function removeOtter(o) {
 // kontext pro díl: kam míří (vydra) a jak daleko to má
 function ctxFor(p, target) {
   const dx = target.x - p.position.x, dz = target.z - p.position.z, dist = Math.hypot(dx, dz);
-  return { target, dx, dz, dist, dir: dist < 0.3 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(dx / dist, 0, dz / dist) };
+  const blastR = partDefs.find((d) => d.id === p.userData.partId)?.radius;
+  return { target, dx, dz, dist, blastR, dir: dist < 0.3 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(dx / dist, 0, dz / dist) };
 }
 const hitsOf = (p) => partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1;
 const isBlast = (p) => !!partDefs.find((d) => d.id === p.userData.partId)?.blast;     // výbuch odhodí vydru pryč (data/parts.json → blast)
@@ -213,7 +215,12 @@ function trigger(o) {                                       // vydra stoupla na 
   const fired = state.parts.filter((p) => !p.userData.step && !p.userData.busy);               // pasti se nerozpadají, jen se po spuštění znovu natáhnou
   fired.forEach((p) => { p.userData.busy = true; });
   const entries = fired.map((p) => ({ obj: p, ctx: ctxFor(p, target), delay: Math.min(0.5, Math.hypot(bp.x - p.position.x, bp.z - p.position.z) * 0.05) }));
-  o.hitPlan = entries.map((e) => ({ t: e.delay + e.obj.userData.impact(e.ctx), n: hitsOf(e.obj), blast: isBlast(e.obj), dir: e.ctx.dir })).sort((a, b) => a.t - b.t);
+  o.hitPlan = entries.map((e) => {
+    const t = e.delay + e.obj.userData.impact(e.ctx);
+    if (!isBlast(e.obj)) return { t, n: hitsOf(e.obj) };
+    const inRange = e.ctx.dist <= (e.ctx.blastR ?? 2.4);                    // výbuch je tam, kde leží granát; vydru odhodí jen v dosahu
+    return { t, n: inRange ? hitsOf(e.obj) : 0, blast: inRange, dir: e.ctx.dir, hole: { x: e.obj.position.x, z: e.obj.position.z } };
+  }).sort((a, b) => a.t - b.t);
   o.decideAt = Math.max(config.scream, ...o.hitPlan.map((h) => h.t + 0.35));
   state.firing.push({ t: 0, baitDone: false, bait: true, parts: entries });
   updateHint(); refreshHud();
@@ -321,8 +328,7 @@ renderer.setAnimationLoop((now) => {
 // ---------- UI ----------
 function refreshHud() { $('#level').textContent = state.level; $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
 function addCoins(n) { state.coins += n; persist(); refreshHud(); }
-const hasBlast = () => state.parts.some((p) => isBlast(p) && !p.userData.busy);
-const hitsNow = () => hasBlast() ? lifeFor(state.level) : state.parts.reduce((n, p) => n + (partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1), 0);
+const hitsNow = () => state.parts.reduce((n, p) => n + (partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1), 0);
 function updateHint() {
   const h = $('#hint'); h.classList.remove('warn');
   const need = lifeFor(state.level), n = hitsNow(), tail = `Údery pasti: ${n} / ${need}`;
@@ -389,7 +395,7 @@ function renderPreviews() {
   cam.position.set(0, 1.9, 7.5); cam.lookAt(0, 1.3, 0);
   s.add(new THREE.HemisphereLight(0xffffff, 0x886644, 1.2)); const l = new THREE.DirectionalLight(0xffffff, 1.4); l.position.set(3, 5, 6); s.add(l);
   for (const sk of skins) {
-    const o = createOtter({ skin: sk.id }); o.rotation.y = 0.5; o.userData.update(1); s.add(o);
+    const o = createOtter({ skin: sk.id, look: sk.look }); o.rotation.y = 0.5; o.userData.update(1); s.add(o);
     r.render(s, cam); previews[sk.id] = r.domElement.toDataURL(); s.remove(o);
   }
   r.dispose();
@@ -419,7 +425,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 refreshHud(); updateHint();
 // pro automatické testy
 window.__game = {
-  skinCount: skins.length, state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
+  skinCount: skins.length, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };
 window.__ready = true;

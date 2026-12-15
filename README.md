@@ -3,7 +3,7 @@
 Webová 3D hra (Three.js, bez build kroku). Kolo má **jen 3 vydry** v **světle modrých cyklistických helmách**, které jdou po dráze a nesmí ji projít.
 Hráč jim stráží cestu pastí: **návnada** na cestě je spouštěč pasti. Vydra stoupne na návnadu, na 1 s se zastaví,
 křičí a mává rukama, předstírá omdlení a pak omdlí ve stoje. Za každou vydru je **100 penízků**, za ně se v obchodě
-kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař, pirát, nindža, kosmonaut, hasič, král – celkem 9 vzhledů v `data/skins.json`). Když zastavíš všechny tři, vyhráváš. Když vydra projde koncem dráhy, prohráváš.
+kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař, pirát, nindža, kosmonaut, hasič, král – celkem 29 vzhledů v `data/skins.json`). Když zastavíš všechny tři, vyhráváš. Když vydra projde koncem dráhy, prohráváš.
 
 ## Pravidla pasti
 - Ovládání jen myší: vyber díl v liště dole, klikni na cestu. Pravé tlačítko díl smaže.
@@ -32,3 +32,6 @@ npm test           # kontrola dat + end-to-end test v prohlížeči (Playwright)
 ```
 E2E test hraje hru myší, ověřuje zastavení vydry, odměnu, prohru, nákup vzhledu a že se **náhodně poskládaná past vždy spustí**.
 Screenshoty z testů se ukládají do `docs/`.
+
+### Nové vzhledy z dat
+Vzhled může být popsán čistě v `data/skins.json` přes `look` (`coat` + seznam `items` z tvarů sphere/cone/cylinder/box/torus/ring na hlavě nebo těle) – bez zásahu do kódu. Granát vybuchuje tam, kde leží (dosah odhození = `radius` v `data/parts.json`).

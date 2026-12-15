@@ -22,7 +22,18 @@ for (const [name, list] of [['skins', skins], ['parts', parts]]) {
 if (skins[0].id !== 'classic' || skins[0].price !== 0) fail('první vzhled musí být zdarma (classic), hráč s ním začíná');
 for (const s of skins) {
   if (!(s.price >= 0)) fail(`skin ${s.id}: neplatná cena`);
-  if (s.id !== 'classic' && !src('js/otter.js').includes(`skin === '${s.id}'`)) fail(`skin ${s.id} nemá kód v js/otter.js`);
+  if (s.look) {
+    if (!/^#[0-9a-f]{6}$/i.test(s.look.coat || '')) fail(`skin ${s.id}: look.coat musí být #rrggbb`);
+    if (!Array.isArray(s.look.items) || !s.look.items.length) fail(`skin ${s.id}: look.items je prázdné`);
+    for (const it of s.look.items || []) {
+      if (!['head', 'body'].includes(it.on)) fail(`skin ${s.id}: item.on musí být head/body`);
+      if (!['sphere', 'cone', 'cylinder', 'box', 'torus', 'ring'].includes(it.shape)) fail(`skin ${s.id}: neznámý tvar ${it.shape}`);
+      if (!/^#[0-9a-f]{6}$/i.test(it.color || '')) fail(`skin ${s.id}: item.color`);
+      if (!Array.isArray(it.pos) || it.pos.length !== 3 || !it.pos.every(Number.isFinite)) fail(`skin ${s.id}: item.pos`);
+      const need = { sphere: 1, cone: 2, cylinder: 3, box: 3, torus: 2, ring: 2 }[it.shape];
+      if (!Array.isArray(it.size) || it.size.length !== need || !it.size.every(Number.isFinite)) fail(`skin ${s.id}: item.size (${it.shape} chce ${need} čísla)`);
+    }
+  } else if (s.id !== 'classic' && !src('js/otter.js').includes(`skin === '${s.id}'`)) fail(`skin ${s.id} nemá ani look, ani kód v js/otter.js`);
 }
 const partsCode = src('js/parts.js');
 for (const p of parts) if (!new RegExp(`\\b${p.id}\\s*\\(\\)\\s*\\{`).test(partsCode)) fail(`díl ${p.id} nemá builder v js/parts.js`);

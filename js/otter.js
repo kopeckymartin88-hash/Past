@@ -5,7 +5,7 @@ import * as THREE from '../vendor/three.module.js';
 export const HELMET_COLOR = 0x8fd3ff;
 export const HEAD_BASE = 1.15; // základní náklon hlavy (vydra stojí vzpřímeně)
 
-export function createOtter({ skin = 'classic' } = {}) {
+export function createOtter({ skin = 'classic', look = null } = {}) {
   const g = new THREE.Group();
   const fur = new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.9 });
   const belly = new THREE.MeshStandardMaterial({ color: 0xd9b48a, roughness: 0.9 });
@@ -182,6 +182,27 @@ export function createOtter({ skin = 'classic' } = {}) {
       const a = (i / 6) * Math.PI * 2;
       add(new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 6), gold), Math.cos(a) * 0.28, 0.24, Math.sin(a) * 0.28, crown);
       add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), stdMat(i % 2 ? 0x2196f3 : 0xe53935)), Math.cos(a) * 0.29, 0.1, Math.sin(a) * 0.29, crown);
+    }
+  }
+
+  // ---- obecný vzhled z dat: skin.look = { coat, items:[{on, shape, color, pos, size, rot, scale, mirror, metal, emissive, opacity}] } ----
+  if (look) {
+    const frames = { head, body: bodyFrame };
+    if (look.coat) coat(parseInt(look.coat.replace('#', ''), 16));
+    const geo = { sphere: (z) => new THREE.SphereGeometry(z[0], 16, 12), cone: (z) => new THREE.ConeGeometry(z[0], z[1], 16),
+      cylinder: (z) => new THREE.CylinderGeometry(z[0], z[1], z[2], 18), box: (z) => new THREE.BoxGeometry(z[0], z[1], z[2]),
+      torus: (z) => new THREE.TorusGeometry(z[0], z[1], 8, 24), ring: (z) => new THREE.TorusGeometry(z[0], z[1], 8, 24) };
+    for (const it of look.items || []) {
+      for (const sgn of it.mirror ? [1, -1] : [1]) {
+        const m = new THREE.MeshStandardMaterial({ color: parseInt(it.color.replace('#', ''), 16), roughness: it.metal ? 0.3 : 0.7, metalness: it.metal ? 0.8 : 0,
+          transparent: it.opacity != null, opacity: it.opacity ?? 1, emissive: it.emissive ? parseInt(it.emissive.replace('#', ''), 16) : 0x000000 });
+        const mesh = new THREE.Mesh(geo[it.shape](it.size), m);
+        const p = it.pos || [0, 0, 0], r = (it.rot || [0, 0, 0]).map((d) => d * Math.PI / 180);
+        mesh.position.set(p[0] * sgn, p[1], p[2]);
+        mesh.rotation.set(r[0] + (it.shape === 'ring' ? Math.PI / 2 : 0), r[1] * sgn, r[2] * sgn);
+        if (it.scale) mesh.scale.set(...it.scale);
+        frames[it.on || 'head'].add(mesh);
+      }
     }
   }
 

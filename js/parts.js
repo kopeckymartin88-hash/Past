@@ -131,42 +131,38 @@ export const BUILDERS = {
     return g;
   },
 
-  // Granát: vyhodí čep, dolétne obloukem k vydře, chvíli syčí (bliká) a vybuchne – výbuch vydru odhodí pryč z dráhy.
+  // Granát: leží tam, kam ho hráč položí. Po spuštění vyhodí čep, chvíli syčí (bliká) a vybuchne PŘESNĚ NA SVÉM MÍSTĚ.
+  // Díra vznikne tam, kde ležel; vydru odhodí jen tehdy, když stojí v dosahu výbuchu (ctx.blastR, data/parts.json → radius).
   grenade() {
-    const g = new THREE.Group(), FUSE = 0.55;
+    const g = new THREE.Group(), FUSE = 0.7;
     const b = new THREE.Group(); b.position.y = 0.28; g.add(b);
     const green = mat(0x3e6b2e, { emissive: 0x000000 });
     mk(new THREE.SphereGeometry(0.26, 16, 12), green, 0, 0, 0, b).scale.set(1, 1.2, 1);
     for (const y of [-0.12, 0.02, 0.16]) { const r = mk(new THREE.TorusGeometry(0.255, 0.018, 6, 20), mat(0x24401b), 0, y, 0, b); r.rotation.x = Math.PI / 2; }
     mk(new THREE.CylinderGeometry(0.09, 0.11, 0.1, 10), mat(0x9e9e9e, { metalness: 0.6 }), 0, 0.37, 0, b);
     mk(new THREE.BoxGeometry(0.05, 0.03, 0.26), mat(0x9e9e9e, { metalness: 0.6 }), 0.1, 0.4, 0, b);
-    const pin = new THREE.Group(); pin.position.set(0, 0.42, 0); g.add(pin); pin.position.y += 0.28;
+    const pin = new THREE.Group(); g.add(pin);
     mk(new THREE.TorusGeometry(0.08, 0.015, 6, 14), mat(0xffc107), 0, 0, 0, pin);
     const fire = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: 0xff9800, transparent: true, opacity: 0, depthWrite: false }));
     const core = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff59d, transparent: true, opacity: 0, depthWrite: false }));
     const blast = new THREE.Mesh(new THREE.RingGeometry(0.93, 1, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     blast.rotation.x = -Math.PI / 2; blast.position.y = 0.06;
+    fire.position.y = 0.9; core.position.y = 0.9;
     for (const o of [fire, core, blast]) { o.visible = false; g.add(o); }
-    const lob = (c) => 0.5 + 0.04 * c.dist;
-    const land = (c) => { const k = c.dist > 0.8 ? (c.dist - 0.7) / c.dist : 0; return { x: c.dx * k, z: c.dz * k }; };   // dopadne kousek před vydru
-    g.userData.impact = (c) => lob(c) + FUSE;
+    g.userData.impact = () => FUSE;
     g.userData.fire = (t, c) => {
-      const T = lob(c), L = land(c), u = clamp01(t / T);
-      pin.visible = t < 0.6; pin.position.y = 0.7 + 2.2 * Math.sin(clamp01(t / 0.6) * Math.PI); pin.position.x = 0.4 * t; pin.rotation.z = t * 9;
-      const tb = t - T - FUSE;
+      pin.visible = t < 0.6; pin.position.set(0.4 * t, 0.7 + 2.2 * Math.sin(clamp01(t / 0.6) * Math.PI), 0); pin.rotation.z = t * 9;
+      const tb = t - FUSE;
       if (tb < 0) {
-        b.position.set(L.x * u, 0.28 + 1.5 * 4 * u * (1 - u) * (t < T ? 1 : 0), L.z * u);
-        b.rotation.set(t * 7, 0, t * 5);
-        if (t > T) { b.rotation.set(0, 0, 0); b.position.y = 0.28 + Math.abs(Math.sin((t - T) * 8)) * 0.1 * Math.exp(-(t - T) * 4); }
-        green.emissive.setHex(t > T && Math.floor((t - T) * 14) % 2 ? 0xff1100 : 0x000000);   // syčí a bliká
+        b.position.y = 0.28 + Math.abs(Math.sin(t * 9)) * 0.05; b.rotation.z = Math.sin(t * 30) * 0.08;
+        green.emissive.setHex(t > 0.1 && Math.floor(t * 14) % 2 ? 0xff1100 : 0x000000);       // syčí a bliká
       } else {
         b.visible = false;
-        fire.position.set(L.x, 0.9, L.z); core.position.set(L.x, 0.9, L.z); blast.position.set(L.x, 0.06, L.z);
         const e = easeOut(clamp01(tb / 0.3)), fade = Math.max(0, 1 - tb / 0.6);
         fire.visible = core.visible = blast.visible = fade > 0;
         fire.scale.setScalar(Math.max(0.01, 2.0 * e)); fire.material.opacity = 0.85 * fade;
         core.scale.setScalar(Math.max(0.01, 1.6 * e)); core.material.opacity = fade;
-        blast.scale.setScalar(Math.max(0.01, 4 * e)); blast.material.opacity = 0.8 * fade;
+        blast.scale.setScalar(Math.max(0.01, (c.blastR || 2.4) * e)); blast.material.opacity = 0.8 * fade;   // rázová vlna do dosahu výbuchu
       }
     };
     return g;
