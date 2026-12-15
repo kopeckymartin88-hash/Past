@@ -43,6 +43,14 @@
     "desc": "Při spuštění pasti spadne na vydru. Pokládá se na cestu."
   },
   {
+    "id": "grenade",
+    "name": "Granát",
+    "icon": "💣",
+    "hits": 1,
+    "blast": true,
+    "desc": "Dolétne k vydře, chvíli syčí a vybuchne: vydru odhodí pryč z dráhy. Pokládá se na cestu."
+  },
+  {
     "id": "bait",
     "name": "Návnada",
     "icon": "🐟",

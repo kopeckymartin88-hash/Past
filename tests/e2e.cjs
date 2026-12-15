@@ -162,6 +162,22 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check(true, 'level 2: tři díly = tři údery = vydra omdlela');
   await G(() => { __game.state.timeScale = 1; __game.restart(); });
 
+  // 4d) granát: po výbuchu vydra odletí (i když by jinak vydržela víc úderů) a granát se znovu objeví
+  await G(() => { __game.state.timeScale = 0; }); await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
+  const cg = await G(() => [__game.state.caught, __game.state.coins]);
+  await G(() => { __game.clearParts(); __game.placePart('grenade', -2, 0); __game.spawnOtter().root.position.x = -3; });
+  await G(() => { __game.state.timeScale = 0.2; });
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'fly')", null, { timeout: 60000 });
+  await p.screenshot({ path: path.join(out, 'hra-13-granat.png') });
+  check(await G((c) => __game.state.otters[0].hits < __game.state.otters[0].need && __game.state.caught === c[0] + 1 && __game.state.coins === c[1] + 100, cg), 'granát: vydra odletěla (1 úder by jinak nestačil) a je za ni 100 penízků');
+  const y0 = await G(() => __game.state.otters[0].root.position.y);
+  await p.waitForTimeout(400); const y1 = await G(() => __game.state.otters[0]?.root.position.y ?? 0);
+  check(y1 !== y0, 'vydra letí vzduchem');
+  await G(() => { __game.state.timeScale = 10; });
+  await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 60000 });
+  check(await G(() => { const gr = __game.state.parts[0]; return __game.state.parts.length === 1 && gr.userData.partId === 'grenade' && !gr.userData.busy && gr.children[0].visible; }), 'granát se po výbuchu znovu objevil (past se nerozpadla)');
+  await G(() => { __game.restart(); });
+
   // 5) obchod: nákup nového vzhledu za penízky
   await G(() => { __game.state.timeScale = 1; });
   const coins = await G(() => __game.state.coins); check(coins >= 800, `po zastavených vydrách je ${coins} penízků`);
