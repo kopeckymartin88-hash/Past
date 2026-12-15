@@ -24,5 +24,10 @@
   "life": {
     "base": 2,
     "perLevel": 1
+  },
+  "crater": {
+    "unitCm": 40,
+    "startCm": 30,
+    "growCm": 5
   }
 }

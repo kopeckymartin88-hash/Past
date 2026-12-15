@@ -136,6 +136,55 @@ export function createOtter({ skin = 'classic' } = {}) {
     for (const s of [-1, 1]) add(new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.12, 4, 8), dark), s * 0.1, -0.04, 0.5, head).rotation.z = Math.PI / 2 + s * 0.3;
   }
 
+  const ring = (r, y, color, tube = 0.05) => { const t = add(new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 24), new THREE.MeshStandardMaterial({ color, roughness: 0.6 })), 0, y, 0, bodyFrame); t.rotation.x = Math.PI / 2; return t; };
+  const stdMat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
+  if (skin === 'pirate') {
+    coat(0x263238);
+    for (const y of [-0.5, -0.25, 0, 0.25, 0.5]) ring(0.475, y, 0xffffff, 0.035);                 // pruhované tričko
+    ring(0.48, -0.62, 0xb71c1c, 0.06);                                                           // rudá šerpa
+    add(new THREE.Mesh(new THREE.CircleGeometry(0.12, 16), dark), -0.17, 0.09, 0.415, head);      // páska přes levé oko
+    const strap = add(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.014, 6, 24), dark), 0, 0.09, 0, head); strap.rotation.x = Math.PI / 2;
+    add(new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.012, 6, 12), stdMat(0xffc107, { metalness: 0.8 })), 0.4, -0.05, 0, head); // náušnice
+  } else if (skin === 'ninja') {
+    coat(0x16181d);
+    ring(0.48, -0.15, 0xb71c1c, 0.05);                                                           // opasek
+    const band = add(new THREE.Mesh(new THREE.TorusGeometry(0.41, 0.05, 8, 28), stdMat(0xc62828)), 0, 0.02, 0, head); band.rotation.x = Math.PI / 2;
+    for (const s2 of [-1, 1]) {                                                                   // vlající cípy čelenky
+      const tl = add(new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.025, 0.5), stdMat(0xc62828)), s2 * 0.12, 0.02, -0.62, head);
+      tl.rotation.set(0.25, s2 * 0.35, 0);
+    }
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.13, 0.1), stdMat(0x16181d)), 0, 0.09, 0.37, head);   // maska přes oči
+    for (const s2 of [-1, 1]) add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), white), s2 * 0.17, 0.09, 0.43, head);
+  } else if (skin === 'astronaut') {
+    coat(0xf5f5f5);
+    ring(0.48, 0.1, 0xff6f00, 0.06);                                                             // oranžový pruh
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 0.35), stdMat(0x9e9e9e)), 0, 0.6, 0, bodyFrame);  // raketový batoh na zádech
+    for (const s2 of [-1, 1]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.25, 12), stdMat(0xff6f00)), s2 * 0.2, 0.62, -0.3, bodyFrame);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.66, 28, 18), new THREE.MeshStandardMaterial({ color: 0xbbdefb, transparent: true, opacity: 0.22, roughness: 0.05, depthWrite: false }));
+    dome.position.set(0, 0.1, 0); head.add(dome);                                                // skleněná kopule přes helmu
+    add(new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.04, 8, 28), stdMat(0xe0e0e0)), 0, -0.45, 0, head).rotation.x = Math.PI / 2;
+  } else if (skin === 'firefighter') {
+    coat(0xffc107);
+    ring(0.48, -0.2, 0xcfd8dc, 0.05); ring(0.48, 0.2, 0xcfd8dc, 0.05);                            // reflexní pruhy
+    ring(0.5, -0.62, 0x37474f, 0.06);                                                            // opasek
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.2), stdMat(0xffc107)), 0, 0.2, 0.62, helm); // zadní „límec“ přilby
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.2, 0.04), stdMat(0xc62828)), 0, 0.42, 0.5, helm); // červený štítek na helmě
+  } else if (skin === 'king') {
+    coat(0xb71c1c);
+    ring(0.5, 0.45, 0xfafafa, 0.1);                                                              // hermelínový límec
+    for (let i = 0; i < 6; i++) add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), dark), Math.cos(i) * 0.5, 0.45 + Math.sin(i) * 0.02, Math.sin(i) * 0.5, bodyFrame);
+    const cloak = add(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.06, 1.3), stdMat(0x8e0000)), 0, 0.5, -0.1, bodyFrame);   // plášť přes záda
+    cloak.rotation.x = 0.0;
+    const crown = new THREE.Group(); crown.position.set(0, 0.52, -0.1); head.add(crown);
+    const gold = stdMat(0xffc107, { metalness: 0.85, roughness: 0.25 });
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.27, 0.16, 20, 1, true), gold), 0, 0.08, 0, crown);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      add(new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 6), gold), Math.cos(a) * 0.28, 0.24, Math.sin(a) * 0.28, crown);
+      add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), stdMat(i % 2 ? 0x2196f3 : 0xe53935)), Math.cos(a) * 0.29, 0.1, Math.sin(a) * 0.29, crown);
+    }
+  }
+
   // vzpřímit: tělo svisle, hlava dopředu
   const wrap = new THREE.Group();
   g.rotation.x = -1.33; g.position.set(0, 1.15, 0);

@@ -76,8 +76,8 @@ const bait = createPart('bait'); bait.position.set(config.bait.x, 0, 0); scene.a
 // ---------- vydry ----------
 // Životy vydry rostou s každým levelem: base + (level − 1) · perLevel úderů do omdlení (data/config.json → life)
 const lifeFor = (level) => config.life.base + (level - 1) * config.life.perLevel;
-function spawnOtter() {
-  const skin = state.owned[Math.floor(Math.random() * state.owned.length)];
+function spawnOtter(forceSkin) {
+  const skin = forceSkin || state.owned[Math.floor(Math.random() * state.owned.length)];
   const wrap = createOtter({ skin });
   const root = new THREE.Group(); root.add(wrap); root.rotation.y = Math.PI / 2; root.scale.setScalar(1.2);
   root.position.set(P.start, 0, 0); scene.add(root);
@@ -100,7 +100,8 @@ function updateOtter(o, dt, time) {
     o.phase += dt * o.speed * 4.5; o.root.position.x += o.speed * dt;
     o.root.position.y = Math.abs(Math.sin(o.phase)) * 0.07; w.rotation.z = Math.sin(o.phase) * 0.07;
     setArms(o, (i) => Math.sin(o.phase + i * Math.PI) * 0.5, () => 0.15);
-    const x = o.root.position.x;
+    const x = o.root.position.x, hole = state.craters[0];
+    if (hole && Math.abs(x - hole.x) < hole.r - 0.15) { startFall(o, hole); return; }                // spadla do díry
     const plate = state.parts.find((p) => p.userData.step && !p.userData.busy && !o.stepped.has(p) && Math.abs(x - p.position.x) < 0.3);   // nášlapná deska
     if (plate) stepOn(o, plate);
     else if (!o.triggered && x >= bait.position.x - 0.05) {                                         // návnada
@@ -126,12 +127,18 @@ function updateOtter(o, dt, time) {
       if (o.hits >= o.need) { o.state = 'fake'; o.t = 0; say(o, 'Ach… omdlévám…'); }
       else { o.state = 'walk'; o.t = 0; o.sayT = 1.6; say(o, o.hits ? 'Au! To nic, jdu dál!' : 'Hm? Nic se nestalo…'); }   // málo úderů: vydra vydrží
     }
+  } else if (o.state === 'fall') {                          // padá do díry: zmenšuje se a mizí pod zemí
+    const u = Math.min(1, o.t / 0.9);
+    o.root.position.y = -3.4 * u * u; w.scale.setScalar(1 - 0.7 * u); w.rotation.x = 1.6 * u; w.rotation.z = Math.sin(o.t * 12) * 0.15;
+    ud.setMouth(1); ud.setEyes(1); setArms(o, () => Math.sin(o.t * 22) * 1.2, () => 2.2);
+    if (u >= 1) { poof(new THREE.Vector3(o.fallX, 0, o.fallZ)); removeOtter(o); }
   } else if (o.state === 'fly') {                           // odhozená výbuchem: letí obloukem pryč z dráhy a přetáčí se
     o.vy -= 14 * dt; const r = o.root.position;
     r.x += o.vx * dt; r.z += o.vz * dt; r.y += o.vy * dt;
     w.rotation.z += o.spin * dt; w.rotation.x += 4 * dt; ud.setMouth(1); ud.setEyes(1);
     setArms(o, () => Math.sin(o.t * 25) * 1.2, () => 2.2);
-    if (r.y <= 0 && o.vy < 0) { poof(r); removeOtter(o); }
+    while (o.blasts.length && o.t >= o.blasts[0].t) { o.blasts.shift(); blastHole(0, 0); }   // každý další výbuch zvětší díru o 5 cm
+    if (r.y <= 0 && o.vy < 0) { o.blasts.forEach(() => blastHole(0, 0)); poof(r); removeOtter(o); }
   } else if (o.state === 'fake') {                          // předstírá omdlení… a kouká jedním okem
     const u = o.t / C.fakeFaint, d = easeOut(clamp(u / 0.3, 0, 1));
     o.root.position.y = 0; w.rotation.z = Math.sin(o.t * 6) * 0.08 * d; w.rotation.x = 0;
@@ -163,14 +170,28 @@ function makeCrater(x, z) {
     const a = (i / 9) * Math.PI * 2 + Math.random(), r = 1.15 + Math.random() * 0.5, s = 0.07 + Math.random() * 0.1;
     const c = new THREE.Mesh(new THREE.BoxGeometry(s * 1.6, s, s * 1.3), dirt); c.position.set(Math.cos(a) * r, 0.1 + s / 2, Math.sin(a) * r * 0.7); c.rotation.y = a; g.add(c);
   }
-  g.scale.setScalar(0.01); scene.add(g); state.craters.push({ obj: g, t: 0 });
-  return g;
+  g.scale.setScalar(0.01); scene.add(g);
+  const crater = { obj: g, x, z, n: 1, r: holeRadius(1), shown: 0 };
+  state.craters.push(crater); return crater;
+}
+// Poloměr díry po n-tém výbuchu: startCm + (n−1)·growCm (1 jednotka scény = unitCm cm, data/config.json → crater)
+const holeRadius = (n) => (config.crater.startCm + (n - 1) * config.crater.growCm) / config.crater.unitCm;
+function blastHole(x, z) {                                   // první výbuch udělá díru, každý další ji zvětší o 5 cm
+  const hole = state.craters[0];
+  if (hole) { hole.n++; hole.r = holeRadius(hole.n); return hole; }
+  return makeCrater(x, z);
+}
+function startFall(o, hole) {                               // vydra spadla do díry po výbuchu: je zastavená
+  o.state = 'fall'; o.t = 0; o.hitPlan = []; o.fallX = o.root.position.x; o.fallZ = o.root.position.z;
+  o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁ… díra!');
+  state.caught++; addCoins(config.reward); coinPopup(o.root.position, `🕳️ +${config.reward} 🪙`); updateHint();
 }
 function startFly(o, dir) {                                 // vydra, kterou odhodil výbuch, se počítá jako zastavená
+  o.blasts = o.hitPlan.filter((h) => h.blast).map((h) => ({ t: h.t - o.t }));            // další granáty vybuchnou, i když vydra už letí
   o.state = 'fly'; o.t = 0; o.hitPlan = []; o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁÁÁ…!');
   o.vx = dir.x * 5 + (Math.random() - 0.5); o.vz = dir.z * 5 - 4.5; o.vy = 9.5; o.spin = (Math.random() < 0.5 ? -1 : 1) * 9;
   o.root.position.y = 0.01; o.wrap.rotation.set(0, 0, 0);
-  makeCrater(o.root.position.x - dir.x * 0.7, o.root.position.z - dir.z * 0.7);          // výbuch udělal do země díru
+  blastHole(o.root.position.x - dir.x * 0.7, o.root.position.z - dir.z * 0.7);            // výbuch udělal do země díru / zvětšil ji
   state.caught++; addCoins(config.reward); coinPopup(o.root.position, `💥 +${config.reward} 🪙`); updateHint();
 }
 function removeOtter(o) {
@@ -283,7 +304,7 @@ function step(dt) {
       if (u >= 1) state.firing = state.firing.filter((x) => x !== tr);
     }
   }
-  for (const c of state.craters) if (c.t < 0.3) { c.t += dt; c.obj.scale.setScalar(Math.max(0.01, easeOut(Math.min(1, c.t / 0.25)))); }
+  for (const c of state.craters) { c.shown += (c.r - c.shown) * Math.min(1, dt * 6); c.obj.scale.setScalar(Math.max(0.01, c.shown / 0.95)); }   // díra plynule roste
   for (const f of [...state.fx]) {
     f.life += dt; f.m.position.addScaledVector(f.v, dt); f.v.y -= 4 * dt;
     f.m.material.opacity = Math.max(0, 1 - f.life / 0.9); f.m.scale.setScalar(1 + f.life * 1.5);
@@ -398,7 +419,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 refreshHud(); updateHint();
 // pro automatické testy
 window.__game = {
-  state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
+  skinCount: skins.length, state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };
 window.__ready = true;

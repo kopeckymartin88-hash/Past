@@ -167,7 +167,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   // 4d) granát: po výbuchu vydra odletí (i když by jinak vydržela víc úderů) a granát se znovu objeví
   await G(() => { __game.state.timeScale = 0; }); await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
   const cg = await G(() => [__game.state.caught, __game.state.coins]);
-  await G(() => { __game.clearParts(); __game.placePart('grenade', -2, 0); __game.spawnOtter().root.position.x = -3; });
+  await G(() => { __game.clearParts(); __game.placePart('grenade', -2, 0); __game.placePart('grenade', -4, 0); __game.spawnOtter().root.position.x = -3; });
   await G(() => { __game.state.timeScale = 0.2; });
   await p.waitForFunction("__game.state.otters.some(o => o.state === 'fly')", null, { timeout: 60000 });
   await p.screenshot({ path: path.join(out, 'hra-13-granat.png') });
@@ -178,8 +178,16 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check(y1 !== y0, 'vydra letí vzduchem');
   await G(() => { __game.state.timeScale = 10; });
   await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 60000 });
-  check(await G(() => { const gr = __game.state.parts[0]; return __game.state.parts.length === 1 && gr.userData.partId === 'grenade' && !gr.userData.busy && gr.children[0].visible; }), 'granát se po výbuchu znovu objevil (past se nerozpadla)');
+  check(await G(() => { const gr = __game.state.parts[0]; return __game.state.parts.length === 2 && gr.userData.partId === 'grenade' && !gr.userData.busy && gr.children[0].visible; }), 'granát se po výbuchu znovu objevil (past se nerozpadla)');
   check((await G(() => __game.state.craters.length)) === 1, 'kráter po výbuchu zůstává na cestě');
+  // dva granáty v jedné pasti: první udělá díru, druhý ji zvětší o 5 cm (0,125 jednotky)
+  check(await G(() => { const h = __game.state.craters[0]; return h.n === 2 && Math.abs(h.r - 35 / 40) < 1e-9; }), 'dva výbuchy: díra má 35 cm místo 30 cm (o 5 cm víc), pořád je jedna');
+  await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 60000 });
+  const cf = await G(() => [__game.state.caught, __game.state.coins]);
+  await G(() => { __game.clearParts(); const h = __game.state.craters[0]; __game.spawnOtter().root.position.x = h.x - 3; });
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'fall')", null, { timeout: 60000 });
+  check(await G((c) => __game.state.caught === c[0] + 1 && __game.state.coins === c[1] + 100, cf), 'vydra spadla do díry: je zastavená a je za ni 100 penízků');
+  await p.waitForFunction('__game.state.otters.length === 0', null, { timeout: 60000 });
   await p.screenshot({ path: path.join(out, 'hra-14-kraty.png') });
   await G(() => { __game.restart(); });
   check((await G(() => __game.state.craters.length)) === 0, 'nové kolo kráter zase uklidí');
@@ -188,15 +196,18 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await G(() => { __game.state.timeScale = 1; });
   const coins = await G(() => __game.state.coins); check(coins >= 800, `po zastavených vydrách je ${coins} penízků`);
   await p.click('#shopBtn'); await p.waitForSelector('#cards .card');
+  check((await p.$$('#cards .card')).length === (await G(() => __game.skinCount)) && (await G(() => __game.skinCount)) >= 9, 'v obchodě jsou všechny vzhledy (aspoň 9)');
   await p.screenshot({ path: path.join(out, 'hra-4-obchod.png') });
   await p.click('button[data-skin="scientist"]');
   check(await G(() => __game.state.owned.includes('scientist') && __game.state.coins === __game.state.coins), 'koupený vědec je ve sbírce');
   check((await G(() => __game.state.coins)) === coins - 200, 'nákup stál 200 penízků');
   await p.click('#shopClose');
   // 6) všechny vzhledy se dají vykreslit
-  await G(() => { __game.addCoins(2000); __game.buy('beekeeper'); __game.buy('chef'); });
-  await G(() => { __game.state.owned.forEach((s, i) => { const o = __game.spawnOtter(); o.root.position.x = -8 + i * 3; o.root.position.z = 0; o.speed = 0; }); __game.state.timeScale = 0.001; });
-  await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, 'hra-5-vzhledy.png') });
+  await G(() => { __game.addCoins(9000); __game.restart(); __game.state.timeScale = 0.0001; });
+  await G(() => { const ids = ['classic', 'scientist', 'beekeeper', 'chef', 'pirate', 'ninja', 'astronaut', 'firefighter', 'king']; ids.forEach((s) => __game.buy(s));
+    ids.forEach((s, i) => { const o = __game.spawnOtter(s); o.root.position.x = -9.6 + i * 2.4; o.speed = 0; o.triggered = true; }); });
+  check(await G(() => __game.state.otters.map((o) => o.skin).join() === 'classic,scientist,beekeeper,chef,pirate,ninja,astronaut,firefighter,king'), 'všech 9 vzhledů jde vytvořit ve hře');
+  await p.waitForTimeout(400); await p.screenshot({ path: path.join(out, 'hra-5-vzhledy.png') });
 
   check(errors.length === 0, 'žádné chyby v konzoli' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   await b.close(); srv.close(); console.log(failed ? `\n${failed} testů selhalo` : '\nVše prošlo'); process.exit(failed ? 1 : 0);

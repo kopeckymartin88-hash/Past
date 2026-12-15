@@ -1,6 +1,56 @@
 [
-  { "id": "classic",   "name": "Obyčejná vydra", "price": 0,   "desc": "Hnědá vydra v cyklistické helmě." },
-  { "id": "scientist", "name": "Šílený vědec",   "price": 200, "desc": "Laboratorní plášť, brýle a rozcuchané vlasy." },
-  { "id": "beekeeper", "name": "Včelař",         "price": 300, "desc": "Pruhovaný oblek, síťka a věrná včelka." },
-  { "id": "chef",      "name": "Kuchař",         "price": 400, "desc": "Kuchařská zástěra, čepice a knír." }
+  {
+    "id": "classic",
+    "name": "Obyčejná vydra",
+    "price": 0,
+    "desc": "Hnědá vydra v cyklistické helmě."
+  },
+  {
+    "id": "scientist",
+    "name": "Šílený vědec",
+    "price": 200,
+    "desc": "Laboratorní plášť, brýle a rozcuchané vlasy."
+  },
+  {
+    "id": "beekeeper",
+    "name": "Včelař",
+    "price": 300,
+    "desc": "Pruhovaný oblek, síťka a věrná včelka."
+  },
+  {
+    "id": "chef",
+    "name": "Kuchař",
+    "price": 400,
+    "desc": "Kuchařská zástěra, čepice a knír."
+  },
+  {
+    "id": "pirate",
+    "name": "Pirát",
+    "price": 500,
+    "desc": "Pruhované tričko, páska přes oko a zlatá náušnice."
+  },
+  {
+    "id": "ninja",
+    "name": "Nindža",
+    "price": 600,
+    "desc": "Černý oblek a rudá čelenka s vlajícími cípy."
+  },
+  {
+    "id": "astronaut",
+    "name": "Kosmonaut",
+    "price": 700,
+    "desc": "Bílý skafandr, skleněná kopule a raketový batoh."
+  },
+  {
+    "id": "firefighter",
+    "name": "Hasič",
+    "price": 800,
+    "desc": "Žlutý zásahový oblek s reflexními pruhy."
+  },
+  {
+    "id": "king",
+    "name": "Král",
+    "price": 1000,
+    "desc": "Červený plášť s hermelínem a zlatá koruna."
+  }
 ]

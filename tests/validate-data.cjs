@@ -10,6 +10,7 @@ if (!(config.path.end > config.path.start)) fail('config.path.end musí být za 
 for (const k of ['scream', 'fakeFaint', 'faint']) if (!(config[k] > 0)) fail(`config.${k} musí být kladné`);
 if (!(config.otters >= 1)) fail('config.otters (počet vyder v kole) musí být alespoň 1');
 if (!(config.life.base >= 1) || !(config.life.perLevel >= 0)) fail('config.life: base musí být >= 1 a perLevel >= 0');
+if (!(config.crater.unitCm > 0) || !(config.crater.startCm > 0) || !(config.crater.growCm >= 0)) fail('config.crater: unitCm > 0, startCm > 0, growCm >= 0');
 if (!(config.spawn.interval > 0)) fail('spawn.interval musí být kladný');
 if (config.speed.max < config.speed.base) fail('speed.max nesmí být menší než base');
 
