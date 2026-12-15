@@ -12,7 +12,7 @@ kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař…). Když 
   **past se vždycky spustí**, díly jsou jen představení.
 - Samotná návnada není past: bez dílů se při šlápnutí nic nestane.
 - **Vydra vydrží:** každý díl dá jeden úder a vydra omdlí až od 2 úderů (`hitsToFaint`). Při jednom úderu se na 1 s zastaví a jde dál. Úder se počítá až ve chvíli, kdy díl na vydru dopadne.
-- Díly jsou **jednorázové**: po spuštění se rozpadnou, návnada je hned zase nachystaná.
+- Pasti se **nerozpadají**: po spuštění se samy znovu natáhnou do výchozí polohy a čekají na další vydru. Díl, který právě pracuje, se do dalšího spuštění nepočítá.
 - Helma vydru nechrání, je jen vzhled.
 
 ## Spuštění

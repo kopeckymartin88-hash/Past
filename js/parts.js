@@ -174,3 +174,16 @@ export function createPart(id) {
   g.userData.partId = id;
   return g;
 }
+
+// Pasti se nerozpadají: po spuštění se vrátí do výchozí polohy. Snímek stavu všech částí dílu + plynulý návrat.
+export function snapshot(root) {
+  const list = [];
+  root.traverse((o) => list.push({ o, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), v: o.visible, op: o.material && !Array.isArray(o.material) ? o.material.opacity : undefined }));
+  return list;
+}
+export function blend(to, from, u) {          // z aktuálního stavu (from) plynule do výchozího (to)
+  to.forEach((t, i) => { t.o.position.lerpVectors(from[i].p, t.p, u); t.o.quaternion.slerpQuaternions(from[i].q, t.q, u); t.o.scale.lerpVectors(from[i].s, t.s, u); });
+}
+export function restore(to) {
+  to.forEach((t) => { t.o.position.copy(t.p); t.o.quaternion.copy(t.q); t.o.scale.copy(t.s); t.o.visible = t.v; if (t.op !== undefined) t.o.material.opacity = t.op; });
+}
