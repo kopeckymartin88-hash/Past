@@ -147,6 +147,21 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check(await G(() => __game.state.spawned <= 3), 'hra nevypustí víc než 3 vydry');
   await G(() => { __game.restart(); });
 
+  // 4c) level 2: vydry vydrží o úder víc (3), takže dva díly už nestačí
+  check(await G(() => __game.state.level === 2 && __game.lifeFor(1) === 2 && __game.lifeFor(2) === 3 && __game.lifeFor(5) === 6), 'po výhře je level 2 a životy vyder rostou (2, 3, … 6 v levelu 5)');
+  await G(() => { __game.state.timeScale = 0; }); await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
+  await G(() => { __game.clearParts(); __game.placePart('ball', -2, 0); __game.placePart('barrel', 3, 0); __game.spawnOtter().root.position.x = -3; });
+  await p.waitForFunction("__game.state.otters.some(o => o.state === 'walk' && o.triggered)", null, { timeout: 20000 });
+  check(await G(() => __game.state.otters[0].need === 3 && __game.state.otters[0].hits === 2), 'level 2: dva údery nestačí (3 potřeba), vydra vydrží');
+  await G(() => { __game.state.otters.forEach((o) => { o.root.position.x = 9; }); });
+  await p.waitForFunction("__game.state.status === 'over'", null, { timeout: 20000 });
+  await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
+  const cl = await G(() => __game.state.caught);
+  await G(() => { __game.placePart('ball', -2, 0); __game.placePart('barrel', 3, 0); __game.placePart('anvil', -5, 0); __game.spawnOtter().root.position.x = -3; });
+  await p.waitForFunction((n) => __game.state.caught === n + 1, cl, { timeout: 30000 });
+  check(true, 'level 2: tři díly = tři údery = vydra omdlela');
+  await G(() => { __game.state.timeScale = 1; __game.restart(); });
+
   // 5) obchod: nákup nového vzhledu za penízky
   await G(() => { __game.state.timeScale = 1; });
   const coins = await G(() => __game.state.coins); check(coins >= 800, `po zastavených vydrách je ${coins} penízků`);

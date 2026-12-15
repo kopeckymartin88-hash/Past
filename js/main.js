@@ -12,11 +12,11 @@ const easeOut = (u) => 1 - (1 - u) * (1 - u);
 const SAVE_KEY = 'vydry-save-v1';
 let save = {}; try { save = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch { /* bez uložení */ }
 const state = {
-  coins: save.coins || 0, owned: save.owned || ['classic'],
+  coins: save.coins || 0, owned: save.owned || ['classic'], level: save.level || 1,
   caught: 0, spawned: 0, status: 'idle', paused: false, timeScale: 1,
   nextSpawn: 0, otters: [], parts: [], firing: [], fx: [], tool: null,
 };
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned })); } catch { /* ignore */ } };
+const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned, level: state.level })); } catch { /* ignore */ } };
 
 // ---------- scéna ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -70,6 +70,8 @@ for (const [x, z, s] of [[-13, -5, 1], [13, -4.5, 1.2], [-6, -5.5, 0.9], [6, -6,
 const bait = createPart('bait'); bait.position.set(config.bait.x, 0, 0); scene.add(bait);
 
 // ---------- vydry ----------
+// Životy vydry rostou s každým levelem: base + (level − 1) · perLevel úderů do omdlení (data/config.json → life)
+const lifeFor = (level) => config.life.base + (level - 1) * config.life.perLevel;
 function spawnOtter() {
   const skin = state.owned[Math.floor(Math.random() * state.owned.length)];
   const wrap = createOtter({ skin });
@@ -77,7 +79,7 @@ function spawnOtter() {
   root.position.set(P.start, 0, 0); scene.add(root);
   const speed = Math.min(config.speed.max, config.speed.base + state.spawned * config.speed.step);
   state.spawned++;
-  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, bubble: null, triggered: false, stepped: new Set(), hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
+  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, bubble: null, triggered: false, stepped: new Set(), need: lifeFor(state.level), hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
   o.ud.setEyes(1); state.otters.push(o); updateHint(); return o;
 }
 const setArms = (o, rx, ry) => o.ud.arms.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.x = rx(i); a.rotation.y = s * ry(i); });
@@ -110,12 +112,12 @@ function updateOtter(o, dt, time) {
     else setArms(o, () => 0.3, (i) => 0.9 + 0.3 * Math.sin(t * 20 + i));
     ud.head.rotation.x = HEAD_BASE - 0.35 + Math.sin(t * 9) * 0.1;
     while (o.hitPlan.length && t >= o.hitPlan[0].t) {                       // úder dopadl na vydru
-      o.hits += o.hitPlan.shift().n; o.kick = 1; coinPopup(o.root.position, `💥 ${Math.min(o.hits, C.hitsToFaint)}/${C.hitsToFaint}`, 'hit');
+      o.hits += o.hitPlan.shift().n; o.kick = 1; coinPopup(o.root.position, `💥 ${Math.min(o.hits, o.need)}/${o.need}`, 'hit');
     }
     o.kick = Math.max(0, o.kick - dt * 2.5); w.rotation.x = Math.sin(t * 50) * 0.22 * o.kick;
     if (t >= o.decideAt) {
       ud.setMouth(0);
-      if (o.hits >= C.hitsToFaint) { o.state = 'fake'; o.t = 0; say(o, 'Ach… omdlévám…'); }
+      if (o.hits >= o.need) { o.state = 'fake'; o.t = 0; say(o, 'Ach… omdlévám…'); }
       else { o.state = 'walk'; o.t = 0; o.sayT = 1.6; say(o, o.hits ? 'Au! To nic, jdu dál!' : 'Hm? Nic se nestalo…'); }   // málo úderů: vydra vydrží
     }
   } else if (o.state === 'fake') {                          // předstírá omdlení… a kouká jedním okem
@@ -171,11 +173,12 @@ function stepOn(o, plate) {                                 // vydra šlápla na
 }
 function victory() {
   state.status = 'won'; $('#won-coins').textContent = state.caught * config.reward;
+  $('#won-level').textContent = state.level; $('#won-next').textContent = lifeFor(state.level + 1);
   $('#won').classList.add('show'); updateHint();
 }
 function gameOver() {
   if (state.status !== 'running') return;
-  state.status = 'over'; $('#over-caught').textContent = state.caught;
+  state.status = 'over'; $('#over-caught').textContent = state.caught; $('#over-level').textContent = state.level;
   $('#over').classList.add('show'); updateHint();
 }
 
@@ -259,15 +262,15 @@ renderer.setAnimationLoop((now) => {
 });
 
 // ---------- UI ----------
-function refreshHud() { $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
+function refreshHud() { $('#level').textContent = state.level; $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
 function addCoins(n) { state.coins += n; persist(); refreshHud(); }
 const hitsNow = () => state.parts.reduce((n, p) => n + (partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1), 0);
 function updateHint() {
   const h = $('#hint'); h.classList.remove('warn');
-  const need = config.hitsToFaint, n = hitsNow(), tail = `Údery pasti: ${n} / ${need}`;
+  const need = lifeFor(state.level), n = hitsNow(), tail = `Údery pasti: ${n} / ${need}`;
   if (state.status === 'over') h.textContent = 'Vydra prošla! Konec hry.';
   else if (state.status === 'won') h.textContent = 'Všechny vydry zastaveny!';
-  else if (state.status === 'idle') h.textContent = `Samotná návnada není past – polož díly na cestu a stiskni Start. Každý díl dá jeden úder, vydra omdlí až od ${need}. ${tail}`;
+  else if (state.status === 'idle') h.textContent = `Samotná návnada není past – polož díly na cestu a stiskni Start. Každý díl dá jeden úder, vydry v levelu ${state.level} omdlí až od ${need}. ${tail}`;
   else h.textContent = `Vydra ${Math.min(state.spawned + 1, config.otters)} z ${config.otters}. ${tail}`;
   if (state.status !== 'over' && state.status !== 'won' && n < need) h.classList.add('warn');
 }
@@ -310,7 +313,8 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
 });
 $('#start').onclick = () => { if (state.status !== 'idle') return; state.status = 'running'; state.nextSpawn = config.spawn.firstDelay; $('#start').style.display = 'none'; updateHint(); };
 $('#clear').onclick = clearParts;
-$('#again').onclick = restart; $('#againWon').onclick = restart;
+$('#again').onclick = restart;
+$('#againWon').onclick = () => { state.level++; persist(); restart(); };      // další level: vydry vydrží o úder víc
 function restart() {
   [...state.otters].forEach(removeOtter); clearParts();
   state.firing.forEach((tr) => tr.parts.forEach((p) => disposeObj(p.obj))); state.firing = [];
@@ -356,7 +360,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 refreshHud(); updateHint();
 // pro automatické testy
 window.__game = {
-  state, config, bait, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
+  state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };
 window.__ready = true;

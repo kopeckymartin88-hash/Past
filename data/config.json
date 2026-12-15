@@ -21,5 +21,8 @@
   "bait": {
     "x": 1.0
   },
-  "hitsToFaint": 2
+  "life": {
+    "base": 2,
+    "perLevel": 1
+  }
 }

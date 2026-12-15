@@ -37,14 +37,14 @@ button{font:inherit;cursor:pointer}
 <div id="game"></div><div id="overlay"></div>
 <div id="top">
   <h1>🦦 Pasti na vydry</h1>
-  <span class="pill">🪙 <b id="coins">0</b></span><span class="pill">Chyceno: <b id="caught">0 / 3</b></span>
+  <span class="pill">Level <b id="level">1</b></span><span class="pill">🪙 <b id="coins">0</b></span><span class="pill">Chyceno: <b id="caught">0 / 3</b></span>
   <span id="hint"></span>
   <button id="shopBtn">🛍 Obchod</button><button id="start">▶ Start</button>
 </div>
 <div id="toolbar"></div>
 <div style="position:fixed;bottom:22px;right:18px"><button id="clear">🗑 Vyčistit díly</button></div>
-<div id="over" class="modal"><div class="panel"><h2>Vydra prošla!</h2><p>Chyceno vyder: <b id="over-caught">0</b></p><button id="again">Hrát znovu</button></div></div>
-<div id="won" class="modal"><div class="panel"><h2>Vyhráno! 🎉</h2><p>Zastavil jsi všechny vydry a získal <b id="won-coins">0</b> 🪙</p><button id="againWon">Hrát znovu</button></div></div>
+<div id="over" class="modal"><div class="panel"><h2>Vydra prošla!</h2><p>Level <b id="over-level">1</b>: zastaveno vyder <b id="over-caught">0</b></p><button id="again">Zkusit level znovu</button></div></div>
+<div id="won" class="modal"><div class="panel"><h2>Level <span id="won-level">1</span> splněn! 🎉</h2><p>Zastavil jsi všechny vydry a získal <b id="won-coins">0</b> 🪙</p><p>V dalším levelu vydrží <b id="won-next">3</b> údery. Budou silnější!</p><button id="againWon">Další level ▶</button></div></div>
 <div id="shop" class="modal"><div class="panel"><h2>Obchod s vydrami</h2><div>Máš <b id="shop-coins">0</b> 🪙</div><div id="cards"></div><button id="shopClose">Zavřít</button></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module" src="js/main.js"></script>
