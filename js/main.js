@@ -12,7 +12,7 @@ const easeOut = (u) => 1 - (1 - u) * (1 - u);
 const SAVE_KEY = 'vydry-save-v1';
 let save = {}; try { save = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch { /* bez uložení */ }
 const state = {
-  coins: save.coins || 0, owned: save.owned || ['classic'], level: save.level || 1,
+  coins: save.coins || 0, owned: save.owned || ['classic'], level: save.level || 1, craters: [],
   caught: 0, spawned: 0, status: 'idle', paused: false, timeScale: 1,
   nextSpawn: 0, otters: [], parts: [], firing: [], fx: [], tool: null,
 };
@@ -147,10 +147,26 @@ function updateOtter(o, dt, time) {
   }
   if (o.bubble) { const s = toScreen(o.root.position.clone().setY(3.3)); o.bubble.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, -100%)`; }
 }
+// Kráter po výbuchu granátu: tmavá díra v cestě s hlínou kolem. Zůstane, dokud se kolo nespustí znovu.
+const dirt = new THREE.MeshStandardMaterial({ color: 0x7a5a36, roughness: 1 });
+function makeCrater(x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  const disc = (r, color, y, o = {}) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 36), new THREE.MeshBasicMaterial({ color, ...o })); m.rotation.x = -Math.PI / 2; m.position.y = y; g.add(m); return m; };
+  disc(1.55, 0x000000, 0.075, { transparent: true, opacity: 0.35, depthWrite: false });   // spálená zem kolem
+  disc(0.95, 0x1b120a, 0.09); disc(0.62, 0x050302, 0.1);                                    // díra
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.14, 8, 32), dirt); rim.rotation.x = Math.PI / 2; rim.position.y = 0.1; rim.scale.z = 0.7; g.add(rim);
+  for (let i = 0; i < 9; i++) {                                                              // odlétlé hrudky hlíny
+    const a = (i / 9) * Math.PI * 2 + Math.random(), r = 1.15 + Math.random() * 0.5, s = 0.07 + Math.random() * 0.1;
+    const c = new THREE.Mesh(new THREE.BoxGeometry(s * 1.6, s, s * 1.3), dirt); c.position.set(Math.cos(a) * r, 0.1 + s / 2, Math.sin(a) * r * 0.7); c.rotation.y = a; g.add(c);
+  }
+  g.scale.setScalar(0.01); scene.add(g); state.craters.push({ obj: g, t: 0 });
+  return g;
+}
 function startFly(o, dir) {                                 // vydra, kterou odhodil výbuch, se počítá jako zastavená
   o.state = 'fly'; o.t = 0; o.hitPlan = []; o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁÁÁ…!');
   o.vx = dir.x * 5 + (Math.random() - 0.5); o.vz = dir.z * 5 - 4.5; o.vy = 9.5; o.spin = (Math.random() < 0.5 ? -1 : 1) * 9;
   o.root.position.y = 0.01; o.wrap.rotation.set(0, 0, 0);
+  makeCrater(o.root.position.x - dir.x * 0.7, o.root.position.z - dir.z * 0.7);          // výbuch udělal do země díru
   state.caught++; addCoins(config.reward); coinPopup(o.root.position, `💥 +${config.reward} 🪙`); updateHint();
 }
 function removeOtter(o) {
@@ -263,6 +279,7 @@ function step(dt) {
       if (u >= 1) state.firing = state.firing.filter((x) => x !== tr);
     }
   }
+  for (const c of state.craters) if (c.t < 0.3) { c.t += dt; c.obj.scale.setScalar(Math.max(0.01, easeOut(Math.min(1, c.t / 0.25)))); }
   for (const f of [...state.fx]) {
     f.life += dt; f.m.position.addScaledVector(f.v, dt); f.v.y -= 4 * dt;
     f.m.material.opacity = Math.max(0, 1 - f.life / 0.9); f.m.scale.setScalar(1 + f.life * 1.5);
@@ -334,6 +351,7 @@ $('#againWon').onclick = () => { state.level++; persist(); restart(); };      //
 function restart() {
   [...state.otters].forEach(removeOtter); clearParts();
   state.firing.forEach((tr) => tr.parts.forEach((p) => disposeObj(p.obj))); state.firing = [];
+  state.craters.forEach((c) => disposeObj(c.obj)); state.craters = [];
   state.caught = 0; state.spawned = 0; state.status = 'idle'; state.nextSpawn = 0;
   $('#over').classList.remove('show'); $('#won').classList.remove('show'); $('#start').style.display = ''; refreshHud(); updateHint();
 }

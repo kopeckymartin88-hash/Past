@@ -8,7 +8,7 @@ kupují vydry s jiným vzhledem (šílený vědec, včelař, kuchař…). Když 
 ## Pravidla pasti
 - Ovládání jen myší: vyber díl v liště dole, klikni na cestu. Pravé tlačítko díl smaže.
 - **Návnada je jedna, už nachystaná na cestě** (`data/config.json` → `bait.x`) – vydra se jí nemůže vyhnout.
-- Díly pasti se pokládají **na cestičku**: kovadlina (padá a po dopadu jde rázová vlna), koule a sud (rozjedou se na vydru), pružina (vystřelí desku), granát (dolétne k vydře, syčí a vybuchne: vydru odhodí pryč z dráhy bez ohledu na její životy, vypnout jde `blast` v `data/parts.json`), záchytná síť (spadne na vydru) a nášlapná deska (spustí se šlápnutím, kopne kladivem). Jejich rozložení je úplně jedno:
+- Díly pasti se pokládají **na cestičku**: kovadlina (padá a po dopadu jde rázová vlna), koule a sud (rozjedou se na vydru), pružina (vystřelí desku), granát (dolétne k vydře, syčí a vybuchne: vydru odhodí pryč z dráhy bez ohledu na její životy, vypnout jde `blast` v `data/parts.json`; výbuch navíc udělá do cesty kráter, který zůstane do konce kola), záchytná síť (spadne na vydru) a nášlapná deska (spustí se šlápnutím, kopne kladivem). Jejich rozložení je úplně jedno:
   **past se vždycky spustí**, díly jsou jen představení.
 - Samotná návnada není past: bez dílů se při šlápnutí nic nestane.
 - **Vydra vydrží:** každý díl dá jeden úder a vydra omdlí až od 2 úderů v levelu 1 (`life` v `data/config.json`). S každým dalším levelem vydry vydrží o úder víc (level 2: 3 údery, level 3: 4 …), takže každý level je těžší a těžší a hráč potřebuje víc dílů pasti. Při jednom úderu se na 1 s zastaví a jde dál. Úder se počítá až ve chvíli, kdy díl na vydru dopadne.

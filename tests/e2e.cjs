@@ -169,6 +169,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await G(() => { __game.state.timeScale = 0.2; });
   await p.waitForFunction("__game.state.otters.some(o => o.state === 'fly')", null, { timeout: 60000 });
   await p.screenshot({ path: path.join(out, 'hra-13-granat.png') });
+  check((await G(() => __game.state.craters.length)) === 1, 'výbuch granátu udělal do země kráter');
   check(await G((c) => __game.state.otters[0].hits < __game.state.otters[0].need && __game.state.caught === c[0] + 1 && __game.state.coins === c[1] + 100, cg), 'granát: vydra odletěla (1 úder by jinak nestačil) a je za ni 100 penízků');
   const y0 = await G(() => __game.state.otters[0].root.position.y);
   await p.waitForTimeout(400); const y1 = await G(() => __game.state.otters[0]?.root.position.y ?? 0);
@@ -176,7 +177,10 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await G(() => { __game.state.timeScale = 10; });
   await p.waitForFunction('__game.state.otters.length === 0 && __game.state.firing.length === 0', null, { timeout: 60000 });
   check(await G(() => { const gr = __game.state.parts[0]; return __game.state.parts.length === 1 && gr.userData.partId === 'grenade' && !gr.userData.busy && gr.children[0].visible; }), 'granát se po výbuchu znovu objevil (past se nerozpadla)');
+  check((await G(() => __game.state.craters.length)) === 1, 'kráter po výbuchu zůstává na cestě');
+  await p.screenshot({ path: path.join(out, 'hra-14-kraty.png') });
   await G(() => { __game.restart(); });
+  check((await G(() => __game.state.craters.length)) === 0, 'nové kolo kráter zase uklidí');
 
   // 5) obchod: nákup nového vzhledu za penízky
   await G(() => { __game.state.timeScale = 1; });
