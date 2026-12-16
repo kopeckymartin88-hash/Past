@@ -3,7 +3,7 @@
     "id": "anvil",
     "name": "Kovadlina",
     "icon": "⚓",
-    "desc": "Spadne a bouchne. Pokládá se na cestu.",
+    "desc": "Spadne a bouchne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "cat": "drop"
   },
@@ -11,7 +11,7 @@
     "id": "ball",
     "name": "Koule",
     "icon": "🔴",
-    "desc": "Rozkutálí se. Pokládá se na cestu.",
+    "desc": "Rozkutálí se. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "cat": "roll"
   },
@@ -19,7 +19,7 @@
     "id": "spring",
     "name": "Pružina",
     "icon": "🌀",
-    "desc": "Vystřelí do výšky. Pokládá se na cestu.",
+    "desc": "Vystřelí do výšky. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "cat": "lob"
   },
@@ -27,7 +27,7 @@
     "id": "barrel",
     "name": "Sud",
     "icon": "🛢️",
-    "desc": "Převrátí se a poskočí. Pokládá se na cestu.",
+    "desc": "Převrátí se a poskočí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "cat": "roll"
   },
@@ -37,7 +37,7 @@
     "icon": "🪵",
     "step": true,
     "hits": 1,
-    "desc": "Spustí se sama, když na ni vydra stoupne: kladivo ji kopne. Pokládá se na cestu.",
+    "desc": "Spustí se sama, když na ni vydra stoupne: kladivo ji kopne. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "cat": "step"
   },
   {
@@ -45,7 +45,7 @@
     "name": "Záchytná síť",
     "icon": "🕸️",
     "hits": 1,
-    "desc": "Při spuštění pasti spadne na vydru. Pokládá se na cestu.",
+    "desc": "Při spuštění pasti spadne na vydru. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "cat": "drop"
   },
   {
@@ -54,7 +54,7 @@
     "icon": "💣",
     "hits": 1,
     "blast": true,
-    "desc": "Leží tam, kam ho položíš, chvíli syčí a vybuchne na svém místě: udělá díru a vydru odhodí, jen když stojí do 96 cm od něj. Pokládá se na cestu.",
+    "desc": "Leží tam, kam ho položíš, chvíli syčí a vybuchne na svém místě: udělá díru a vydru odhodí, jen když stojí do 96 cm od něj. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "radius": 2.4,
     "cat": "blast"
   },
@@ -62,7 +62,7 @@
     "id": "piano",
     "name": "Piano",
     "icon": "🎹",
-    "desc": "Spadne z výšky a udělá rázovou vlnu. Těžké: dva údery. Pokládá se na cestu.",
+    "desc": "Spadne z výšky a udělá rázovou vlnu. Těžké: dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -136,7 +136,7 @@
     "id": "safe",
     "name": "Sejf",
     "icon": "🔒",
-    "desc": "Padá jako kámen a hlasitě žuchne. Těžký: dva údery. Pokládá se na cestu.",
+    "desc": "Padá jako kámen a hlasitě žuchne. Těžký: dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -196,7 +196,7 @@
     "id": "flowerpot",
     "name": "Květináč",
     "icon": "🪴",
-    "desc": "Spadne z nebe přímo na hlavu. Pokládá se na cestu.",
+    "desc": "Spadne z nebe přímo na hlavu. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -270,7 +270,7 @@
     "id": "icicle",
     "name": "Rampouch",
     "icon": "🧊",
-    "desc": "Ledová střela z výšky. Pokládá se na cestu.",
+    "desc": "Ledová střela z výšky. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -325,7 +325,7 @@
     "id": "meteor",
     "name": "Meteorit",
     "icon": "☄️",
-    "desc": "Hořící balvan z vesmíru. Těžký: dva údery. Pokládá se na cestu.",
+    "desc": "Hořící balvan z vesmíru. Těžký: dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -382,7 +382,7 @@
     "id": "boulder",
     "name": "Šutr",
     "icon": "🪨",
-    "desc": "Obrovský balvan se rozjede a drtí. Těžký: dva údery. Pokládá se na cestu.",
+    "desc": "Obrovský balvan se rozjede a drtí. Těžký: dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "roll",
     "params": {
@@ -438,7 +438,7 @@
     "id": "snowball",
     "name": "Sněhová koule",
     "icon": "⛄",
-    "desc": "Rozkutálí se a nabalí. Pokládá se na cestu.",
+    "desc": "Rozkutálí se a nabalí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -489,7 +489,7 @@
     "id": "bowling",
     "name": "Bowlingová koule",
     "icon": "🎳",
-    "desc": "Rychlá a tvrdá. Pokládá se na cestu.",
+    "desc": "Rychlá a tvrdá. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -552,7 +552,7 @@
     "id": "log",
     "name": "Kláda",
     "icon": "🪓",
-    "desc": "Převalí se přes cestu. Pokládá se na cestu.",
+    "desc": "Převalí se přes cestu. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -624,7 +624,7 @@
     "id": "tire",
     "name": "Pneumatika",
     "icon": "🛞",
-    "desc": "Poskakující kolo. Pokládá se na cestu.",
+    "desc": "Poskakující kolo. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -672,7 +672,7 @@
     "id": "cheese",
     "name": "Sýrové kolo",
     "icon": "🧀",
-    "desc": "Smrdutý sýr se řítí dolů. Pokládá se na cestu.",
+    "desc": "Smrdutý sýr se řítí dolů. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -754,7 +754,7 @@
     "id": "pie",
     "name": "Dort",
     "icon": "🎂",
-    "desc": "Smetanový dort letí obloukem a plácne. Pokládá se na cestu.",
+    "desc": "Smetanový dort letí obloukem a plácne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -828,7 +828,7 @@
     "id": "melon",
     "name": "Meloun",
     "icon": "🍉",
-    "desc": "Vystřelí z děla a rozplácne se. Pokládá se na cestu.",
+    "desc": "Vystřelí z děla a rozplácne se. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -922,7 +922,7 @@
     "id": "catapult",
     "name": "Katapult",
     "icon": "🏰",
-    "desc": "Vymrští těžký kámen. Dva údery. Pokládá se na cestu.",
+    "desc": "Vymrští těžký kámen. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "lob",
     "params": {
@@ -1021,7 +1021,7 @@
     "id": "bucket",
     "name": "Kbelík",
     "icon": "🪣",
-    "desc": "Převrácený kbelík padá na hlavu. Pokládá se na cestu.",
+    "desc": "Převrácený kbelík padá na hlavu. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -1085,7 +1085,7 @@
     "id": "pan",
     "name": "Pánev",
     "icon": "🍳",
-    "desc": "Letí a zazvoní. Pokládá se na cestu.",
+    "desc": "Letí a zazvoní. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -1131,7 +1131,7 @@
     "id": "fish",
     "name": "Ryba",
     "icon": "🐠",
-    "desc": "Plácne vydru po tváři mokrou rybou. Pokládá se na cestu.",
+    "desc": "Plácne vydru po tváři mokrou rybou. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -1196,7 +1196,7 @@
     "id": "arrow",
     "name": "Šíp",
     "icon": "🏹",
-    "desc": "Svištící šíp. Pokládá se na cestu.",
+    "desc": "Svištící šíp. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -1294,7 +1294,7 @@
     "id": "rocket",
     "name": "Raketa",
     "icon": "🚀",
-    "desc": "Zapálí motor a srazí vydru. Dva údery. Pokládá se na cestu.",
+    "desc": "Zapálí motor a srazí vydru. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "fly",
     "params": {
@@ -1410,7 +1410,7 @@
     "id": "boomerang",
     "name": "Bumerang",
     "icon": "🪃",
-    "desc": "Točí se a trefí vydru zezadu i zepředu. Pokládá se na cestu.",
+    "desc": "Točí se a trefí vydru zezadu i zepředu. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -1465,7 +1465,7 @@
     "id": "dart",
     "name": "Šipka",
     "icon": "🎯",
-    "desc": "Rychlá a přesná. Pokládá se na cestu.",
+    "desc": "Rychlá a přesná. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -1547,7 +1547,7 @@
     "id": "skate",
     "name": "Skateboard",
     "icon": "🛹",
-    "desc": "Rozjede se po zemi a podrazí. Pokládá se na cestu.",
+    "desc": "Rozjede se po zemi a podrazí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -1627,7 +1627,7 @@
     "id": "cart",
     "name": "Nákupní vozík",
     "icon": "🛒",
-    "desc": "Rozjetý vozík. Dva údery. Pokládá se na cestu.",
+    "desc": "Rozjetý vozík. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "roll",
     "params": {
@@ -1722,7 +1722,7 @@
     "id": "curling",
     "name": "Curlingový kámen",
     "icon": "🥌",
-    "desc": "Hladce klouže a tvrdě bouchne. Pokládá se na cestu.",
+    "desc": "Hladce klouže a tvrdě bouchne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -1783,7 +1783,7 @@
     "id": "dynamite",
     "name": "Dynamit",
     "icon": "🧨",
-    "desc": "Syčí a vybuchne na místě: díra a odhození do 80 cm. Pokládá se na cestu.",
+    "desc": "Syčí a vybuchne na místě: díra a odhození do 80 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -1874,7 +1874,7 @@
     "id": "tnt",
     "name": "TNT",
     "icon": "💥",
-    "desc": "Velká bedna: obrovský výbuch (dosah 1,3 m). Pokládá se na cestu.",
+    "desc": "Velká bedna: obrovský výbuch (dosah 1,3 m). Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -1934,7 +1934,7 @@
     "id": "mine",
     "name": "Mina",
     "icon": "🔘",
-    "desc": "Rychlý a malý výbuch (dosah 64 cm). Pokládá se na cestu.",
+    "desc": "Rychlý a malý výbuch (dosah 64 cm). Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -1979,7 +1979,7 @@
     "id": "firecracker",
     "name": "Petarda",
     "icon": "🎆",
-    "desc": "Prásk! Malý výbuch (dosah 48 cm), ale vydra se leká. Pokládá se na cestu.",
+    "desc": "Prásk! Malý výbuch (dosah 48 cm), ale vydra se leká. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -2049,7 +2049,7 @@
     "id": "beartrap",
     "name": "Medvědí past",
     "icon": "🪤",
-    "desc": "Nášlapná: čelisti se sklapnou, když na ni vydra stoupne. Pokládá se na cestu.",
+    "desc": "Nášlapná: čelisti se sklapnou, když na ni vydra stoupne. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -2168,7 +2168,7 @@
     "id": "rake",
     "name": "Hrábě",
     "icon": "🧹",
-    "desc": "Nášlapné: šlápne na hrábě a ty ji praští do obličeje. Pokládá se na cestu.",
+    "desc": "Nášlapné: šlápne na hrábě a ty ji praští do obličeje. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -2294,7 +2294,7 @@
     "name": "Závaží",
     "icon": "🏋️",
     "cat": "drop",
-    "desc": "Padá s nápisem 100 kg. Těžké: dva údery. Pokládá se na cestu.",
+    "desc": "Padá s nápisem 100 kg. Těžké: dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -2345,7 +2345,7 @@
     "name": "Vana",
     "icon": "🛁",
     "cat": "drop",
-    "desc": "Spadne vana. Těžká: dva údery. Pokládá se na cestu.",
+    "desc": "Spadne vana. Těžká: dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -2406,7 +2406,7 @@
     "name": "Lednice",
     "icon": "🧊",
     "cat": "drop",
-    "desc": "Padá jako cihla. Těžká: dva údery. Pokládá se na cestu.",
+    "desc": "Padá jako cihla. Těžká: dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -2467,7 +2467,7 @@
     "name": "Pračka",
     "icon": "🧺",
     "cat": "drop",
-    "desc": "Žuchne a roztočí se. Pokládá se na cestu.",
+    "desc": "Žuchne a roztočí se. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -2529,7 +2529,7 @@
     "name": "Televize",
     "icon": "📺",
     "cat": "drop",
-    "desc": "Spadne s plným displejem. Pokládá se na cestu.",
+    "desc": "Spadne s plným displejem. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -2589,7 +2589,7 @@
     "name": "Kokos",
     "icon": "🥥",
     "cat": "drop",
-    "desc": "Padá z palmy. Pokládá se na cestu.",
+    "desc": "Padá z palmy. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -2642,7 +2642,7 @@
     "name": "Cihla",
     "icon": "🧱",
     "cat": "drop",
-    "desc": "Obyčejná cihla z lešení. Pokládá se na cestu.",
+    "desc": "Obyčejná cihla z lešení. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -2687,7 +2687,7 @@
     "name": "Lustr",
     "icon": "🔱",
     "cat": "drop",
-    "desc": "Spadne lustr z nebe. Dva údery. Pokládá se na cestu.",
+    "desc": "Spadne lustr z nebe. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -2790,7 +2790,7 @@
     "name": "Pytel mouky",
     "icon": "🌾",
     "cat": "drop",
-    "desc": "Pytel se roztrhne a zapráší. Pokládá se na cestu.",
+    "desc": "Pytel se roztrhne a zapráší. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -2838,7 +2838,7 @@
     "name": "Zvon",
     "icon": "🔔",
     "cat": "drop",
-    "desc": "Padá a hlasitě zvoní. Dva údery. Pokládá se na cestu.",
+    "desc": "Padá a hlasitě zvoní. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -2895,7 +2895,7 @@
     "name": "Záchodová mísa",
     "icon": "🚽",
     "cat": "drop",
-    "desc": "Co spadne, to bouchne. Pokládá se na cestu.",
+    "desc": "Co spadne, to bouchne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -2954,7 +2954,7 @@
     "name": "Popelnice",
     "icon": "🗑️",
     "cat": "drop",
-    "desc": "Popelnice s odpadky. Pokládá se na cestu.",
+    "desc": "Popelnice s odpadky. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -3013,7 +3013,7 @@
     "name": "Klec",
     "icon": "🪤",
     "cat": "drop",
-    "desc": "Železná klec se zabouchne. Pokládá se na cestu.",
+    "desc": "Železná klec se zabouchne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -3135,7 +3135,7 @@
     "name": "Činka",
     "icon": "🏋️",
     "cat": "drop",
-    "desc": "Těžká činka. Pokládá se na cestu.",
+    "desc": "Těžká činka. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -3196,7 +3196,7 @@
     "name": "Hrnec",
     "icon": "🍲",
     "cat": "drop",
-    "desc": "Obří hrnec polévky. Pokládá se na cestu.",
+    "desc": "Obří hrnec polévky. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "drop",
     "params": {
@@ -3260,7 +3260,7 @@
     "name": "Ledová kra",
     "icon": "❄️",
     "cat": "drop",
-    "desc": "Kra ledu bouchne a zamrazí. Pokládá se na cestu.",
+    "desc": "Kra ledu bouchne a zamrazí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "drop",
     "params": {
@@ -3293,7 +3293,7 @@
     "name": "Dýně",
     "icon": "🎃",
     "cat": "roll",
-    "desc": "Oranžová dýně se řítí. Pokládá se na cestu.",
+    "desc": "Oranžová dýně se řítí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -3356,7 +3356,7 @@
     "name": "Fotbalový míč",
     "icon": "⚽",
     "cat": "roll",
-    "desc": "Rychlý míč. Pokládá se na cestu.",
+    "desc": "Rychlý míč. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -3419,7 +3419,7 @@
     "name": "Plážový míč",
     "icon": "🏐",
     "cat": "roll",
-    "desc": "Velký nafukovací míč. Pokládá se na cestu.",
+    "desc": "Velký nafukovací míč. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -3482,7 +3482,7 @@
     "name": "Zeměkoule",
     "icon": "🌍",
     "cat": "roll",
-    "desc": "Točí se celý svět. Pokládá se na cestu.",
+    "desc": "Točí se celý svět. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -3543,7 +3543,7 @@
     "name": "Balík sena",
     "icon": "🌾",
     "cat": "roll",
-    "desc": "Válí se jako kolo. Pokládá se na cestu.",
+    "desc": "Válí se jako kolo. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -3603,7 +3603,7 @@
     "name": "Dělová koule",
     "icon": "⚫",
     "cat": "roll",
-    "desc": "Malá, ale těžká. Dva údery. Pokládá se na cestu.",
+    "desc": "Malá, ale těžká. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "roll",
     "params": {
@@ -3631,7 +3631,7 @@
     "name": "Obří kulička",
     "icon": "🔮",
     "cat": "roll",
-    "desc": "Skleněná kulička. Pokládá se na cestu.",
+    "desc": "Skleněná kulička. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -3672,7 +3672,7 @@
     "name": "Válec",
     "icon": "🥖",
     "cat": "roll",
-    "desc": "Válí se jako válec na těsto. Pokládá se na cestu.",
+    "desc": "Válí se jako válec na těsto. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -3744,7 +3744,7 @@
     "name": "Cívka kabelu",
     "icon": "🧵",
     "cat": "roll",
-    "desc": "Velká dřevěná cívka. Pokládá se na cestu.",
+    "desc": "Velká dřevěná cívka. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "roll",
     "params": {
@@ -3816,7 +3816,7 @@
     "name": "Ozubené kolo",
     "icon": "⚙️",
     "cat": "roll",
-    "desc": "Točí se a drtí. Pokládá se na cestu.",
+    "desc": "Točí se a drtí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4011,7 +4011,7 @@
     "name": "Obří kobliha",
     "icon": "🍩",
     "cat": "roll",
-    "desc": "Sladká a těžká. Pokládá se na cestu.",
+    "desc": "Sladká a těžká. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4057,7 +4057,7 @@
     "name": "Křeččí koule",
     "icon": "🐹",
     "cat": "roll",
-    "desc": "Průhledná koule s křečkem. Pokládá se na cestu.",
+    "desc": "Průhledná koule s křečkem. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4097,7 +4097,7 @@
     "name": "Pizza",
     "icon": "🍕",
     "cat": "roll",
-    "desc": "Kutálí se jako kolo. Pokládá se na cestu.",
+    "desc": "Kutálí se jako kolo. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4174,7 +4174,7 @@
     "name": "Obří mince",
     "icon": "🪙",
     "cat": "roll",
-    "desc": "Zlatá mince se řítí. Pokládá se na cestu.",
+    "desc": "Zlatá mince se řítí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4223,7 +4223,7 @@
     "name": "Sáňky",
     "icon": "🛷",
     "cat": "slide",
-    "desc": "Rozjedou se jako po sněhu. Pokládá se na cestu.",
+    "desc": "Rozjedou se jako po sněhu. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4282,7 +4282,7 @@
     "name": "Kolečko",
     "icon": "🛞",
     "cat": "slide",
-    "desc": "Plné kamení. Dva údery. Pokládá se na cestu.",
+    "desc": "Plné kamení. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "roll",
     "params": {
@@ -4351,7 +4351,7 @@
     "name": "Hokejový puk",
     "icon": "🏒",
     "cat": "slide",
-    "desc": "Klouže strašně rychle. Pokládá se na cestu.",
+    "desc": "Klouže strašně rychle. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4382,7 +4382,7 @@
     "name": "Autíčko",
     "icon": "🚗",
     "cat": "slide",
-    "desc": "Pípá a jede. Pokládá se na cestu.",
+    "desc": "Pípá a jede. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4475,7 +4475,7 @@
     "name": "Žehlička",
     "icon": "♨️",
     "cat": "slide",
-    "desc": "Horká žehlička. Pokládá se na cestu.",
+    "desc": "Horká žehlička. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4535,7 +4535,7 @@
     "name": "Bedna",
     "icon": "📦",
     "cat": "slide",
-    "desc": "Klouže po zemi. Dva údery. Pokládá se na cestu.",
+    "desc": "Klouže po zemi. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "roll",
     "params": {
@@ -4594,7 +4594,7 @@
     "name": "Ledový blok",
     "icon": "🧊",
     "cat": "slide",
-    "desc": "Kluzký a těžký. Pokládá se na cestu.",
+    "desc": "Kluzký a těžký. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4627,7 +4627,7 @@
     "name": "Podnos",
     "icon": "🍽️",
     "cat": "slide",
-    "desc": "Skluzavka s podnosem. Pokládá se na cestu.",
+    "desc": "Skluzavka s podnosem. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "roll",
     "params": {
@@ -4683,7 +4683,7 @@
     "name": "Rajče",
     "icon": "🍅",
     "cat": "lob",
-    "desc": "Rozplácne se. Pokládá se na cestu.",
+    "desc": "Rozplácne se. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -4726,7 +4726,7 @@
     "name": "Vejce",
     "icon": "🥚",
     "cat": "lob",
-    "desc": "Prásk, žloutek. Pokládá se na cestu.",
+    "desc": "Prásk, žloutek. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -4761,7 +4761,7 @@
     "name": "Vodní balonek",
     "icon": "🎈",
     "cat": "lob",
-    "desc": "Plesk a mokro. Pokládá se na cestu.",
+    "desc": "Plesk a mokro. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -4809,7 +4809,7 @@
     "name": "Holínka",
     "icon": "👢",
     "cat": "lob",
-    "desc": "Letí a plácne. Pokládá se na cestu.",
+    "desc": "Letí a plácne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -4854,7 +4854,7 @@
     "name": "Zvon na WC",
     "icon": "🪠",
     "cat": "lob",
-    "desc": "Přisaje se. Pokládá se na cestu.",
+    "desc": "Přisaje se. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -4899,7 +4899,7 @@
     "name": "Polštář",
     "icon": "🛏️",
     "cat": "lob",
-    "desc": "Měkký, ale rozmáchlý. Pokládá se na cestu.",
+    "desc": "Měkký, ale rozmáchlý. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -4945,7 +4945,7 @@
     "name": "Zelí",
     "icon": "🥬",
     "cat": "lob",
-    "desc": "Těžké zelí. Pokládá se na cestu.",
+    "desc": "Těžké zelí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -4986,7 +4986,7 @@
     "name": "Kladivo",
     "icon": "🔨",
     "cat": "lob",
-    "desc": "Vržené kladivo. Pokládá se na cestu.",
+    "desc": "Vržené kladivo. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5032,7 +5032,7 @@
     "name": "Sekera",
     "icon": "🪓",
     "cat": "lob",
-    "desc": "Letící sekera. Dva údery. Pokládá se na cestu.",
+    "desc": "Letící sekera. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "lob",
     "params": {
@@ -5078,7 +5078,7 @@
     "name": "Frisbee",
     "icon": "🥏",
     "cat": "lob",
-    "desc": "Točí se vzduchem. Pokládá se na cestu.",
+    "desc": "Točí se vzduchem. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5123,7 +5123,7 @@
     "name": "Tenisák",
     "icon": "🎾",
     "cat": "lob",
-    "desc": "Skáče a bouchne. Pokládá se na cestu.",
+    "desc": "Skáče a bouchne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5170,7 +5170,7 @@
     "name": "Puding",
     "icon": "🍮",
     "cat": "lob",
-    "desc": "Žluté lepkavé překvapení. Pokládá se na cestu.",
+    "desc": "Žluté lepkavé překvapení. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5216,7 +5216,7 @@
     "name": "Knedlík",
     "icon": "🥟",
     "cat": "lob",
-    "desc": "Obrovský houskový knedlík. Dva údery. Pokládá se na cestu.",
+    "desc": "Obrovský houskový knedlík. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "lob",
     "params": {
@@ -5278,7 +5278,7 @@
     "name": "Boxerská rukavice",
     "icon": "🥊",
     "cat": "lob",
-    "desc": "Pěstí do nosu. Pokládá se na cestu.",
+    "desc": "Pěstí do nosu. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5331,7 +5331,7 @@
     "name": "Houba",
     "icon": "🧽",
     "cat": "lob",
-    "desc": "Nasákne a plácne. Pokládá se na cestu.",
+    "desc": "Nasákne a plácne. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5377,7 +5377,7 @@
     "name": "Hliněná koule",
     "icon": "🟤",
     "cat": "lob",
-    "desc": "Špína. Pokládá se na cestu.",
+    "desc": "Špína. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5407,7 +5407,7 @@
     "name": "Pantofel",
     "icon": "🩴",
     "cat": "lob",
-    "desc": "Klasika od babičky. Pokládá se na cestu.",
+    "desc": "Klasika od babičky. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5452,7 +5452,7 @@
     "name": "Tvarohový koláč",
     "icon": "🥧",
     "cat": "lob",
-    "desc": "Dort č. 2: těžký koláč. Pokládá se na cestu.",
+    "desc": "Dort č. 2: těžký koláč. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "lob",
     "params": {
@@ -5498,7 +5498,7 @@
     "name": "Pytel písku",
     "icon": "🏖️",
     "cat": "lob",
-    "desc": "Těžký pytel. Dva údery. Pokládá se na cestu.",
+    "desc": "Těžký pytel. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "lob",
     "params": {
@@ -5547,7 +5547,7 @@
     "name": "Oštěp",
     "icon": "🔱",
     "cat": "fly",
-    "desc": "Dlouhý oštěp. Pokládá se na cestu.",
+    "desc": "Dlouhý oštěp. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -5601,7 +5601,7 @@
     "name": "Harpuna",
     "icon": "🎣",
     "cat": "fly",
-    "desc": "Háčkovitá harpuna. Dva údery. Pokládá se na cestu.",
+    "desc": "Háčkovitá harpuna. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "fly",
     "params": {
@@ -5674,7 +5674,7 @@
     "name": "Šuriken",
     "icon": "✴️",
     "cat": "fly",
-    "desc": "Točivá hvězdice. Pokládá se na cestu.",
+    "desc": "Točivá hvězdice. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -5721,7 +5721,7 @@
     "name": "Šíp z kuše",
     "icon": "➴",
     "cat": "fly",
-    "desc": "Krátký a rychlý. Pokládá se na cestu.",
+    "desc": "Krátký a rychlý. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -5775,7 +5775,7 @@
     "name": "Kopí",
     "icon": "🗡️",
     "cat": "fly",
-    "desc": "Slavnostní kopí. Pokládá se na cestu.",
+    "desc": "Slavnostní kopí. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -5830,7 +5830,7 @@
     "name": "Papírové letadlo",
     "icon": "✈️",
     "cat": "fly",
-    "desc": "Letí tiše a zrádně. Pokládá se na cestu.",
+    "desc": "Letí tiše a zrádně. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -5883,7 +5883,7 @@
     "name": "Kachna",
     "icon": "🦆",
     "cat": "fly",
-    "desc": "Letí kachna. Kvak! Pokládá se na cestu.",
+    "desc": "Letí kachna. Kvak! Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -5958,7 +5958,7 @@
     "name": "Dron",
     "icon": "🚁",
     "cat": "fly",
-    "desc": "Vrčící dron. Dva údery. Pokládá se na cestu.",
+    "desc": "Vrčící dron. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "fly",
     "params": {
@@ -6073,7 +6073,7 @@
     "name": "Špunt",
     "icon": "🍾",
     "cat": "fly",
-    "desc": "Vystřelí jako z lahve. Pokládá se na cestu.",
+    "desc": "Vystřelí jako z lahve. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -6108,7 +6108,7 @@
     "name": "Laserový paprsek",
     "icon": "🔴",
     "cat": "fly",
-    "desc": "Rudý svištící paprsek. Pokládá se na cestu.",
+    "desc": "Rudý svištící paprsek. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -6157,7 +6157,7 @@
     "name": "UFO",
     "icon": "🛸",
     "cat": "fly",
-    "desc": "Mimozemský talíř. Dva údery. Pokládá se na cestu.",
+    "desc": "Mimozemský talíř. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "fly",
     "params": {
@@ -6227,7 +6227,7 @@
     "name": "Střela",
     "icon": "🧨",
     "cat": "fly",
-    "desc": "Naváděná střela. Dva údery. Pokládá se na cestu.",
+    "desc": "Naváděná střela. Dva údery. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 2,
     "kind": "fly",
     "params": {
@@ -6300,7 +6300,7 @@
     "name": "Netopýr",
     "icon": "🦇",
     "cat": "fly",
-    "desc": "Netopýr v letu. Pokládá se na cestu.",
+    "desc": "Netopýr v letu. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -6367,7 +6367,7 @@
     "name": "Včela",
     "icon": "🐝",
     "cat": "fly",
-    "desc": "Žihadlo! Pokládá se na cestu.",
+    "desc": "Žihadlo! Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "fly",
     "params": {
@@ -6431,7 +6431,7 @@
     "name": "Bomba",
     "icon": "💣",
     "cat": "blast",
-    "desc": "Klasická černá bomba. Dosah odhození 104 cm. Pokládá se na cestu.",
+    "desc": "Klasická černá bomba. Dosah odhození 104 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6489,7 +6489,7 @@
     "name": "Kanystr s benzínem",
     "icon": "⛽",
     "cat": "blast",
-    "desc": "Hořlavý. Velký výbuch. Dosah odhození 120 cm. Pokládá se na cestu.",
+    "desc": "Hořlavý. Velký výbuch. Dosah odhození 120 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6535,7 +6535,7 @@
     "name": "Atomovka",
     "icon": "☢️",
     "cat": "blast",
-    "desc": "Obrovský výbuch. Dosah odhození 176 cm. Pokládá se na cestu.",
+    "desc": "Obrovský výbuch. Dosah odhození 176 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6605,7 +6605,7 @@
     "name": "Cola s mentosem",
     "icon": "🥤",
     "cat": "blast",
-    "desc": "Gejzír: malý výbuch. Dosah odhození 56 cm. Pokládá se na cestu.",
+    "desc": "Gejzír: malý výbuch. Dosah odhození 56 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6665,7 +6665,7 @@
     "name": "Krabice ohňostroje",
     "icon": "🎆",
     "cat": "blast",
-    "desc": "Barevná pálící krabice. Dosah odhození 88 cm. Pokládá se na cestu.",
+    "desc": "Barevná pálící krabice. Dosah odhození 88 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6742,7 +6742,7 @@
     "name": "Trubková bomba",
     "icon": "🔩",
     "cat": "blast",
-    "desc": "Potrubí plné prachu. Dosah odhození 76 cm. Pokládá se na cestu.",
+    "desc": "Potrubí plné prachu. Dosah odhození 76 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6820,7 +6820,7 @@
     "name": "Sud s palivem",
     "icon": "🛢️",
     "cat": "blast",
-    "desc": "Rudý sud. Pořádný výbuch. Dosah odhození 136 cm. Pokládá se na cestu.",
+    "desc": "Rudý sud. Pořádný výbuch. Dosah odhození 136 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6888,7 +6888,7 @@
     "name": "Prskavka",
     "icon": "✨",
     "cat": "blast",
-    "desc": "Jiskřičky: nepatrný výbuch. Dosah odhození 40 cm. Pokládá se na cestu.",
+    "desc": "Jiskřičky: nepatrný výbuch. Dosah odhození 40 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -6938,7 +6938,7 @@
     "name": "Kazetová bomba",
     "icon": "🔮",
     "cat": "blast",
-    "desc": "Střední výbuch s kovovou skořápkou. Dosah odhození 112 cm. Pokládá se na cestu.",
+    "desc": "Střední výbuch s kovovou skořápkou. Dosah odhození 112 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -7017,7 +7017,7 @@
     "name": "Balón s plynem",
     "icon": "🎈",
     "cat": "blast",
-    "desc": "Splaskne ve velkém třesku. Dosah odhození 80 cm. Pokládá se na cestu.",
+    "desc": "Splaskne ve velkém třesku. Dosah odhození 80 cm. Můžeš ji položit kdekoli na hřišti; vždy se otočí k návnadě.",
     "hits": 1,
     "kind": "blast",
     "params": {
@@ -7084,7 +7084,7 @@
     "name": "Hřebíky",
     "icon": "📌",
     "cat": "step",
-    "desc": "Nášlapné: hřebíky vyskočí ze země. Pokládá se na cestu.",
+    "desc": "Nášlapné: hřebíky vyskočí ze země. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7243,7 +7243,7 @@
     "name": "Boxerská pěst",
     "icon": "🥊",
     "cat": "step",
-    "desc": "Nášlapné: pěst na pružině. Pokládá se na cestu.",
+    "desc": "Nášlapné: pěst na pružině. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7308,7 +7308,7 @@
     "name": "Šašek z krabičky",
     "icon": "🤡",
     "cat": "step",
-    "desc": "Nášlapné: šašek vyskočí. Pokládá se na cestu.",
+    "desc": "Nášlapné: šašek vyskočí. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7393,7 +7393,7 @@
     "name": "Kaktus",
     "icon": "🌵",
     "cat": "step",
-    "desc": "Nášlapné: kaktus vyroste. Pokládá se na cestu.",
+    "desc": "Nášlapné: kaktus vyroste. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7471,7 +7471,7 @@
     "name": "Gejzír",
     "icon": "🌊",
     "cat": "step",
-    "desc": "Nášlapné: gejzír vody. Pokládá se na cestu.",
+    "desc": "Nášlapné: gejzír vody. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7534,7 +7534,7 @@
     "name": "Železná pěst",
     "icon": "👊",
     "cat": "step",
-    "desc": "Nášlapné: zespodu zasáhne pěst. Dva údery. Pokládá se na cestu.",
+    "desc": "Nášlapné: zespodu zasáhne pěst. Dva údery. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 2,
     "kind": "step",
     "params": {
@@ -7595,7 +7595,7 @@
     "name": "Liány",
     "icon": "🌿",
     "cat": "step",
-    "desc": "Nášlapné: liány ji chytnou. Pokládá se na cestu.",
+    "desc": "Nášlapné: liány ji chytnou. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7716,7 +7716,7 @@
     "name": "Obří myší past",
     "icon": "🐭",
     "cat": "step",
-    "desc": "Nášlapné: obří pružina sklapne. Pokládá se na cestu.",
+    "desc": "Nášlapné: obří pružina sklapne. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7791,7 +7791,7 @@
     "name": "Obří škeble",
     "icon": "🐚",
     "cat": "step",
-    "desc": "Nášlapné: škeble se zavře. Pokládá se na cestu.",
+    "desc": "Nášlapné: škeble se zavře. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7837,7 +7837,7 @@
     "name": "Masožravka",
     "icon": "🪴",
     "cat": "step",
-    "desc": "Nášlapné: masožravka klapne. Pokládá se na cestu.",
+    "desc": "Nášlapné: masožravka klapne. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -7956,7 +7956,7 @@
     "name": "Krokodýl",
     "icon": "🐊",
     "cat": "step",
-    "desc": "Nášlapné: krokodýl zacvaká. Dva údery. Pokládá se na cestu.",
+    "desc": "Nášlapné: krokodýl zacvaká. Dva údery. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 2,
     "kind": "step",
     "params": {
@@ -8089,7 +8089,7 @@
     "name": "Žraločí čelisti",
     "icon": "🦈",
     "cat": "step",
-    "desc": "Nášlapné: čelisti ze země. Pokládá se na cestu.",
+    "desc": "Nášlapné: čelisti ze země. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -8237,7 +8237,7 @@
     "name": "Houpačka",
     "icon": "⚖️",
     "cat": "step",
-    "desc": "Nášlapné: houpačka vymrští prkno. Pokládá se na cestu.",
+    "desc": "Nášlapné: houpačka vymrští prkno. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -8288,7 +8288,7 @@
     "name": "Pálka",
     "icon": "⚾",
     "cat": "step",
-    "desc": "Nášlapné: pálka vyletí. Pokládá se na cestu.",
+    "desc": "Nášlapné: pálka vyletí. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -8345,7 +8345,7 @@
     "name": "Koště",
     "icon": "🧹",
     "cat": "step",
-    "desc": "Nášlapné: koště přes obličej. Pokládá se na cestu.",
+    "desc": "Nášlapné: koště přes obličej. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -8400,7 +8400,7 @@
     "name": "Kladivo na páce",
     "icon": "🔧",
     "cat": "step",
-    "desc": "Nášlapné: kladivo praští. Dva údery. Pokládá se na cestu.",
+    "desc": "Nášlapné: kladivo praští. Dva údery. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 2,
     "kind": "step",
     "params": {
@@ -8472,7 +8472,7 @@
     "name": "Vrátka",
     "icon": "🚪",
     "cat": "step",
-    "desc": "Nášlapné: vrátka se rozlétnou. Pokládá se na cestu.",
+    "desc": "Nášlapné: vrátka se rozlétnou. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -8550,7 +8550,7 @@
     "name": "Obří hrábě",
     "icon": "🌾",
     "cat": "step",
-    "desc": "Nášlapné: větší, hrubší hrábě. Pokládá se na cestu.",
+    "desc": "Nášlapné: větší, hrubší hrábě. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {
@@ -8675,7 +8675,7 @@
     "name": "Pádlo",
     "icon": "🛶",
     "cat": "step",
-    "desc": "Nášlapné: pádlo plácne. Pokládá se na cestu.",
+    "desc": "Nášlapné: pádlo plácne. Pokládá se na cestu (vydra na ni musí stoupnout).",
     "hits": 1,
     "kind": "step",
     "params": {

@@ -36,5 +36,10 @@
     "max": 0.85,
     "range": 3.5,
     "pause": 0.7
+  },
+  "look": {
+    "time": 0.45,
+    "stepTime": 0.3,
+    "holeTime": 0.55
   }
 }

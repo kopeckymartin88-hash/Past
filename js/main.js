@@ -4,10 +4,14 @@ import * as THREE from '../vendor/three.module.js';
 // takže prohlížeč po aktualizaci nikdy nepoužije starou verzi z mezipaměti. (Knihovna three.js se nemění a cachuje se normálně.)
 const V = new URL(import.meta.url).search;
 const { createOtter, HEAD_BASE } = await import('./otter.js' + V);
-const { createPart, snapshot, blend, restore } = await import('./parts.js' + V);
+const { createPart, snapshot, blend, restore, setEnv, buildItems } = await import('./parts.js' + V);
+const { createSfx } = await import('./audio.js' + V);
+const sfx = createSfx();
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => sfx.unlock());   // prohlížeč povolí zvuk až po kliknutí
 
 const load = (n) => fetch(`data/${n}.json${V}`, { cache: 'no-store' }).then((r) => r.json());
-const [config, skins, partDefs] = await Promise.all([load('config'), load('skins'), load('parts')]);
+const [config, skins, partDefs, worldData] = await Promise.all([load('config'), load('skins'), load('parts'), load('worlds')]);
+const worldFor = (level) => worldData.worlds[(level - 1) % worldData.worlds.length];   // každý level se odehrává jinde
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const easeOut = (u) => 1 - (1 - u) * (1 - u);
@@ -20,7 +24,8 @@ const state = {
   caught: 0, spawned: 0, status: 'idle', paused: false, timeScale: 1,
   nextSpawn: 0, otters: [], parts: [], firing: [], fx: [], tool: null,
 };
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned, level: state.level })); } catch { /* ignore */ } };
+sfx.muted = !!save.muted;
+const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned, level: state.level, muted: sfx.muted })); } catch { /* ignore */ } };
 
 // ---------- scéna ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -38,20 +43,31 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x6a8f5a, 0.9));
+const hemi = new THREE.HemisphereLight(0xffffff, 0x6a8f5a, 0.9); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2cc, 1.5); sun.position.set(-8, 14, 10); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 14, bottom: -12 }); scene.add(sun);
 
-const box = (w, h, d, color, x, y, z, o = {}) => {
+const box = (w, h, d, color, x, y, z, o = {}, parent = scene) => {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...o }));
-  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m;
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
 };
-box(70, 0.4, 24, 0x5fae57, 0, -0.2, 5);                                                   // tráva
-box(70, 0.3, 16, 0x3b8fd0, 0, -0.25, -15, { transparent: true, opacity: 0.88 });            // řeka vzadu
 const P = config.path, pathLen = P.end - P.start + 2;
-box(pathLen + 2, 0.06, P.halfWidth * 2 + 0.2, 0xc9a66b, (P.start + P.end) / 2, 0.03, 0);   // dráha
-for (const z of [-P.halfWidth - 0.35, P.halfWidth + 0.35]) box(pathLen, 0.55, 0.4, 0x3f8f3a, (P.start + P.end) / 2, 0.27, z); // živé ploty
-box(0.3, 0.03, P.halfWidth * 2, 0xe53935, P.end, 0.07, 0);                                 // cílová čára
+// ---------- svět levelu (data/worlds.json): země, pozadí, dráha, živé ploty, kulisy, světlo ----------
+let envGroup = null;
+function buildWorld(w) {
+  if (envGroup) disposeObj(envGroup);
+  const g = envGroup = new THREE.Group(); scene.add(g);
+  scene.background = new THREE.Color(w.sky); scene.fog = new THREE.Fog(new THREE.Color(w.fog), 40, 80);
+  hemi.color.set(w.light.sky); hemi.groundColor.set(w.light.ground); sun.color.set(w.light.sun); sun.intensity = w.light.intensity;
+  box(70, 0.4, 24, w.ground, 0, -0.2, 5, {}, g);
+  box(70, 0.3, 16, w.back, 0, -0.25, -15, { transparent: w.backOpacity < 1, opacity: w.backOpacity, ...(w.backEmissive ? { emissive: w.backEmissive } : {}) }, g);
+  box(pathLen + 2, 0.06, P.halfWidth * 2 + 0.2, w.path, (P.start + P.end) / 2, 0.03, 0, {}, g);
+  for (const z of [-P.halfWidth - 0.35, P.halfWidth + 0.35]) box(pathLen, 0.55, 0.4, w.hedge, (P.start + P.end) / 2, 0.27, z, {}, g);
+  for (const d of w.decor) {                                                        // kulisy: předměty z knihovny worldData.props
+    const pg = new THREE.Group(); pg.position.set(d.at[0], d.at[1], d.at[2]); pg.scale.setScalar(d.s); buildItems(pg, worldData.props[d.prop]); g.add(pg);
+  }
+  return g;
+}
 function label(text, w, h, bg = '#c62828') {
   const c = document.createElement('canvas'); c.width = 256; c.height = Math.round(256 * h / w);
   const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
@@ -65,9 +81,20 @@ const startSign = label('NORA', 2.2, 0.7, '#5d4037'); startSign.position.set(P.s
 box(0.15, 2.2, 0.15, 0x7b5a3a, P.start - 0.2, 1.1, 2.3);
 const burrow = new THREE.Mesh(new THREE.SphereGeometry(1.4, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4e342e }));
 burrow.position.set(P.start - 1.1, 0, 0); burrow.scale.set(1, 0.9, 1.2); scene.add(burrow);
-for (const [x, z, s] of [[-13, -5, 1], [13, -4.5, 1.2], [-6, -5.5, 0.9], [6, -6, 1]]) {   // stromy
-  box(0.5, 3 * s, 0.5, 0x7b5a3a, x, 1.5 * s, z);
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(1.7 * s, 16, 12), new THREE.MeshStandardMaterial({ color: 0x4e9c4a })); crown.position.set(x, 3.8 * s, z); crown.castShadow = true; scene.add(crown);
+
+// ---------- svět podle levelu: kulisy + vliv na pasti (data/worlds.json) ----------
+let ENVMODS = { roll: 1, slide: 1, gravity: 1, lob: 1, fly: 1, blast: 1 };
+const tintPart = (part) => {                                                       // díly se přizpůsobí prostředí (písek, led, žár…)
+  const w = state.world; if (!w?.tint) return;
+  const tc = new THREE.Color(w.tint);
+  part.traverse((o) => { const mt = o.material; if (mt && mt.isMeshStandardMaterial && !mt.userData.tinted) { mt.color.lerp(tc, w.tintAmount); mt.userData.tinted = true; } });
+};
+function setWorld(w) {
+  state.world = w; ENVMODS = { roll: 1, slide: 1, gravity: 1, lob: 1, fly: 1, blast: 1, ...w.mods }; setEnv(w.mods); buildWorld(w);
+  const old = state.parts.map((p) => [p.userData.partId, p.position.x, p.position.z]);          // díly se postaví znovu, aby se řídily novým prostředím
+  clearParts(); old.forEach(([id, x, z]) => placePart(id, x, z));
+  const bn = $('#banner'); if (bn) { bn.innerHTML = `<b>${w.icon} ${w.name}</b><br>${w.text}`; bn.classList.add('show'); clearTimeout(setWorld.t); setWorld.t = setTimeout(() => bn.classList.remove('show'), 5000); }
+  refreshHud();
 }
 
 // ---------- návnada: je už nachystaná na cestě ----------
@@ -91,20 +118,37 @@ function say(o, text) {
   if (!o.bubble) { o.bubble = document.createElement('div'); o.bubble.className = 'bubble'; $('#overlay').appendChild(o.bubble); }
   o.bubble.textContent = text;
 }
+// Vydra se na to, co letí, podívá dřív, než ji to trefí: otočí hlavu k věci (nebo ji zvedne, když to padá shora)
+function lookAt(o, pt, mode, dur, say_) {
+  o.lookPt = pt.clone(); o.lookMode = mode; o.lookDur = dur;
+  if (say_) say(o, say_);
+}
+const lookModeFor = (partId) => { const c = partDefs.find((d) => d.id === partId)?.cat; return c === 'drop' || c === 'lob' || c === 'fly' ? 'up' : 'ground'; };
+function lookPose(o, u) {                                  // u = 0..1 průběh pohledu
+  const ud = o.ud, e = easeOut(Math.min(1, u * 2.2)), p = o.root.position, lp = o.lookPt || p;
+  const yawTo = Math.atan2(-(lp.z - p.z), lp.x - p.x);                                  // vydra míří po +x; místní +x modelu = světové −z
+  ud.head.rotation.y = THREE.MathUtils.clamp(yawTo, -1.1, 1.1) * e;
+  ud.head.rotation.x = HEAD_BASE + (o.lookMode === 'up' ? -0.55 : o.lookMode === 'down' ? 0.35 : 0.1) * e;
+  ud.setEyes(1); ud.setMouth(0.15 * e); o.wrap.rotation.z = Math.sin(o.t * 5) * 0.03; o.wrap.rotation.x = 0;
+  o.ud.arms.forEach((a, i) => { a.rotation.x = 0.2 * e; a.rotation.y = (i ? 1 : -1) * (0.5 + 0.3 * e); });
+}
 function updateOtter(o, dt, time) {
   o.t += dt; const ud = o.ud, w = o.wrap, C = config;
   ud.update(time);
   if (o.state === 'walk') {
-    ud.head.rotation.x = HEAD_BASE; w.rotation.x = 0; ud.setMouth(0); ud.setEyes(1);
+    ud.head.rotation.x = HEAD_BASE; ud.head.rotation.y = 0; w.rotation.x = 0; ud.setMouth(0); ud.setEyes(1);
     if (o.sayT > 0 && (o.sayT -= dt) <= 0) { o.bubble?.remove(); o.bubble = null; }
     o.phase += dt * o.speed * 4.5; o.root.position.x += o.speed * dt;
     o.root.position.y = Math.abs(Math.sin(o.phase)) * 0.07; w.rotation.z = Math.sin(o.phase) * 0.07;
     setArms(o, (i) => Math.sin(o.phase + i * Math.PI) * 0.5, () => 0.15);
     const x = o.root.position.x, hole = state.craters[0];
-    if (hole && Math.abs(x - hole.x) < hole.r - 0.15) { startFall(o, hole); return; }                // spadla do díry
+    if (hole && !o.sawHole && Math.abs(o.root.position.z - hole.z) < hole.r && hole.x - hole.r - x < 1.2 && hole.x - x > 0) {   // díra před ní: nejdřív se podívá dolů
+      o.sawHole = true; o.state = 'notice'; o.t = 0; lookAt(o, new THREE.Vector3(hole.x, 0, hole.z), 'down', config.look.holeTime, 'Hm? Co je to?'); sfx.gasp({ why: 'hole' }); return;
+    }
+    if (hole && Math.hypot(x - hole.x, o.root.position.z - hole.z) < hole.r - 0.15) { startFall(o, hole); return; }                // spadla do díry
     if (o.sharp && !o.noticed) {                                                                    // všímavá vydra zpozoruje past před sebou
       const ahead = state.parts.find((p) => p.position.x - x > 0 && p.position.x - x < config.notice.range);
-      if (ahead) { o.noticed = true; o.guard = true; o.state = 'notice'; o.t = 0; o.stepped = new Set([...o.stepped, ...state.parts.filter((p) => p.userData.step)]); say(o, 'Hej! To je past!'); coinPopup(o.root.position, '❗', 'hit'); return; }
+      if (ahead) { o.noticed = true; o.guard = true; o.state = 'notice'; o.t = 0; lookAt(o, ahead.position, lookModeFor(ahead.userData.partId), config.notice.pause); sfx.gasp({ why: 'trap' }); o.stepped = new Set([...o.stepped, ...state.parts.filter((p) => p.userData.step)]); say(o, 'Hej! To je past!'); coinPopup(o.root.position, '❗', 'hit'); return; }
     }
     const plate = state.parts.find((p) => p.userData.step && !p.userData.busy && !o.stepped.has(p) && Math.abs(x - p.position.x) < 0.3);   // nášlapná deska
     if (plate) stepOn(o, plate);
@@ -113,12 +157,17 @@ function updateOtter(o, dt, time) {
       if (state.parts.some((p) => !p.userData.step && !p.userData.busy)) trigger(o);                                   // samotná návnada není past: bez dílů se nic nestane
     }
     else if (x >= P.end) gameOver();
-  } else if (o.state === 'notice') {                      // všimla si pasti: zastaví se, rozhlédne a pokračuje obezřetně (nášlapné díly přeskočí, první úder vykryje)
-    o.root.position.y = 0; w.rotation.z = Math.sin(o.t * 6) * 0.04; ud.setMouth(0.3); ud.setEyes(1);
-    ud.head.rotation.x = HEAD_BASE - 0.2; ud.head.rotation.y = Math.sin(o.t * 7) * 0.5; setArms(o, () => 0.2, () => 0.5);
-    if (o.t >= config.notice.pause) { ud.head.rotation.y = 0; o.state = 'walk'; o.t = 0; o.sayT = 1.2; }
+  } else if (o.state === 'notice') {                      // všimla si pasti / díry: zastaví se, podívá se a pokračuje (obezřetně)
+    o.root.position.y = 0; lookPose(o, o.t / o.lookDur);
+    if (o.t >= o.lookDur) { ud.head.rotation.y = 0; o.state = 'walk'; o.t = 0; o.sayT = 1.2; }
   } else if (o.state === 'react') {                       // zastavená: křičí (past) nebo se zakymácí (deska)
-    const t = o.t, scream = o.mode === 'scream';
+    const t = o.t, scream = o.mode === 'scream', LOOK = o.look || 0;
+    if (t < LOOK) { o.root.position.y = 0; lookPose(o, t / LOOK); return; }                  // nejdřív se podívá na to, co přilétá…
+    if (!o.voiced) {                                                                         // …a pak se rozkřičí (i zvukově)
+      o.voiced = true; ud.head.rotation.y = 0;
+      say(o, scream ? ['AAAAÁ!', 'NÉÉÉÉ!', 'PANIKAAA!'][(state.spawned + o.phase | 0) % 3] : 'Au!');
+      sfx.scream({ pitch: 0.9 + (o.phase % 1) * 0.35, dur: scream ? 1.0 : 0.4, otterT: +t.toFixed(2), mode: o.mode });
+    }
     o.root.position.y = Math.abs(Math.sin(t * 13)) * (scream ? 0.12 : 0.05); w.rotation.z = Math.sin(t * 31) * (scream ? 0.1 : 0.04);
     ud.setMouth(scream ? 0.6 + 0.4 * Math.sin(t * 22) : 0.4); ud.setEyes(1);
     if (scream) setArms(o, (i) => Math.sin(t * 15 + i * 2) * 0.9, (i) => 1.7 + 1.1 * Math.sin(t * 19 + i * 1.7));
@@ -128,9 +177,9 @@ function updateOtter(o, dt, time) {
       const h = o.hitPlan.shift();
       if (o.guard && h.n > 0 && !h.blast) { o.guard = false; h.n -= 1; coinPopup(o.root.position, '🛡️ vykryla', 'hit'); }   // všímavá vydra první úder vykryje
       o.hits += h.n;
-      if (h.hole) blastHole(h.hole.x, h.hole.z);                           // granát vybuchl tam, kde leží: díra
+      if (h.hole) { blastHole(h.hole.x, h.hole.z); sfx.boom({ blast: !!h.blast }); }                           // granát vybuchl tam, kde leží: díra
       if (h.blast) { o.kick = 1; startFly(o, h.dir); return; }              // vydra v dosahu výbuchu odletí
-      if (h.n > 0) { o.kick = 1; coinPopup(o.root.position, `💥 ${Math.min(o.hits, o.need)}/${o.need}`, 'hit'); }
+      if (h.n > 0) { sfx.thud({ n: h.n }); o.kick = 1; coinPopup(o.root.position, `💥 ${Math.min(o.hits, o.need)}/${o.need}`, 'hit'); }
     }
     o.kick = Math.max(0, o.kick - dt * 2.5); w.rotation.x = Math.sin(t * 50) * 0.22 * o.kick;
     if (t >= o.decideAt) {
@@ -158,7 +207,7 @@ function updateOtter(o, dt, time) {
     ud.setEyes(0.12, u > 0.5 && u < 0.8 ? 1 : 0.12);
     if (u >= 1) {
       o.state = 'faint'; o.t = 0; say(o, '*opravdu omdlela*');
-      state.caught++; addCoins(C.reward); coinPopup(o.root.position, `+${C.reward} 🪙`); updateHint();
+      state.caught++; addCoins(C.reward); coinPopup(o.root.position, `+${C.reward} 🪙`); updateHint(); sfx.ping();
     }
   } else if (o.state === 'faint') {                         // opravdu omdlí ve stoje
     const u = o.t / C.faint;
@@ -194,12 +243,12 @@ function blastHole(x, z) {                                   // první výbuch u
 }
 function startFall(o, hole) {                               // vydra spadla do díry po výbuchu: je zastavená
   o.state = 'fall'; o.t = 0; o.hitPlan = []; o.fallX = o.root.position.x; o.fallZ = o.root.position.z;
-  o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁ… díra!');
+  o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁ… díra!'); sfx.fall(); sfx.scream({ pitch: 1.1, dur: 0.9, why: 'fall' });
   state.caught++; addCoins(config.reward); coinPopup(o.root.position, `🕳️ +${config.reward} 🪙`); updateHint();
 }
 function startFly(o, dir) {                                 // vydra, kterou odhodil výbuch, se počítá jako zastavená
   o.blasts = o.hitPlan.filter((h) => h.hole).map((h) => ({ t: h.t - o.t, hole: h.hole }));   // další granáty vybuchnou na svých místech, i když vydra už letí
-  o.state = 'fly'; o.t = 0; o.hitPlan = []; o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁÁÁ…!');
+  o.state = 'fly'; o.t = 0; o.hitPlan = []; o.bubble?.remove(); o.bubble = null; say(o, 'ÁÁÁÁÁ…!'); sfx.scream({ pitch: 1.25, dur: 1.4, why: 'fly' });
   o.vx = dir.x * 5 + (Math.random() - 0.5); o.vz = dir.z * 5 - 4.5; o.vy = 9.5; o.spin = (Math.random() < 0.5 ? -1 : 1) * 9;
   o.root.position.y = 0.01; o.wrap.rotation.set(0, 0, 0);
   state.caught++; addCoins(config.reward); coinPopup(o.root.position, `💥 +${config.reward} 🪙`); updateHint();
@@ -214,39 +263,46 @@ function removeOtter(o) {
 function ctxFor(p, target) {
   const dx = target.x - p.position.x, dz = target.z - p.position.z, dist = Math.hypot(dx, dz);
   const blastR = partDefs.find((d) => d.id === p.userData.partId)?.radius;
-  return { target, dx, dz, dist, blastR, dir: dist < 0.3 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(dx / dist, 0, dz / dist) };
+  const dir = dist < 0.3 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(dx / dist, 0, dz / dist);
+  const th = p.userData.face || 0, co = Math.cos(th), si = Math.sin(th), loc = (x, z) => [x * co - z * si, x * si + z * co];   // světové → místní (díl je otočený k návnadě)
+  const [ldx, ldz] = loc(dx, dz), [lx, lz] = loc(dir.x, dir.z);
+  return { target, dx, dz, dist, blastR: blastR && blastR * ENVMODS.blast, dir, ldx, ldz, ldir: new THREE.Vector3(lx, 0, lz) };
 }
 const hitsOf = (p) => partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1;
 const isBlast = (p) => !!partDefs.find((d) => d.id === p.userData.partId)?.blast;     // výbuch odhodí vydru pryč (data/parts.json → blast)
 function trigger(o) {                                       // vydra stoupla na návnadu: spustí se všechny díly (kromě nášlapné desky)
-  o.state = 'react'; o.mode = 'scream'; o.t = 0; o.root.position.y = 0;
-  say(o, ['AAAAÁ!', 'NÉÉÉÉ!', 'PANIKAAA!'][(state.spawned + o.phase | 0) % 3]);
+  o.state = 'react'; o.mode = 'scream'; o.t = 0; o.root.position.y = 0; o.voiced = false; o.look = config.look.time;
   const target = o.root.position.clone().setY(0), bp = bait.position;
   const fired = state.parts.filter((p) => !p.userData.step && !p.userData.busy);               // pasti se nerozpadají, jen se po spuštění znovu natáhnou
   fired.forEach((p) => { p.userData.busy = true; });
-  const entries = fired.map((p) => ({ obj: p, ctx: ctxFor(p, target), delay: Math.min(0.5, Math.hypot(bp.x - p.position.x, bp.z - p.position.z) * 0.05) }));
+  const entries = fired.map((p) => ({ obj: p, ctx: ctxFor(p, target), delay: o.look + Math.min(0.5, Math.hypot(bp.x - p.position.x, bp.z - p.position.z) * 0.05) }));
   o.hitPlan = entries.map((e) => {
     const t = e.delay + e.obj.userData.impact(e.ctx);
     if (!isBlast(e.obj)) return { t, n: hitsOf(e.obj) };
     const inRange = e.ctx.dist <= (e.ctx.blastR ?? 2.4);                    // výbuch je tam, kde leží granát; vydru odhodí jen v dosahu
     return { t, n: inRange ? hitsOf(e.obj) : 0, blast: inRange, dir: e.ctx.dir, hole: { x: e.obj.position.x, z: e.obj.position.z } };
   }).sort((a, b) => a.t - b.t);
-  o.decideAt = Math.max(config.scream, ...o.hitPlan.map((h) => h.t + 0.35));
+  o.decideAt = Math.max(o.look + config.scream, ...o.hitPlan.map((h) => h.t + 0.35));
+  const first = entries.reduce((a, e) => (a && a.t <= e.delay + e.obj.userData.impact(e.ctx) ? a : { t: e.delay + e.obj.userData.impact(e.ctx), obj: e.obj }), null);   // na co se podívá: na to, co dopadne první
+  if (first) lookAt(o, first.obj.position, lookModeFor(first.obj.userData.partId), o.look);
+  sfx.gasp({ why: 'trigger' });
   state.firing.push({ t: 0, baitDone: false, bait: true, parts: entries });
   updateHint(); refreshHud();
 }
 function stepOn(o, plate) {                                 // vydra šlápla na nášlapnou desku: kladivo, jeden úder
   o.stepped.add(plate); plate.userData.busy = true;
   const ctx = ctxFor(plate, o.root.position.clone().setY(0));
-  o.state = 'react'; o.mode = 'flinch'; o.t = 0; o.root.position.y = 0; say(o, 'Au!');
-  const imp = plate.userData.impact(ctx);
+  o.state = 'react'; o.mode = 'flinch'; o.t = 0; o.root.position.y = 0; o.voiced = false; o.look = config.look.stepTime;
+  lookAt(o, plate.position, 'ground', o.look); sfx.gasp({ why: 'step' });
+  const imp = o.look + plate.userData.impact(ctx);
   o.hitPlan = [{ t: imp, n: hitsOf(plate) }]; o.decideAt = imp + 0.45;
-  state.firing.push({ t: 0, bait: false, parts: [{ obj: plate, ctx, delay: 0 }] });
+  state.firing.push({ t: 0, bait: false, parts: [{ obj: plate, ctx, delay: o.look }] });
   updateHint();
 }
 function victory() {
   state.status = 'won'; $('#won-coins').textContent = state.caught * config.reward;
   $('#won-level').textContent = state.level; $('#won-next').textContent = lifeFor(state.level + 1);
+  const nw = worldFor(state.level + 1); $('#won-world').textContent = `${nw.icon} ${nw.name}`;
   $('#won').classList.add('show'); updateHint();
 }
 function gameOver() {
@@ -266,13 +322,16 @@ function groundPoint(ev) {
 }
 function constrain(def, x, z) {
   if (def.fixed) return null;                                                          // návnada je pevná, nedá se pokládat
-  if (Math.abs(z) > P.halfWidth + 0.1) return null;                                      // díly pasti se pokládají jen na cestu
-  return { x: clamp(x, P.start + 1.5, P.end - 1.5), z: def.step ? 0 : clamp(z, -0.5, 0.5) };   // nášlapná deska leží uprostřed cesty
+  if (def.step) return Math.abs(z) > P.halfWidth + 0.1 ? null : { x: clamp(x, P.start + 1.5, P.end - 1.5), z: 0 };   // nášlapný díl leží uprostřed cesty
+  if (Math.abs(z) > FIELD.z || Math.abs(x) > FIELD.x) return null;                    // ostatní pasti mohou přilétnout odkudkoli na hřišti, i mimo pěšinku
+  return { x, z };
 }
+const FIELD = { x: 15.5, z: 6.5 };
+const faceBait = (part) => part.userData.setFace(Math.atan2(-(bait.position.z - part.position.z), bait.position.x - part.position.x));   // vždy čelem k návnadě
 function placePart(id, x, z) {
   const def = partDefs.find((p) => p.id === id); if (!def) return null;
   const pos = constrain(def, x, z); if (!pos) return null;
-  const part = createPart(id, def); part.position.set(pos.x, 0, pos.z); part.userData.snap = snapshot(part); scene.add(part); state.parts.push(part);
+  const part = createPart(id, def); part.position.set(pos.x, 0, pos.z); faceBait(part); tintPart(part); part.userData.snap = snapshot(part); scene.add(part); state.parts.push(part);
   updateHint(); return part;
 }
 function disposeObj(obj) { scene.remove(obj); obj.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }
@@ -296,7 +355,7 @@ function coinPopup(pos, text, cls = '') {
 }
 
 // ---------- krok hry ----------
-const REARM_AT = 2.6, REARM_TIME = 0.6;
+const REARM_AT = 3.6, REARM_TIME = 0.6;
 let time = 0;
 function step(dt) {
   time += dt;
@@ -336,7 +395,7 @@ renderer.setAnimationLoop((now) => {
 });
 
 // ---------- UI ----------
-function refreshHud() { $('#level').textContent = state.level; $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
+function refreshHud() { if (state.world) $('#worldPill').textContent = `${state.world.icon} ${state.world.name}`; $('#level').textContent = state.level; $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
 function addCoins(n) { state.coins += n; persist(); refreshHud(); }
 const hitsNow = () => state.parts.reduce((n, p) => n + (partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1), 0);
 function updateHint() {
@@ -344,7 +403,7 @@ function updateHint() {
   const need = lifeFor(state.level), n = hitsNow(), tail = `Údery pasti: ${n} / ${need}`;
   if (state.status === 'over') h.textContent = 'Vydra prošla! Konec hry.';
   else if (state.status === 'won') h.textContent = 'Všechny vydry zastaveny!';
-  else if (state.status === 'idle') h.textContent = `Samotná návnada není past – polož díly na cestu a stiskni Start. Každý díl dá jeden úder, vydry v levelu ${state.level} omdlí až od ${need}. ${tail}`;
+  else if (state.status === 'idle') h.textContent = `Samotná návnada není past – polož díly kamkoli na hřiště (nášlapné na cestu) a stiskni Start. Každý díl dá jeden úder, vydry v levelu ${state.level} omdlí až od ${need}. ${tail}`;
   else h.textContent = `Vydra ${Math.min(state.spawned + 1, config.otters)} z ${config.otters}. ${tail}`;
   if (state.status !== 'over' && state.status !== 'won' && n < need) h.classList.add('warn');
 }
@@ -379,11 +438,11 @@ renderer.domElement.addEventListener('pointermove', (e) => {
   if (!pos) { if (ghost) ghost.visible = false; renderer.domElement.style.cursor = 'not-allowed'; return; }
   renderer.domElement.style.cursor = 'crosshair';
   if (!ghost) {
-    ghost = createPart(state.tool, def);
+    ghost = createPart(state.tool, def); tintPart(ghost);
     ghost.traverse((m) => { if (m.material) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = 0.5; m.castShadow = false; } });
     scene.add(ghost);
   }
-  ghost.visible = true; ghost.position.set(pos.x, 0, pos.z);
+  ghost.visible = true; ghost.position.set(pos.x, 0, pos.z); faceBait(ghost);
 });
 renderer.domElement.addEventListener('pointerdown', (e) => {
   if (state.paused || state.status === 'over') return;
@@ -402,6 +461,7 @@ $('#again').onclick = restart;
 $('#againWon').onclick = () => { state.level++; persist(); restart(); };      // další level: vydry vydrží o úder víc
 function restart() {
   [...state.otters].forEach(removeOtter); clearParts();
+  if (state.world !== worldFor(state.level)) setWorld(worldFor(state.level));                  // nový level = nové místo
   state.firing.forEach((tr) => tr.parts.forEach((p) => disposeObj(p.obj))); state.firing = [];
   state.craters.forEach((c) => disposeObj(c.obj)); state.craters = [];
   state.caught = 0; state.spawned = 0; state.status = 'idle'; state.nextSpawn = 0;
@@ -440,12 +500,15 @@ function buy(id) {
   if (!sk || state.owned.includes(id) || state.coins < sk.price) return false;
   state.coins -= sk.price; state.owned.push(id); persist(); refreshHud(); return true;
 }
+const muteUi = () => { $('#mute').textContent = sfx.muted ? '🔇' : '🔊'; };
+muteUi(); $('#mute').onclick = () => { sfx.muted = !sfx.muted; muteUi(); persist(); };
 $('#shopBtn').onclick = () => { state.paused = true; renderShop(); $('#shop').classList.add('show'); };
 $('#shopClose').onclick = () => { state.paused = false; last = performance.now(); $('#shop').classList.remove('show'); };
 
-refreshHud(); updateHint();
+setWorld(worldFor(state.level)); updateHint();
 // pro automatické testy
 window.__game = {
+  sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
   skinCount: skins.length, partDefs, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };

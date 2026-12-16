@@ -30,9 +30,13 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check((await G(() => __game.state.parts.length)) === 1, 'klik myší na cestu položí kovadlinu');
   await tool('ball');
   const off = await G(() => __game.worldToScreen(-3, 0, 3.5)); await p.mouse.click(off.x, off.y);
-  check((await G(() => __game.state.parts.length)) === 1, 'mimo cestu se díl položit nedá');
+  check((await G(() => __game.state.parts.length)) === 2, 'past jde položit i mimo pěšinku (přilétne odkudkoli)');
+  check(await G(() => { const q = __game.state.parts[1], b = __game.getBait().position; return Math.abs(q.userData.face - Math.atan2(-(b.z - q.position.z), b.x - q.position.x)) < 1e-6 && Math.abs(q.position.z - 3.5) < 0.15; }), 'past mimo pěšinku je otočená přímo k návnadě');
+  check((await G(() => __game.placePart('ball', -3, 9))) === null && (await G(() => __game.placePart('ball', 40, 0))) === null, 'mimo hřiště se past položit nedá');
   const sa = await G(() => __game.worldToScreen(-4, 1.0, 0.75)); await p.mouse.click(sa.x, sa.y, { button: 'right' });
-  check((await G(() => __game.state.parts.length)) === 0, 'pravé tlačítko smaže díl');
+  check((await G(() => __game.state.parts.length)) === 1, 'pravé tlačítko smaže díl');
+  const sb = await G(() => __game.worldToScreen(-3, 0.45, 3.5)); await p.mouse.click(sb.x, sb.y, { button: 'right' });
+  check((await G(() => __game.state.parts.length)) === 0, 'smazán i díl mimo pěšinku');
   await p.mouse.click(s.x, s.y); await tool('spring'); await p.mouse.click((await G(() => __game.worldToScreen(5, 0, 0))).x, s.y);
   check((await G(() => __game.state.parts.length)) === 2, 'na cestu jde položit víc dílů');
 
@@ -153,6 +157,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
 
   // 4c) level 2: vydry vydrží o úder víc (3), takže dva díly už nestačí
   check(await G(() => __game.state.level === 2 && __game.lifeFor(1) === 2 && __game.lifeFor(2) === 3 && __game.lifeFor(5) === 6), 'po výhře je level 2 a životy vyder rostou (2, 3, … 6 v levelu 5)');
+  check(await G(() => __game.state.world.id === 'kitchen'), 'další level se odehrává jinde: level 2 = kuchyně');
   await G(() => { __game.state.timeScale = 0; }); await p.click('#start'); await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; });
   await G(() => { __game.clearParts(); __game.placePart('ball', -2, 0); __game.placePart('barrel', 3, 0); __game.spawnOtter().root.position.x = -3; });
   await p.waitForFunction("__game.state.otters.some(o => o.state === 'walk' && o.triggered)", null, { timeout: 20000 });
@@ -235,6 +240,50 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await G((ids) => { ids.forEach((id, i) => __game.placePart(id, -9 + (i % 15) * 1.25, i < 15 ? -0.5 : 0.5)); }, newDefs.slice(0, 30).map((d) => d.id));
   await p.screenshot({ path: path.join(out, 'hra-6-pasti.png') });
   await G(() => { __game.clearParts(); });
+
+  // 4g) pasti mohou přilétnout odkudkoli (i mimo pěšinku) a fungují stejně
+  for (const [id, x, z, hits] of [['ball', 2, 4, 1], ['rocket', 6, -4, 2], ['catapult', -6, 4.5, 2], ['anvil', 3, -3, 1], ['arrow', -5, -4, 1]]) {
+    await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
+    await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 5; window.__mh = 0; __game.clearParts(); });
+    await G(([i, xx, zz]) => { __game.placePart(i, xx, zz); __game.spawnOtter().root.position.x = -3; }, [id, x, z]);
+    await p.waitForFunction(`window.__mh >= ${hits}`, null, { timeout: 40000 }).catch(() => {});
+    check(await G((h) => window.__mh === h, hits), `past „${id}“ položená mimo pěšinku (z = ${z}) dopadla na vydru: ${hits} úder(y)`);
+  }
+  // 4h) světy: každý level jinde, prostředí mění pasti
+  check(await G(() => __game.worlds.length >= 8 && new Set(__game.worlds.map((w) => w.id)).size === __game.worlds.length), 'je aspoň 8 různých světů');
+  const timing = {};
+  for (const w of await G(() => __game.worlds.map((q) => q.id))) {
+    timing[w] = await G((id) => { __game.restart(); __game.setWorld(id); __game.clearParts();
+      const s = __game.placePart('sled', -6, 0), pi = __game.placePart('piano', -3, 0), sp = __game.placePart('catapult', 3, 0);
+      return { world: __game.state.world.id, slide: s.userData.impact({ dist: 8 }), drop: pi.userData.impact({ dist: 0 }), lob: sp.userData.impact({ dist: 4 }) }; }, w);
+    check(timing[w].world === w, `svět „${w}“ se postaví`);
+    await G(() => { __game.placePart('anvil', -5, 3); __game.placePart('rocket', 6, -3); __game.placePart('sled', -7, -2.5); });
+    await p.waitForTimeout(150); await p.screenshot({ path: path.join(out, `svet-${w}.png`) });
+  }
+  check(timing.arctic.slide < timing.garden.slide && timing.desert.slide > timing.garden.slide && timing.kitchen.slide < timing.garden.slide, 'prostředí: na ledě a v mastné kuchyni klouzání zrychlí, v písku zpomalí');
+  check(timing.moon.drop > timing.garden.drop && timing.sea.drop > timing.garden.drop && timing.volcano.drop < timing.garden.drop, 'prostředí: na Měsíci a pod vodou padá past pomalu, u sopky rychleji');
+  check(timing.moon.lob > timing.garden.lob, 'prostředí: na Měsíci jsou oblouky delší');
+  await G(() => { __game.restart(); });
+  check(await G(() => __game.state.world.id === __game.worlds[(__game.state.level - 1) % __game.worlds.length].id), 'po restartu je svět podle levelu');
+
+  // 4i) vydra se na hrozbu nejdřív podívá a pak se rozkřičí (i zvukově): pohled → křik → úder
+  await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
+  await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 1; __game.sfx.log.length = 0; __game.clearParts(); __game.placePart('piano', -1, 0); __game.spawnOtter().root.position.x = 0.9; });
+  await p.waitForFunction("__game.state.otters[0] && __game.state.otters[0].state === 'react'", null, { timeout: 20000 });
+  await p.waitForTimeout(150);
+  check(await G(() => { const o = __game.state.otters[0]; return o.state === 'react' && !o.voiced && o.lookMode === 'up' && Math.abs(o.ud.head.rotation.x - 1.15) > 0.05; }), 'vydra se nejdřív podívá (zvedne hlavu k padajícímu pianu) a ještě nekřičí');
+  check(await G(() => !__game.sfx.log.some((s) => s.name === 'scream' || s.name === 'thud')), 'během pohledu ještě není slyšet křik ani úder');
+  await p.waitForFunction("__game.sfx.log.some(s => s.name === 'thud')", null, { timeout: 30000 });
+  const order = await G(() => __game.sfx.log.map((s) => s.name));
+  check(order.indexOf('gasp') >= 0 && order.indexOf('gasp') < order.indexOf('scream') && order.indexOf('scream') < order.indexOf('thud'), 'pořadí zvuků: nádech/pohled → křik → úder (' + order.join(' → ') + ')');
+  check(await G(() => __game.sfx.log.find((s) => s.name === 'scream').otterT >= __game.config.look.time - 0.01), 'křik začne až po pohledu (config.look.time)');
+  // díra: vydra se na ni podívá dřív, než do ní spadne
+  await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
+  await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 3; __game.sfx.log.length = 0; __game.clearParts(); __game.placePart('grenade', 5, 0); __game.spawnOtter().root.position.x = -3; });
+  await p.waitForFunction("__game.sfx.log.some(s => s.name === 'fall')", null, { timeout: 60000 });
+  const o2 = await G(() => __game.sfx.log.map((s) => s.name));
+  check(o2.indexOf('gasp', o2.indexOf('boom')) > o2.indexOf('boom') && o2.lastIndexOf('gasp') < o2.indexOf('fall'), 'u díry se vydra nejdřív zastaví a podívá, pak padá se zvukem (' + o2.join(' → ') + ')');
+  await G(() => { __game.restart(); });
 
   // 5) obchod: nákup nového vzhledu za penízky
   await G(() => { __game.state.timeScale = 1; });

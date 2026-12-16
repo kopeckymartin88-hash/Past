@@ -1,0 +1,2662 @@
+{
+ "props": {
+  "tree": [
+   {
+    "shape": "box",
+    "color": "#7b5a3a",
+    "pos": [
+     0,
+     1.5,
+     0
+    ],
+    "size": [
+     0.5,
+     3,
+     0.5
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#4e9c4a",
+    "pos": [
+     0,
+     3.8,
+     0
+    ],
+    "size": [
+     1.7
+    ]
+   }
+  ],
+  "bush": [
+   {
+    "shape": "sphere",
+    "color": "#43a047",
+    "pos": [
+     0,
+     0.5,
+     0
+    ],
+    "size": [
+     0.8
+    ],
+    "scale": [
+     1.3,
+     0.8,
+     1
+    ]
+   }
+  ],
+  "flower": [
+   {
+    "shape": "cylinder",
+    "color": "#388e3c",
+    "pos": [
+     0,
+     0.35,
+     0
+    ],
+    "size": [
+     0.04,
+     0.04,
+     0.7
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#f06292",
+    "pos": [
+     0,
+     0.8,
+     0
+    ],
+    "size": [
+     0.25
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fff176",
+    "pos": [
+     0,
+     0.8,
+     0.2
+    ],
+    "size": [
+     0.1
+    ]
+   }
+  ],
+  "cabinet": [
+   {
+    "shape": "box",
+    "color": "#8d6e63",
+    "pos": [
+     0,
+     1.2,
+     0
+    ],
+    "size": [
+     2.2,
+     2.4,
+     1.0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#6d4c41",
+    "pos": [
+     -0.55,
+     1.5,
+     0.52
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.05
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#6d4c41",
+    "pos": [
+     0.55,
+     1.5,
+     0.52
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.05
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ffd54f",
+    "pos": [
+     -0.1,
+     1.5,
+     0.57
+    ],
+    "size": [
+     0.06
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ffd54f",
+    "pos": [
+     0.1,
+     1.5,
+     0.57
+    ],
+    "size": [
+     0.06
+    ]
+   }
+  ],
+  "stove": [
+   {
+    "shape": "box",
+    "color": "#455a64",
+    "pos": [
+     0,
+     0.8,
+     0
+    ],
+    "size": [
+     2.0,
+     1.6,
+     1.2
+    ],
+    "metal": true
+   },
+   {
+    "shape": "box",
+    "color": "#263238",
+    "pos": [
+     0,
+     1.62,
+     0
+    ],
+    "size": [
+     1.6,
+     0.05,
+     0.9
+    ]
+   },
+   {
+    "shape": "torus",
+    "color": "#ff5722",
+    "pos": [
+     -0.4,
+     1.67,
+     -0.2
+    ],
+    "size": [
+     0.18,
+     0.03
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "emissive": "#bf360c"
+   },
+   {
+    "shape": "torus",
+    "color": "#ff5722",
+    "pos": [
+     -0.4,
+     1.67,
+     0.2
+    ],
+    "size": [
+     0.18,
+     0.03
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "emissive": "#bf360c"
+   },
+   {
+    "shape": "torus",
+    "color": "#ff5722",
+    "pos": [
+     0.4,
+     1.67,
+     -0.2
+    ],
+    "size": [
+     0.18,
+     0.03
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "emissive": "#bf360c"
+   },
+   {
+    "shape": "torus",
+    "color": "#ff5722",
+    "pos": [
+     0.4,
+     1.67,
+     0.2
+    ],
+    "size": [
+     0.18,
+     0.03
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "emissive": "#bf360c"
+   },
+   {
+    "shape": "box",
+    "color": "#90a4ae",
+    "pos": [
+     0,
+     0.7,
+     0.62
+    ],
+    "size": [
+     1.4,
+     0.7,
+     0.05
+    ]
+   }
+  ],
+  "fridgeprop": [
+   {
+    "shape": "box",
+    "color": "#eceff1",
+    "pos": [
+     0,
+     1.6,
+     0
+    ],
+    "size": [
+     1.4,
+     3.2,
+     1.2
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#90a4ae",
+    "pos": [
+     0.55,
+     2.2,
+     0.65
+    ],
+    "size": [
+     0.06,
+     1.0,
+     0.08
+    ],
+    "metal": true
+   },
+   {
+    "shape": "box",
+    "color": "#90a4ae",
+    "pos": [
+     0.55,
+     0.9,
+     0.65
+    ],
+    "size": [
+     0.06,
+     0.6,
+     0.08
+    ],
+    "metal": true
+   }
+  ],
+  "hangpot": [
+   {
+    "shape": "cylinder",
+    "color": "#78909c",
+    "pos": [
+     0,
+     2.8,
+     0
+    ],
+    "size": [
+     0.4,
+     0.35,
+     0.5
+    ],
+    "metal": true
+   },
+   {
+    "shape": "cylinder",
+    "color": "#8d6e63",
+    "pos": [
+     0,
+     3.9,
+     0
+    ],
+    "size": [
+     0.02,
+     0.02,
+     1.6
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#5d4037",
+    "pos": [
+     0,
+     4.7,
+     0
+    ],
+    "size": [
+     1.8,
+     0.1,
+     0.1
+    ]
+   }
+  ],
+  "bigpan": [
+   {
+    "shape": "cylinder",
+    "color": "#212121",
+    "pos": [
+     0,
+     2.8,
+     0
+    ],
+    "size": [
+     0.9,
+     0.9,
+     0.1
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "metal": true
+   },
+   {
+    "shape": "box",
+    "color": "#6d4c41",
+    "pos": [
+     1.3,
+     2.8,
+     0
+    ],
+    "size": [
+     0.9,
+     0.12,
+     0.15
+    ]
+   }
+  ],
+  "cactus": [
+   {
+    "shape": "cylinder",
+    "color": "#2e7d32",
+    "pos": [
+     0,
+     1.1,
+     0
+    ],
+    "size": [
+     0.3,
+     0.35,
+     2.2
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#2e7d32",
+    "pos": [
+     0.5,
+     1.4,
+     0
+    ],
+    "size": [
+     0.15,
+     0.15,
+     0.8
+    ],
+    "rot": [
+     0,
+     0,
+     50
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#2e7d32",
+    "pos": [
+     -0.45,
+     1.0,
+     0
+    ],
+    "size": [
+     0.15,
+     0.15,
+     0.7
+    ],
+    "rot": [
+     0,
+     0,
+     -50
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#e91e63",
+    "pos": [
+     0,
+     2.25,
+     0
+    ],
+    "size": [
+     0.1
+    ]
+   }
+  ],
+  "pyramid": [
+   {
+    "shape": "cone",
+    "color": "#d9a441",
+    "pos": [
+     0,
+     1.6,
+     0
+    ],
+    "size": [
+     2.8,
+     3.2
+    ]
+   }
+  ],
+  "palm": [
+   {
+    "shape": "cylinder",
+    "color": "#8d6e63",
+    "pos": [
+     0,
+     1.6,
+     0
+    ],
+    "size": [
+     0.15,
+     0.25,
+     3.2
+    ],
+    "rot": [
+     0,
+     0,
+     6
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#2e7d32",
+    "pos": [
+     0.9,
+     3.4,
+     0.0
+    ],
+    "size": [
+     0.25,
+     1.6
+    ],
+    "rot": [
+     0.0,
+     0,
+     -70.0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#2e7d32",
+    "pos": [
+     0.4862720752813258,
+     3.4,
+     0.7573238863271069
+    ],
+    "size": [
+     0.25,
+     1.6
+    ],
+    "rot": [
+     58.90296893655275,
+     0,
+     -37.82116141076978
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#2e7d32",
+    "pos": [
+     -0.3745321528924282,
+     3.4,
+     0.8183676841431136
+    ],
+    "size": [
+     0.25,
+     1.6
+    ],
+    "rot": [
+     63.65081987779772,
+     0,
+     29.130278558299967
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#2e7d32",
+    "pos": [
+     -0.8909932469404009,
+     3.4,
+     0.1270080072538805
+    ],
+    "size": [
+     0.25,
+     1.6
+    ],
+    "rot": [
+     9.878400564190706,
+     0,
+     69.29947476203118
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#2e7d32",
+    "pos": [
+     -0.5882792587772507,
+     3.4,
+     -0.6811222457771354
+    ],
+    "size": [
+     0.25,
+     1.6
+    ],
+    "rot": [
+     -52.97617467155497,
+     0,
+     45.755053460452835
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#2e7d32",
+    "pos": [
+     0.25529596691690365,
+     3.4,
+     -0.8630318471968246
+    ],
+    "size": [
+     0.25,
+     1.6
+    ],
+    "rot": [
+     -67.1246992264197,
+     0,
+     -19.856352982425836
+    ]
+   }
+  ],
+  "dune": [
+   {
+    "shape": "sphere",
+    "color": "#e0b45c",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     2.5
+    ],
+    "scale": [
+     2.2,
+     0.5,
+     1.4
+    ]
+   }
+  ],
+  "skull": [
+   {
+    "shape": "sphere",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     0.3,
+     0
+    ],
+    "size": [
+     0.3
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#212121",
+    "pos": [
+     0.1,
+     0.35,
+     0.25
+    ],
+    "size": [
+     0.07
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#212121",
+    "pos": [
+     -0.1,
+     0.35,
+     0.25
+    ],
+    "size": [
+     0.07
+    ]
+   }
+  ],
+  "igloo": [
+   {
+    "shape": "sphere",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1.5
+    ],
+    "scale": [
+     1,
+     0.7,
+     1
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#37474f",
+    "pos": [
+     0,
+     0.4,
+     1.2
+    ],
+    "size": [
+     0.7,
+     0.8,
+     0.5
+    ]
+   }
+  ],
+  "icespike": [
+   {
+    "shape": "cone",
+    "color": "#b3e5fc",
+    "pos": [
+     0,
+     1.1,
+     0
+    ],
+    "size": [
+     0.5,
+     2.2
+    ],
+    "emissive": "#4fc3f7",
+    "opacity": 0.85
+   },
+   {
+    "shape": "cone",
+    "color": "#e1f5fe",
+    "pos": [
+     0.6,
+     0.7,
+     0.2
+    ],
+    "size": [
+     0.3,
+     1.4
+    ],
+    "opacity": 0.85
+   }
+  ],
+  "snowman": [
+   {
+    "shape": "sphere",
+    "color": "#ffffff",
+    "pos": [
+     0,
+     0.6,
+     0
+    ],
+    "size": [
+     0.6
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ffffff",
+    "pos": [
+     0,
+     1.45,
+     0
+    ],
+    "size": [
+     0.42
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ffffff",
+    "pos": [
+     0,
+     2.05,
+     0
+    ],
+    "size": [
+     0.3
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#ff7043",
+    "pos": [
+     0,
+     2.05,
+     0.3
+    ],
+    "size": [
+     0.05,
+     0.3
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#212121",
+    "pos": [
+     0.1,
+     2.1,
+     0.25
+    ],
+    "size": [
+     0.04
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#212121",
+    "pos": [
+     -0.1,
+     2.1,
+     0.25
+    ],
+    "size": [
+     0.04
+    ]
+   }
+  ],
+  "pine": [
+   {
+    "shape": "cylinder",
+    "color": "#6d4c41",
+    "pos": [
+     0,
+     0.4,
+     0
+    ],
+    "size": [
+     0.15,
+     0.2,
+     0.8
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#2e7d32",
+    "pos": [
+     0,
+     1.5,
+     0
+    ],
+    "size": [
+     1.0,
+     1.6
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#388e3c",
+    "pos": [
+     0,
+     2.4,
+     0
+    ],
+    "size": [
+     0.75,
+     1.3
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     3.2,
+     0
+    ],
+    "size": [
+     0.45,
+     0.9
+    ]
+   }
+  ],
+  "mooncrater": [
+   {
+    "shape": "cylinder",
+    "color": "#757575",
+    "pos": [
+     0,
+     0.03,
+     0
+    ],
+    "size": [
+     1.3,
+     1.3,
+     0.05
+    ]
+   },
+   {
+    "shape": "torus",
+    "color": "#bdbdbd",
+    "pos": [
+     0,
+     0.08,
+     0
+    ],
+    "size": [
+     1.3,
+     0.12
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   }
+  ],
+  "moonrock": [
+   {
+    "shape": "sphere",
+    "color": "#9e9e9e",
+    "pos": [
+     0,
+     0.3,
+     0
+    ],
+    "size": [
+     0.7
+    ],
+    "scale": [
+     1.3,
+     0.7,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#757575",
+    "pos": [
+     0.8,
+     0.2,
+     0.2
+    ],
+    "size": [
+     0.4
+    ]
+   }
+  ],
+  "earth": [
+   {
+    "shape": "sphere",
+    "color": "#1e88e5",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     2.0
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#43a047",
+    "pos": [
+     0.8,
+     0.6,
+     1.4
+    ],
+    "size": [
+     1.0
+    ],
+    "scale": [
+     1,
+     0.8,
+     0.4
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fafafa",
+    "pos": [
+     -0.7,
+     0.3,
+     1.7
+    ],
+    "size": [
+     0.8
+    ],
+    "scale": [
+     1.4,
+     0.5,
+     0.3
+    ],
+    "opacity": 0.8
+   }
+  ],
+  "flag": [
+   {
+    "shape": "cylinder",
+    "color": "#eeeeee",
+    "pos": [
+     0,
+     1.3,
+     0
+    ],
+    "size": [
+     0.04,
+     0.04,
+     2.6
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#e53935",
+    "pos": [
+     0.5,
+     2.3,
+     0
+    ],
+    "size": [
+     1.0,
+     0.6,
+     0.03
+    ]
+   }
+  ],
+  "star": [
+   {
+    "shape": "sphere",
+    "color": "#ffffff",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     0.07
+    ],
+    "emissive": "#ffffff"
+   }
+  ],
+  "jungletree": [
+   {
+    "shape": "cylinder",
+    "color": "#5d4037",
+    "pos": [
+     0,
+     2.25,
+     0
+    ],
+    "size": [
+     0.35,
+     0.5,
+     4.5
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#2e7d32",
+    "pos": [
+     0,
+     4.9,
+     0
+    ],
+    "size": [
+     1.9
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#388e3c",
+    "pos": [
+     1.2,
+     4.2,
+     0.4
+    ],
+    "size": [
+     1.4
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#1b5e20",
+    "pos": [
+     -1.2,
+     4.4,
+     -0.3
+    ],
+    "size": [
+     1.4
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#66bb6a",
+    "pos": [
+     0.8,
+     3.3,
+     0.9
+    ],
+    "size": [
+     0.04,
+     0.04,
+     2.5
+    ]
+   }
+  ],
+  "fern": [
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     0.35,
+     0.6,
+     0.0
+    ],
+    "size": [
+     0.2,
+     1.4
+    ],
+    "rot": [
+     0.0,
+     0,
+     -35.0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     0.1891058070538489,
+     0.6,
+     0.29451484468276373
+    ],
+    "size": [
+     0.2,
+     1.4
+    ],
+    "rot": [
+     29.451484468276377,
+     0,
+     -18.91058070538489
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     -0.14565139279149983,
+     0.6,
+     0.3182540993889886
+    ],
+    "size": [
+     0.2,
+     1.4
+    ],
+    "rot": [
+     31.82540993889886,
+     0,
+     14.565139279149983
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     -0.3464973738101559,
+     0.6,
+     0.049392002820953525
+    ],
+    "size": [
+     0.2,
+     1.4
+    ],
+    "rot": [
+     4.939200282095353,
+     0,
+     34.64973738101559
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     -0.22877526730226416,
+     0.6,
+     -0.2648808733577748
+    ],
+    "size": [
+     0.2,
+     1.4
+    ],
+    "rot": [
+     -26.488087335777486,
+     0,
+     22.877526730226418
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     0.09928176491212919,
+     0.6,
+     -0.33562349613209846
+    ],
+    "size": [
+     0.2,
+     1.4
+    ],
+    "rot": [
+     -33.56234961320985,
+     0,
+     -9.928176491212918
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     0.33605960032762805,
+     0.6,
+     -0.09779542436962405
+    ],
+    "size": [
+     0.2,
+     1.4
+    ],
+    "rot": [
+     -9.779542436962405,
+     0,
+     -33.60596003276281
+    ]
+   }
+  ],
+  "giantflower": [
+   {
+    "shape": "cylinder",
+    "color": "#388e3c",
+    "pos": [
+     0,
+     0.9,
+     0
+    ],
+    "size": [
+     0.07,
+     0.1,
+     1.8
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff4081",
+    "pos": [
+     0.55,
+     1.9,
+     0.0
+    ],
+    "size": [
+     0.35
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff4081",
+    "pos": [
+     0.27366407634044987,
+     1.9,
+     0.47708277407670935
+    ],
+    "size": [
+     0.35
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff4081",
+    "pos": [
+     -0.27766535752992166,
+     1.9,
+     0.4747651516568806
+    ],
+    "size": [
+     0.35
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff4081",
+    "pos": [
+     -0.5499805621592381,
+     1.9,
+     -0.004623986051931985
+    ],
+    "size": [
+     0.35
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff4081",
+    "pos": [
+     -0.2696434517373847,
+     1.9,
+     -0.4793666748274735
+    ],
+    "size": [
+     0.35
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff4081",
+    "pos": [
+     0.28164701248301244,
+     1.9,
+     -0.47241397138462565
+    ],
+    "size": [
+     0.35
+    ],
+    "scale": [
+     1,
+     0.5,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#ffeb3b",
+    "pos": [
+     0,
+     1.95,
+     0
+    ],
+    "size": [
+     0.3
+    ]
+   }
+  ],
+  "volcano": [
+   {
+    "shape": "cone",
+    "color": "#3e2723",
+    "pos": [
+     0,
+     2.25,
+     0
+    ],
+    "size": [
+     3.2,
+     4.5
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#ff5722",
+    "pos": [
+     0,
+     4.5,
+     0
+    ],
+    "size": [
+     0.9,
+     0.5
+    ],
+    "emissive": "#ff3d00"
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff7043",
+    "pos": [
+     0.2,
+     5.0,
+     0
+    ],
+    "size": [
+     0.5
+    ],
+    "emissive": "#ff3d00",
+    "opacity": 0.8
+   }
+  ],
+  "lavapool": [
+   {
+    "shape": "cylinder",
+    "color": "#ff6d00",
+    "pos": [
+     0,
+     0.04,
+     0
+    ],
+    "size": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "emissive": "#ff3d00"
+   },
+   {
+    "shape": "sphere",
+    "color": "#ffab00",
+    "pos": [
+     0.3,
+     0.1,
+     0.1
+    ],
+    "size": [
+     0.2
+    ],
+    "emissive": "#ff6d00"
+   }
+  ],
+  "rockspike": [
+   {
+    "shape": "cone",
+    "color": "#263238",
+    "pos": [
+     0,
+     1.0,
+     0
+    ],
+    "size": [
+     0.6,
+     2.0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#37474f",
+    "pos": [
+     0.6,
+     0.7,
+     0.3
+    ],
+    "size": [
+     0.4,
+     1.4
+    ]
+   }
+  ],
+  "coral": [
+   {
+    "shape": "cone",
+    "color": "#ff7043",
+    "pos": [
+     -0.5,
+     0.7,
+     0
+    ],
+    "size": [
+     0.25,
+     1.4
+    ],
+    "rot": [
+     0,
+     0,
+     -15
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#ff7043",
+    "pos": [
+     -0.15000000000000002,
+     0.7,
+     0
+    ],
+    "size": [
+     0.25,
+     1.4
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#ff7043",
+    "pos": [
+     0.19999999999999996,
+     0.7,
+     0
+    ],
+    "size": [
+     0.25,
+     1.4
+    ],
+    "rot": [
+     0,
+     0,
+     15
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#ff7043",
+    "pos": [
+     0.5499999999999998,
+     0.7,
+     0
+    ],
+    "size": [
+     0.25,
+     1.4
+    ],
+    "rot": [
+     0,
+     0,
+     30
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#f48fb1",
+    "pos": [
+     0,
+     1.0,
+     0.3
+    ],
+    "size": [
+     0.35
+    ]
+   }
+  ],
+  "seaweed": [
+   {
+    "shape": "box",
+    "color": "#2e7d32",
+    "pos": [
+     -0.25,
+     1.2,
+     0
+    ],
+    "size": [
+     0.12,
+     2.2,
+     0.05
+    ],
+    "rot": [
+     0,
+     0,
+     -5
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#2e7d32",
+    "pos": [
+     0.0,
+     1.2,
+     0
+    ],
+    "size": [
+     0.12,
+     2.6,
+     0.05
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#2e7d32",
+    "pos": [
+     0.25,
+     1.2,
+     0
+    ],
+    "size": [
+     0.12,
+     3.0,
+     0.05
+    ],
+    "rot": [
+     0,
+     0,
+     5
+    ]
+   }
+  ],
+  "bubbles": [
+   {
+    "shape": "sphere",
+    "color": "#e1f5fe",
+    "pos": [
+     0,
+     1.0,
+     0
+    ],
+    "size": [
+     0.2
+    ],
+    "opacity": 0.4
+   },
+   {
+    "shape": "sphere",
+    "color": "#e1f5fe",
+    "pos": [
+     0.4,
+     1.8,
+     0
+    ],
+    "size": [
+     0.12
+    ],
+    "opacity": 0.4
+   },
+   {
+    "shape": "sphere",
+    "color": "#e1f5fe",
+    "pos": [
+     -0.3,
+     2.4,
+     0
+    ],
+    "size": [
+     0.08
+    ],
+    "opacity": 0.4
+   }
+  ],
+  "chest": [
+   {
+    "shape": "box",
+    "color": "#6d4c41",
+    "pos": [
+     0,
+     0.3,
+     0
+    ],
+    "size": [
+     1.1,
+     0.6,
+     0.7
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#6d4c41",
+    "pos": [
+     0,
+     0.65,
+     0
+    ],
+    "size": [
+     0.35,
+     0.35,
+     1.1
+    ],
+    "rot": [
+     0,
+     0,
+     90
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#ffc107",
+    "pos": [
+     0,
+     0.55,
+     0.37
+    ],
+    "size": [
+     0.2,
+     0.25,
+     0.05
+    ],
+    "metal": true
+   }
+  ],
+  "seastar": [
+   {
+    "shape": "sphere",
+    "color": "#ff7043",
+    "pos": [
+     0,
+     0.1,
+     0
+    ],
+    "size": [
+     0.3
+    ],
+    "scale": [
+     1.4,
+     0.3,
+     1.4
+    ]
+   }
+  ]
+ },
+ "worlds": [
+  {
+   "id": "garden",
+   "name": "Zahrada u řeky",
+   "icon": "🌳",
+   "sky": "#bfe6ff",
+   "fog": "#bfe6ff",
+   "ground": "#5fae57",
+   "back": "#3b8fd0",
+   "backOpacity": 0.88,
+   "path": "#c9a66b",
+   "hedge": "#3f8f3a",
+   "light": {
+    "sky": "#ffffff",
+    "ground": "#6a8f5a",
+    "sun": "#fff2cc",
+    "intensity": 1.5
+   },
+   "decor": [
+    {
+     "prop": "tree",
+     "at": [
+      -13,
+      0,
+      -5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "tree",
+     "at": [
+      13,
+      0,
+      -4.5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "tree",
+     "at": [
+      -6,
+      0,
+      -5.5
+     ],
+     "s": 0.9
+    },
+    {
+     "prop": "tree",
+     "at": [
+      6,
+      0,
+      -6
+     ],
+     "s": 1
+    },
+    {
+     "prop": "bush",
+     "at": [
+      -9,
+      0,
+      -3.6
+     ],
+     "s": 1
+    },
+    {
+     "prop": "bush",
+     "at": [
+      9,
+      0,
+      -3.4
+     ],
+     "s": 1
+    },
+    {
+     "prop": "flower",
+     "at": [
+      -3,
+      0,
+      -3.7
+     ],
+     "s": 1
+    },
+    {
+     "prop": "flower",
+     "at": [
+      3.5,
+      0,
+      -3.8
+     ],
+     "s": 1
+    }
+   ],
+   "mods": {},
+   "text": "Obyčejná zahrada: žádné zvláštní vlivy.",
+   "tint": null,
+   "tintAmount": 0.2
+  },
+  {
+   "id": "kitchen",
+   "name": "Kuchyně",
+   "icon": "🍳",
+   "sky": "#fff3e0",
+   "fog": "#fff3e0",
+   "ground": "#e8dcc0",
+   "back": "#bcaaa4",
+   "backOpacity": 1,
+   "path": "#cfd8dc",
+   "hedge": "#8d6e63",
+   "light": {
+    "sky": "#ffffff",
+    "ground": "#6a8f5a",
+    "sun": "#fff2cc",
+    "intensity": 1.5
+   },
+   "decor": [
+    {
+     "prop": "cabinet",
+     "at": [
+      -12,
+      0,
+      -5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "stove",
+     "at": [
+      -7.5,
+      0,
+      -5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "fridgeprop",
+     "at": [
+      -3,
+      0,
+      -5.2
+     ],
+     "s": 1
+    },
+    {
+     "prop": "cabinet",
+     "at": [
+      2.5,
+      0,
+      -5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "hangpot",
+     "at": [
+      7,
+      0,
+      -4.5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "bigpan",
+     "at": [
+      10,
+      0,
+      -5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "cabinet",
+     "at": [
+      13.5,
+      0,
+      -5
+     ],
+     "s": 1
+    }
+   ],
+   "mods": {
+    "slide": 1.5,
+    "roll": 1.15,
+    "blast": 1.25
+   },
+   "text": "Mastná podlaha: pasti kloužou a kutálí se rychleji. Plyn ze sporáku zvětšuje výbuchy o čtvrtinu.",
+   "tint": "#ffb74d",
+   "tintAmount": 0.12
+  },
+  {
+   "id": "desert",
+   "name": "Poušť",
+   "icon": "🏜️",
+   "sky": "#ffe0b2",
+   "fog": "#ffe0b2",
+   "ground": "#e8c377",
+   "back": "#d9a441",
+   "backOpacity": 1,
+   "path": "#f1d58a",
+   "hedge": "#c49a52",
+   "light": {
+    "sky": "#fff3d0",
+    "ground": "#c9a050",
+    "sun": "#ffe0a0",
+    "intensity": 1.7
+   },
+   "decor": [
+    {
+     "prop": "pyramid",
+     "at": [
+      -11,
+      0,
+      -7
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "pyramid",
+     "at": [
+      12,
+      0,
+      -8
+     ],
+     "s": 1.6
+    },
+    {
+     "prop": "dune",
+     "at": [
+      -5,
+      0,
+      -6
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "dune",
+     "at": [
+      5,
+      0,
+      -7
+     ],
+     "s": 1.5
+    },
+    {
+     "prop": "cactus",
+     "at": [
+      -8,
+      0,
+      -4
+     ],
+     "s": 1
+    },
+    {
+     "prop": "cactus",
+     "at": [
+      9,
+      0,
+      -3.7
+     ],
+     "s": 0.8
+    },
+    {
+     "prop": "palm",
+     "at": [
+      -13,
+      0,
+      -3.5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "palm",
+     "at": [
+      13.5,
+      0,
+      -3.3
+     ],
+     "s": 1.1
+    },
+    {
+     "prop": "skull",
+     "at": [
+      0.5,
+      0,
+      -3.4
+     ],
+     "s": 1
+    }
+   ],
+   "mods": {
+    "roll": 0.7,
+    "slide": 0.75,
+    "lob": 1.15,
+    "gravity": 1.0
+   },
+   "text": "Sypký písek brzdí kutálení i klouzání o čtvrtinu a oblouky jsou vyšší díky horkému vzduchu.",
+   "tint": "#e6b86a",
+   "tintAmount": 0.18
+  },
+  {
+   "id": "arctic",
+   "name": "Arktida",
+   "icon": "🧊",
+   "sky": "#e1f5fe",
+   "fog": "#e1f5fe",
+   "ground": "#f4fbff",
+   "back": "#90caf9",
+   "backOpacity": 0.9,
+   "path": "#cfe9f5",
+   "hedge": "#e1f5fe",
+   "light": {
+    "sky": "#e8f6ff",
+    "ground": "#b0c4de",
+    "sun": "#ffffff",
+    "intensity": 1.4
+   },
+   "decor": [
+    {
+     "prop": "igloo",
+     "at": [
+      -12,
+      0,
+      -5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "pine",
+     "at": [
+      -8,
+      0,
+      -5.5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "snowman",
+     "at": [
+      -3,
+      0,
+      -4
+     ],
+     "s": 1
+    },
+    {
+     "prop": "icespike",
+     "at": [
+      3,
+      0,
+      -5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "pine",
+     "at": [
+      8,
+      0,
+      -5.5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "icespike",
+     "at": [
+      11,
+      0,
+      -4.5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "snowman",
+     "at": [
+      14,
+      0,
+      -3.6
+     ],
+     "s": 0.8
+    }
+   ],
+   "mods": {
+    "slide": 1.7,
+    "roll": 1.3,
+    "blast": 0.8,
+    "fly": 0.9
+   },
+   "text": "Led: vše klouže a kutálí se mnohem rychleji, sníh tlumí výbuchy a studený vzduch zpomaluje létající pasti.",
+   "tint": "#bbdefb",
+   "tintAmount": 0.22
+  },
+  {
+   "id": "moon",
+   "name": "Měsíc",
+   "icon": "🌙",
+   "sky": "#0b0d24",
+   "fog": "#0b0d24",
+   "ground": "#9e9e9e",
+   "back": "#212121",
+   "backOpacity": 1,
+   "path": "#bdbdbd",
+   "hedge": "#757575",
+   "light": {
+    "sky": "#8aa0ff",
+    "ground": "#444455",
+    "sun": "#ffffff",
+    "intensity": 1.8
+   },
+   "decor": [
+    {
+     "prop": "earth",
+     "at": [
+      -4,
+      6,
+      -13
+     ],
+     "s": 3.2
+    },
+    {
+     "prop": "mooncrater",
+     "at": [
+      -9,
+      0,
+      -4.5
+     ],
+     "s": 1
+    },
+    {
+     "prop": "mooncrater",
+     "at": [
+      7,
+      0,
+      -5.5
+     ],
+     "s": 1.4
+    },
+    {
+     "prop": "moonrock",
+     "at": [
+      -12,
+      0,
+      -4
+     ],
+     "s": 1
+    },
+    {
+     "prop": "moonrock",
+     "at": [
+      11,
+      0,
+      -3.8
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "flag",
+     "at": [
+      13,
+      0,
+      -3
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -16.0,
+      5,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -14.1,
+      6,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -12.2,
+      7,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -10.3,
+      8,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -8.4,
+      9,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -6.5,
+      10,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -4.600000000000001,
+      5,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -2.700000000000001,
+      6,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      -0.8000000000000007,
+      7,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      1.0999999999999979,
+      8,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      3.0,
+      9,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      4.899999999999999,
+      10,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      6.799999999999997,
+      5,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      8.7,
+      6,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      10.599999999999998,
+      7,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      12.5,
+      8,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      14.399999999999999,
+      9,
+      -11
+     ],
+     "s": 1
+    },
+    {
+     "prop": "star",
+     "at": [
+      16.299999999999997,
+      10,
+      -11
+     ],
+     "s": 1
+    }
+   ],
+   "mods": {
+    "gravity": 0.4,
+    "lob": 1.5,
+    "fly": 1.1,
+    "roll": 0.9
+   },
+   "text": "Nízká gravitace: padající pasti padají pomalu, oblouky jsou dlouhé a vysoké.",
+   "tint": "#b0bec5",
+   "tintAmount": 0.15
+  },
+  {
+   "id": "jungle",
+   "name": "Džungle",
+   "icon": "🌴",
+   "sky": "#a5d6a7",
+   "fog": "#a5d6a7",
+   "ground": "#2e7d32",
+   "back": "#1b5e20",
+   "backOpacity": 1,
+   "path": "#8d6e43",
+   "hedge": "#33691e",
+   "light": {
+    "sky": "#d7ffd9",
+    "ground": "#2e5d33",
+    "sun": "#fff9c4",
+    "intensity": 1.2
+   },
+   "decor": [
+    {
+     "prop": "jungletree",
+     "at": [
+      -12,
+      0,
+      -5.5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "jungletree",
+     "at": [
+      -6,
+      0,
+      -6.5
+     ],
+     "s": 1.4
+    },
+    {
+     "prop": "jungletree",
+     "at": [
+      6,
+      0,
+      -6
+     ],
+     "s": 1.3
+    },
+    {
+     "prop": "jungletree",
+     "at": [
+      12.5,
+      0,
+      -5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "fern",
+     "at": [
+      -9,
+      0,
+      -3.6
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "fern",
+     "at": [
+      2,
+      0,
+      -3.6
+     ],
+     "s": 1
+    },
+    {
+     "prop": "giantflower",
+     "at": [
+      -3,
+      0,
+      -3.8
+     ],
+     "s": 1
+    },
+    {
+     "prop": "giantflower",
+     "at": [
+      9,
+      0,
+      -3.7
+     ],
+     "s": 1.1
+    },
+    {
+     "prop": "fern",
+     "at": [
+      14,
+      0,
+      -3
+     ],
+     "s": 1.3
+    }
+   ],
+   "mods": {
+    "slide": 0.8,
+    "roll": 0.9,
+    "fly": 1.2,
+    "blast": 0.9
+   },
+   "text": "Bláto a kořeny zpomalují klouzání, listí tlumí výbuchy, ale vlhký vzduch urychluje letící pasti.",
+   "tint": "#66bb6a",
+   "tintAmount": 0.15
+  },
+  {
+   "id": "volcano",
+   "name": "Sopka",
+   "icon": "🌋",
+   "sky": "#ff8a65",
+   "fog": "#ff8a65",
+   "ground": "#4e342e",
+   "back": "#e64a19",
+   "backOpacity": 1,
+   "path": "#6d4c41",
+   "hedge": "#37474f",
+   "light": {
+    "sky": "#ffccbc",
+    "ground": "#5d2a1a",
+    "sun": "#ff9e57",
+    "intensity": 1.6
+   },
+   "decor": [
+    {
+     "prop": "volcano",
+     "at": [
+      -9,
+      0,
+      -8
+     ],
+     "s": 2.0
+    },
+    {
+     "prop": "volcano",
+     "at": [
+      10,
+      0,
+      -9
+     ],
+     "s": 1.6
+    },
+    {
+     "prop": "lavapool",
+     "at": [
+      -5,
+      0,
+      -4
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "lavapool",
+     "at": [
+      5,
+      0,
+      -3.8
+     ],
+     "s": 1.4
+    },
+    {
+     "prop": "rockspike",
+     "at": [
+      -13,
+      0,
+      -4
+     ],
+     "s": 1
+    },
+    {
+     "prop": "rockspike",
+     "at": [
+      13,
+      0,
+      -3.8
+     ],
+     "s": 1.1
+    },
+    {
+     "prop": "rockspike",
+     "at": [
+      0,
+      0,
+      -4.5
+     ],
+     "s": 0.9
+    }
+   ],
+   "mods": {
+    "blast": 1.4,
+    "gravity": 1.2,
+    "roll": 1.1
+   },
+   "text": "Žár a otřesy: výbuchy jsou o 40 % větší, těžké věci padají rychleji a pasti se kutálí rychleji.",
+   "tint": "#ff8a65",
+   "tintAmount": 0.14,
+   "backEmissive": "#bf360c"
+  },
+  {
+   "id": "sea",
+   "name": "Pod vodou",
+   "icon": "🐠",
+   "sky": "#4fc3f7",
+   "fog": "#0277bd",
+   "ground": "#e6d3a3",
+   "back": "#01579b",
+   "backOpacity": 0.95,
+   "path": "#f5e6b3",
+   "hedge": "#ff7043",
+   "light": {
+    "sky": "#b3e5fc",
+    "ground": "#26a69a",
+    "sun": "#e0f7fa",
+    "intensity": 1.3
+   },
+   "decor": [
+    {
+     "prop": "coral",
+     "at": [
+      -12,
+      0,
+      -4.5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "seaweed",
+     "at": [
+      -8,
+      0,
+      -4
+     ],
+     "s": 1.1
+    },
+    {
+     "prop": "chest",
+     "at": [
+      -4,
+      0,
+      -3.8
+     ],
+     "s": 1
+    },
+    {
+     "prop": "bubbles",
+     "at": [
+      0,
+      0,
+      -4
+     ],
+     "s": 1.3
+    },
+    {
+     "prop": "coral",
+     "at": [
+      5,
+      0,
+      -5
+     ],
+     "s": 1.4
+    },
+    {
+     "prop": "seaweed",
+     "at": [
+      9,
+      0,
+      -4
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "seastar",
+     "at": [
+      11,
+      0,
+      -3.3
+     ],
+     "s": 1
+    },
+    {
+     "prop": "bubbles",
+     "at": [
+      -6,
+      0,
+      -6
+     ],
+     "s": 1.5
+    },
+    {
+     "prop": "coral",
+     "at": [
+      14,
+      0,
+      -4
+     ],
+     "s": 1
+    }
+   ],
+   "mods": {
+    "gravity": 0.5,
+    "roll": 0.6,
+    "slide": 0.6,
+    "lob": 1.4,
+    "fly": 0.6,
+    "blast": 0.8
+   },
+   "text": "Voda: vše se děje pomalu, pasti padají, kutálí se i létají jako v rosolu a výbuchy jsou tlumené.",
+   "tint": "#4dd0e1",
+   "tintAmount": 0.2
+  }
+ ]
+}

@@ -41,3 +41,8 @@ Díl v `data/parts.json` může mít `kind` (drop, roll, lob, fly, blast, step),
 
 ### Všímavé vydry
 Část vyder si pasti všimne (`config.json → notice`: šance 25 % + 10 % za level, max 85 %, dosah 3,5). Taková vydra se na 0,7 s zastaví ("Hej! To je past!"), nášlapné díly přeskočí a první úder vykryje (výbuch ale nevykryje).
+
+### Svět podle levelu, pasti odkudkoli, pohled a křik
+- `data/worlds.json`: každý level se odehrává jinde (zahrada, kuchyně, poušť, Arktida, Měsíc, džungle, sopka, pod vodou) – kulisy, barvy, světlo a `mods` (kutálení, klouzání, gravitace, oblouky, let, výbuchy), které mění chování všech pastí; díly se přebarvují podle prostředí.
+- Pasti (kromě nášlapných) se pokládají kamkoli na hřiště a vždy se otočí k návnadě.
+- Vydra se na hrozbu nejdřív podívá (zvedne hlavu / otočí se, `config.look`) a teprve potom se rozkřičí; zvuky se syntetizují v `js/audio.js` (tlačítko 🔊 je vypíná).

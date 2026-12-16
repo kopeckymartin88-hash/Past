@@ -17,7 +17,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe6ff;font-family:Ar
 #hint{flex:1;font-size:15px;color:#cfd8dc}#hint.warn{color:#ff8a80;font-weight:bold}
 button{font:inherit;cursor:pointer}
 #start{background:#43a047;color:#fff;border:0;border-radius:20px;padding:8px 22px;font-weight:bold;font-size:18px}
+#mute{background:#3d4566;color:#fff;border:0;border-radius:20px;padding:8px 12px}
 #shopBtn{background:#ffb300;color:#222;border:0;border-radius:20px;padding:8px 16px;font-weight:bold}
+#banner{position:fixed;top:78px;left:50%;transform:translateX(-50%);max-width:640px;background:#23283af0;color:#fff;padding:10px 18px;border-radius:14px;text-align:center;font-size:14px;opacity:0;transition:opacity .5s;pointer-events:none;z-index:5}#banner.show{opacity:1}#banner b{font-size:20px;color:#ffd54f}
 #tabs{position:fixed;bottom:calc(10px + min(30vh, 200px) + 6px);left:50%;transform:translateX(-50%);display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:96vw}
 .tab{background:#23283af0;color:#cfd8dc;border:2px solid transparent;border-radius:10px;padding:4px 9px;font-size:12px}.tab.on{border-color:#ffd54f;color:#fff;background:#4d5780}
 #toolbar{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:96vw;height:min(30vh,200px);overflow-y:auto;align-content:flex-start;background:#23283af0;padding:10px;border-radius:16px}
@@ -40,14 +42,15 @@ button{font:inherit;cursor:pointer}
 <div id="game"></div><div id="overlay"></div>
 <div id="top">
   <h1>🦦 Pasti na vydry</h1>
-  <span class="pill">Level <b id="level">1</b></span><span class="pill">🪙 <b id="coins">0</b></span><span class="pill">Chyceno: <b id="caught">0 / 3</b></span>
+  <span class="pill">Level <b id="level">1</b> · <span id="worldPill"></span></span><span class="pill">🪙 <b id="coins">0</b></span><span class="pill">Chyceno: <b id="caught">0 / 3</b></span>
   <span id="hint"></span>
-  <button id="shopBtn">🛍 Obchod</button><button id="start">▶ Start</button>
+  <button id="mute" title="Zvuk zapnout/vypnout">🔊</button><button id="shopBtn">🛍 Obchod</button><button id="start">▶ Start</button>
 </div>
+<div id="banner"></div>
 <div id="toolbar"></div>
 <div style="position:fixed;bottom:22px;right:18px"><button id="clear">🗑 Vyčistit díly</button></div>
 <div id="over" class="modal"><div class="panel"><h2>Vydra prošla!</h2><p>Level <b id="over-level">1</b>: zastaveno vyder <b id="over-caught">0</b></p><button id="again">Zkusit level znovu</button></div></div>
-<div id="won" class="modal"><div class="panel"><h2>Level <span id="won-level">1</span> splněn! 🎉</h2><p>Zastavil jsi všechny vydry a získal <b id="won-coins">0</b> 🪙</p><p>V dalším levelu vydrží <b id="won-next">3</b> údery. Budou silnější!</p><button id="againWon">Další level ▶</button></div></div>
+<div id="won" class="modal"><div class="panel"><h2>Level <span id="won-level">1</span> splněn! 🎉</h2><p>Zastavil jsi všechny vydry a získal <b id="won-coins">0</b> 🪙</p><p>Další místo: <b id="won-world"></b></p><p>V dalším levelu vydrží <b id="won-next">3</b> údery. Budou silnější!</p><button id="againWon">Další level ▶</button></div></div>
 <div id="shop" class="modal"><div class="panel"><h2>Obchod s vydrami</h2><div>Máš <b id="shop-coins">0</b> 🪙</div><div id="cards"></div><button id="shopClose">Zavřít</button></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module">import('./js/main.js?v=' + Date.now());</script>

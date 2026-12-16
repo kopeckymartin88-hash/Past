@@ -61,4 +61,12 @@ for (const p of parts.filter((x) => !x.fixed)) if (!(p.hits >= 1)) fail(`díl ${
 if (parts.filter((x) => !x.fixed).reduce((n, p) => n + p.hits, 0) < config.life.base) fail('dílů pasti je dohromady méně než config.life.base');
 if (parts.filter((p) => !p.fixed).length < 1) fail('musí existovat alespoň jeden díl pasti k pokládání');
 
+const worlds = read('data/worlds.json'), hexRe = /^#[0-9a-f]{6}$/i;
+if (!worlds.worlds || worlds.worlds.length < 8) fail('data/worlds.json: aspoň 8 světů');
+for (const w of worlds.worlds || []) {
+  for (const k of ['sky', 'fog', 'ground', 'back', 'path', 'hedge']) if (!hexRe.test(w[k] || '')) fail(`svět ${w.id}: ${k} musí být #rrggbb`);
+  for (const d of w.decor) if (!worlds.props[d.prop] || d.at.length !== 3) fail(`svět ${w.id}: kulisa ${d.prop} nemá definici nebo pozici`);
+  for (const [k, v] of Object.entries(w.mods || {})) if (!['roll', 'slide', 'gravity', 'lob', 'fly', 'blast'].includes(k) || !(v > 0)) fail(`svět ${w.id}: neplatný modifikátor ${k}`);
+}
+for (const [name, list] of Object.entries(worlds.props)) checkItems(name, list, 'kulisa');
 console.log(bad ? `\n${bad} chyb v datech` : 'Data jsou v pořádku'); process.exit(bad ? 1 : 0);
