@@ -356,10 +356,21 @@ function setTool(id) {
 }
 let ghost = null;
 const bar = $('#toolbar');
+const CATS = [['drop', '⬇️ Padají'], ['roll', '⚪ Kutálí se'], ['slide', '🛷 Kloužou'], ['lob', '🏹 Obloukem'], ['fly', '🚀 Letí'], ['blast', '💥 Výbušniny'], ['step', '🪤 Nášlapné']];
+const tabs = document.createElement('div'); tabs.id = 'tabs'; bar.before(tabs);
+function showCat(cat) {
+  tabs.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.cat === cat));
+  bar.querySelectorAll('.tool').forEach((t) => { t.style.display = t.dataset.cat === cat ? '' : 'none'; });
+}
+for (const [cat, label] of CATS) {
+  const n = partDefs.filter((d) => !d.fixed && d.cat === cat).length; if (!n) continue;
+  const t = document.createElement('button'); t.className = 'tab'; t.dataset.cat = cat; t.textContent = `${label} (${n})`; t.onclick = () => showCat(cat); tabs.appendChild(t);
+}
 for (const d of partDefs.filter((p) => !p.fixed)) {
-  const b = document.createElement('button'); b.className = 'tool'; b.dataset.id = d.id; b.title = d.desc;
+  const b = document.createElement('button'); b.className = 'tool'; b.dataset.id = d.id; b.dataset.cat = d.cat; b.title = d.desc;
   b.innerHTML = `<span>${d.icon}</span>${d.name}`; b.onclick = () => setTool(d.id); bar.appendChild(b);
 }
+showCat('drop');
 renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 renderer.domElement.addEventListener('pointermove', (e) => {
   if (!state.tool || state.paused) return;

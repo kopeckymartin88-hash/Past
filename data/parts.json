@@ -4,28 +4,32 @@
     "name": "Kovadlina",
     "icon": "⚓",
     "desc": "Spadne a bouchne. Pokládá se na cestu.",
-    "hits": 1
+    "hits": 1,
+    "cat": "drop"
   },
   {
     "id": "ball",
     "name": "Koule",
     "icon": "🔴",
     "desc": "Rozkutálí se. Pokládá se na cestu.",
-    "hits": 1
+    "hits": 1,
+    "cat": "roll"
   },
   {
     "id": "spring",
     "name": "Pružina",
     "icon": "🌀",
     "desc": "Vystřelí do výšky. Pokládá se na cestu.",
-    "hits": 1
+    "hits": 1,
+    "cat": "lob"
   },
   {
     "id": "barrel",
     "name": "Sud",
     "icon": "🛢️",
     "desc": "Převrátí se a poskočí. Pokládá se na cestu.",
-    "hits": 1
+    "hits": 1,
+    "cat": "roll"
   },
   {
     "id": "plate",
@@ -33,14 +37,16 @@
     "icon": "🪵",
     "step": true,
     "hits": 1,
-    "desc": "Spustí se sama, když na ni vydra stoupne: kladivo ji kopne. Pokládá se na cestu."
+    "desc": "Spustí se sama, když na ni vydra stoupne: kladivo ji kopne. Pokládá se na cestu.",
+    "cat": "step"
   },
   {
     "id": "net",
     "name": "Záchytná síť",
     "icon": "🕸️",
     "hits": 1,
-    "desc": "Při spuštění pasti spadne na vydru. Pokládá se na cestu."
+    "desc": "Při spuštění pasti spadne na vydru. Pokládá se na cestu.",
+    "cat": "drop"
   },
   {
     "id": "grenade",
@@ -49,7 +55,8 @@
     "hits": 1,
     "blast": true,
     "desc": "Leží tam, kam ho položíš, chvíli syčí a vybuchne na svém místě: udělá díru a vydru odhodí, jen když stojí do 96 cm od něj. Pokládá se na cestu.",
-    "radius": 2.4
+    "radius": 2.4,
+    "cat": "blast"
   },
   {
     "id": "piano",
@@ -122,7 +129,8 @@
         ],
         "mirror": true
       }
-    ]
+    ],
+    "cat": "drop"
   },
   {
     "id": "safe",
@@ -181,7 +189,8 @@
         ],
         "metal": true
       }
-    ]
+    ],
+    "cat": "drop"
   },
   {
     "id": "flowerpot",
@@ -254,7 +263,8 @@
           -30
         ]
       }
-    ]
+    ],
+    "cat": "drop"
   },
   {
     "id": "icicle",
@@ -308,7 +318,8 @@
         ],
         "opacity": 0.85
       }
-    ]
+    ],
+    "cat": "drop"
   },
   {
     "id": "meteor",
@@ -364,7 +375,8 @@
         "emissive": "#ff3d00",
         "opacity": 0.8
       }
-    ]
+    ],
+    "cat": "drop"
   },
   {
     "id": "boulder",
@@ -419,7 +431,8 @@
           0.18
         ]
       }
-    ]
+    ],
+    "cat": "roll"
   },
   {
     "id": "snowball",
@@ -469,7 +482,8 @@
           0.2
         ]
       }
-    ]
+    ],
+    "cat": "roll"
   },
   {
     "id": "bowling",
@@ -531,7 +545,8 @@
           0.05
         ]
       }
-    ]
+    ],
+    "cat": "roll"
   },
   {
     "id": "log",
@@ -602,7 +617,8 @@
           0
         ]
       }
-    ]
+    ],
+    "cat": "roll"
   },
   {
     "id": "tire",
@@ -649,7 +665,8 @@
         ],
         "metal": true
       }
-    ]
+    ],
+    "cat": "roll"
   },
   {
     "id": "cheese",
@@ -730,7 +747,8 @@
           0.07
         ]
       }
-    ]
+    ],
+    "cat": "roll"
   },
   {
     "id": "pie",
@@ -803,7 +821,8 @@
           0.5
         ]
       }
-    ]
+    ],
+    "cat": "lob"
   },
   {
     "id": "melon",
@@ -896,7 +915,8 @@
           0.1
         ]
       }
-    ]
+    ],
+    "cat": "lob"
   },
   {
     "id": "catapult",
@@ -994,7 +1014,8 @@
           15
         ]
       }
-    ]
+    ],
+    "cat": "lob"
   },
   {
     "id": "bucket",
@@ -1057,7 +1078,8 @@
           0.03
         ]
       }
-    ]
+    ],
+    "cat": "lob"
   },
   {
     "id": "pan",
@@ -1102,7 +1124,8 @@
           0.08
         ]
       }
-    ]
+    ],
+    "cat": "lob"
   },
   {
     "id": "fish",
@@ -1166,7 +1189,8 @@
           0.05
         ]
       }
-    ]
+    ],
+    "cat": "lob"
   },
   {
     "id": "arrow",
@@ -1263,7 +1287,8 @@
           0.3
         ]
       }
-    ]
+    ],
+    "cat": "fly"
   },
   {
     "id": "rocket",
@@ -1378,7 +1403,8 @@
           0.4
         ]
       }
-    ]
+    ],
+    "cat": "fly"
   },
   {
     "id": "boomerang",
@@ -1432,7 +1458,8 @@
           0
         ]
       }
-    ]
+    ],
+    "cat": "fly"
   },
   {
     "id": "dart",
@@ -1513,7 +1540,8 @@
           0.14
         ]
       }
-    ]
+    ],
+    "cat": "fly"
   },
   {
     "id": "skate",
@@ -1592,7 +1620,8 @@
           0.06
         ]
       }
-    ]
+    ],
+    "cat": "slide"
   },
   {
     "id": "cart",
@@ -1686,7 +1715,8 @@
           0.07
         ]
       }
-    ]
+    ],
+    "cat": "slide"
   },
   {
     "id": "curling",
@@ -1746,7 +1776,8 @@
           0.07
         ]
       }
-    ]
+    ],
+    "cat": "slide"
   },
   {
     "id": "dynamite",
@@ -1836,7 +1867,8 @@
       }
     ],
     "radius": 2.0,
-    "blast": true
+    "blast": true,
+    "cat": "blast"
   },
   {
     "id": "tnt",
@@ -1895,7 +1927,8 @@
       }
     ],
     "radius": 3.2,
-    "blast": true
+    "blast": true,
+    "cat": "blast"
   },
   {
     "id": "mine",
@@ -1939,7 +1972,8 @@
       }
     ],
     "radius": 1.6,
-    "blast": true
+    "blast": true,
+    "cat": "blast"
   },
   {
     "id": "firecracker",
@@ -2008,7 +2042,8 @@
       }
     ],
     "radius": 1.2,
-    "blast": true
+    "blast": true,
+    "cat": "blast"
   },
   {
     "id": "beartrap",
@@ -2126,7 +2161,8 @@
         ]
       }
     ],
-    "step": true
+    "step": true,
+    "cat": "step"
   },
   {
     "id": "rake",
@@ -2247,6 +2283,6443 @@
           0,
           0,
           90
+        ]
+      }
+    ],
+    "step": true,
+    "cat": "step"
+  },
+  {
+    "id": "weight",
+    "name": "Závaží",
+    "icon": "🏋️",
+    "cat": "drop",
+    "desc": "Padá s nápisem 100 kg. Těžké: dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 2.2,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#37474f",
+        "pos": [
+          0,
+          0.35,
+          0
+        ],
+        "size": [
+          0.45,
+          0.55,
+          0.7
+        ],
+        "metal": true
+      },
+      {
+        "shape": "torus",
+        "color": "#37474f",
+        "pos": [
+          0,
+          0.78,
+          0
+        ],
+        "size": [
+          0.18,
+          0.05
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "bathtub",
+    "name": "Vana",
+    "icon": "🛁",
+    "cat": "drop",
+    "desc": "Spadne vana. Těžká: dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 2.2,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#f5f5f5",
+        "pos": [
+          0,
+          0.3,
+          0
+        ],
+        "size": [
+          1.3,
+          0.5,
+          0.7
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#bbdefb",
+        "pos": [
+          0,
+          0.55,
+          0
+        ],
+        "size": [
+          1.1,
+          0.04,
+          0.5
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#9e9e9e",
+        "pos": [
+          0.5,
+          0.08,
+          0.25
+        ],
+        "size": [
+          0.06,
+          0.06,
+          0.15
+        ],
+        "mirror": true,
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "fridge",
+    "name": "Lednice",
+    "icon": "🧊",
+    "cat": "drop",
+    "desc": "Padá jako cihla. Těžká: dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 2.0,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#eceff1",
+        "pos": [
+          0,
+          0.75,
+          0
+        ],
+        "size": [
+          0.8,
+          1.5,
+          0.7
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#90a4ae",
+        "pos": [
+          0.42,
+          1.0,
+          0.2
+        ],
+        "size": [
+          0.04,
+          0.5,
+          0.05
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#90a4ae",
+        "pos": [
+          0.42,
+          0.45,
+          0.2
+        ],
+        "size": [
+          0.04,
+          0.3,
+          0.05
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "washer",
+    "name": "Pračka",
+    "icon": "🧺",
+    "cat": "drop",
+    "desc": "Žuchne a roztočí se. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 2.2,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.5,
+          0
+        ],
+        "size": [
+          0.9,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#455a64",
+        "pos": [
+          0,
+          0.5,
+          0.42
+        ],
+        "size": [
+          0.28,
+          0.06
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#81d4fa",
+        "pos": [
+          0,
+          0.5,
+          0.4
+        ],
+        "size": [
+          0.2
+        ],
+        "scale": [
+          1,
+          1,
+          0.3
+        ],
+        "opacity": 0.7
+      }
+    ]
+  },
+  {
+    "id": "tv",
+    "name": "Televize",
+    "icon": "📺",
+    "cat": "drop",
+    "desc": "Spadne s plným displejem. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "drop",
+    "params": {
+      "height": 2.4,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#212121",
+        "pos": [
+          0,
+          0.45,
+          0
+        ],
+        "size": [
+          1.0,
+          0.65,
+          0.4
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#4fc3f7",
+        "pos": [
+          0,
+          0.45,
+          0.21
+        ],
+        "size": [
+          0.85,
+          0.5,
+          0.03
+        ],
+        "emissive": "#0288d1"
+      },
+      {
+        "shape": "box",
+        "color": "#212121",
+        "pos": [
+          0,
+          0.08,
+          0
+        ],
+        "size": [
+          0.2,
+          0.15,
+          0.2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coconut",
+    "name": "Kokos",
+    "icon": "🥥",
+    "cat": "drop",
+    "desc": "Padá z palmy. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "drop",
+    "params": {
+      "height": 2.6,
+      "gallows": false,
+      "wave": 8,
+      "waveColor": "#d7ccc8"
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#5d4037",
+        "pos": [
+          0,
+          0.28,
+          0
+        ],
+        "size": [
+          0.28
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#3e2723",
+        "pos": [
+          0.1,
+          0.4,
+          0.2
+        ],
+        "size": [
+          0.03
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#3e2723",
+        "pos": [
+          -0.05,
+          0.4,
+          0.24
+        ],
+        "size": [
+          0.03
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brick",
+    "name": "Cihla",
+    "icon": "🧱",
+    "cat": "drop",
+    "desc": "Obyčejná cihla z lešení. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "drop",
+    "params": {
+      "height": 2.8,
+      "gallows": false,
+      "wave": 8,
+      "waveColor": "#bcaaa4"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#bf360c",
+        "pos": [
+          0,
+          0.125,
+          0
+        ],
+        "size": [
+          0.6,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#d84315",
+        "pos": [
+          0,
+          0.26,
+          0
+        ],
+        "size": [
+          0.5,
+          0.02,
+          0.2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chandelier",
+    "name": "Lustr",
+    "icon": "🔱",
+    "cat": "drop",
+    "desc": "Spadne lustr z nebe. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 3.0,
+      "gallows": false,
+      "wave": 7,
+      "waveColor": "#fff59d"
+    },
+    "items": [
+      {
+        "shape": "torus",
+        "color": "#ffd54f",
+        "pos": [
+          0,
+          0.3,
+          0
+        ],
+        "size": [
+          0.45,
+          0.05
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff59d",
+        "pos": [
+          0.45,
+          0.5,
+          0.0
+        ],
+        "size": [
+          0.07
+        ],
+        "emissive": "#ffeb3b"
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff59d",
+        "pos": [
+          -0.45,
+          0.5,
+          0.0
+        ],
+        "size": [
+          0.07
+        ],
+        "emissive": "#ffeb3b"
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff59d",
+        "pos": [
+          0.0,
+          0.5,
+          0.45
+        ],
+        "size": [
+          0.07
+        ],
+        "emissive": "#ffeb3b"
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff59d",
+        "pos": [
+          0.0,
+          0.5,
+          -0.45
+        ],
+        "size": [
+          0.07
+        ],
+        "emissive": "#ffeb3b"
+      },
+      {
+        "shape": "cylinder",
+        "color": "#ffd54f",
+        "pos": [
+          0,
+          0.6,
+          0
+        ],
+        "size": [
+          0.04,
+          0.1,
+          0.4
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "flour",
+    "name": "Pytel mouky",
+    "icon": "🌾",
+    "cat": "drop",
+    "desc": "Pytel se roztrhne a zapráší. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "drop",
+    "params": {
+      "height": 2.6,
+      "gallows": false,
+      "wave": 7,
+      "waveColor": "#fafafa"
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#efebe9",
+        "pos": [
+          0,
+          0.4,
+          0
+        ],
+        "size": [
+          0.4
+        ],
+        "scale": [
+          1,
+          1.2,
+          0.9
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0.88,
+          0
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bell",
+    "name": "Zvon",
+    "icon": "🔔",
+    "cat": "drop",
+    "desc": "Padá a hlasitě zvoní. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 2.4,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ffb300",
+        "pos": [
+          0,
+          0.4,
+          0
+        ],
+        "size": [
+          0.25,
+          0.5,
+          0.7
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#ffb300",
+        "pos": [
+          0,
+          0.75,
+          0
+        ],
+        "size": [
+          0.25
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#5d4037",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toilet",
+    "name": "Záchodová mísa",
+    "icon": "🚽",
+    "cat": "drop",
+    "desc": "Co spadne, to bouchne. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "drop",
+    "params": {
+      "height": 2.3,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.2,
+          0
+        ],
+        "size": [
+          0.28,
+          0.2,
+          0.4
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.65,
+          -0.25
+        ],
+        "size": [
+          0.4,
+          0.5,
+          0.2
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#e0e0e0",
+        "pos": [
+          0,
+          0.42,
+          0
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.03
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trashcan",
+    "name": "Popelnice",
+    "icon": "🗑️",
+    "cat": "drop",
+    "desc": "Popelnice s odpadky. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "drop",
+    "params": {
+      "height": 2.4,
+      "gallows": false,
+      "wave": 7,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0.35,
+          0
+        ],
+        "size": [
+          0.32,
+          0.27,
+          0.7
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#607d8b",
+        "pos": [
+          0,
+          0.73,
+          0
+        ],
+        "size": [
+          0.34,
+          0.34,
+          0.06
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#8bc34a",
+        "pos": [
+          0.1,
+          0.82,
+          0.05
+        ],
+        "size": [
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cage",
+    "name": "Klec",
+    "icon": "🪤",
+    "cat": "drop",
+    "desc": "Železná klec se zabouchne. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 2.6,
+      "gallows": true,
+      "wave": 7.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          -0.4,
+          0.45,
+          -0.4
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.9
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          -0.4,
+          0.45,
+          0.4
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.9
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0.45,
+          -0.4
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.9
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0.45,
+          0.4
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.9
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0.4,
+          0.45,
+          -0.4
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.9
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0.4,
+          0.45,
+          0.4
+        ],
+        "size": [
+          0.025,
+          0.025,
+          0.9
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          0.9,
+          0.04,
+          0.9
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "dumbbell",
+    "name": "Činka",
+    "icon": "🏋️",
+    "cat": "drop",
+    "desc": "Těžká činka. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 2.3,
+      "gallows": true,
+      "wave": 6.5,
+      "waveColor": "#ffffff"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#424242",
+        "pos": [
+          0,
+          0.35,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.9
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0.45,
+          0.35,
+          0
+        ],
+        "size": [
+          0.3
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          -0.45,
+          0.35,
+          0
+        ],
+        "size": [
+          0.3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pot",
+    "name": "Hrnec",
+    "icon": "🍲",
+    "cat": "drop",
+    "desc": "Obří hrnec polévky. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "drop",
+    "params": {
+      "height": 2.4,
+      "gallows": false,
+      "wave": 7,
+      "waveColor": "#ffcc80"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0.25,
+          0
+        ],
+        "size": [
+          0.4,
+          0.35,
+          0.5
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#ff8f00",
+        "pos": [
+          0,
+          0.5,
+          0
+        ],
+        "size": [
+          0.37,
+          0.37,
+          0.04
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#37474f",
+        "pos": [
+          0.4,
+          0.35,
+          0
+        ],
+        "size": [
+          0.12,
+          0.03
+        ],
+        "rot": [
+          0,
+          90,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "icecube",
+    "name": "Ledová kra",
+    "icon": "❄️",
+    "cat": "drop",
+    "desc": "Kra ledu bouchne a zamrazí. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "drop",
+    "params": {
+      "height": 3.0,
+      "gallows": false,
+      "wave": 7,
+      "waveColor": "#81d4fa"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#b3e5fc",
+        "pos": [
+          0,
+          0.3,
+          0
+        ],
+        "size": [
+          0.9,
+          0.6,
+          0.8
+        ],
+        "emissive": "#29b6f6",
+        "opacity": 0.8
+      }
+    ]
+  },
+  {
+    "id": "pumpkin",
+    "name": "Dýně",
+    "icon": "🎃",
+    "cat": "roll",
+    "desc": "Oranžová dýně se řítí. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.42,
+      "accel": 7
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#ef6c00",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.42
+        ],
+        "scale": [
+          1.2,
+          0.9,
+          1
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#33691e",
+        "pos": [
+          0,
+          0.38,
+          0
+        ],
+        "size": [
+          0.05,
+          0.15
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#e65100",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.4,
+          0.02
+        ],
+        "rot": [
+          0,
+          90,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "football",
+    "name": "Fotbalový míč",
+    "icon": "⚽",
+    "cat": "roll",
+    "desc": "Rychlý míč. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.35,
+      "accel": 10
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.35
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0,
+          0.34,
+          0.05
+        ],
+        "size": [
+          0.1
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0.3,
+          0,
+          0.17
+        ],
+        "size": [
+          0.1
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          -0.3,
+          0,
+          -0.17
+        ],
+        "size": [
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beachball",
+    "name": "Plážový míč",
+    "icon": "🏐",
+    "cat": "roll",
+    "desc": "Velký nafukovací míč. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.55,
+      "accel": 6
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#ffeb3b",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.55
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.55,
+          0.07
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#1e88e5",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.55,
+          0.07
+        ],
+        "rot": [
+          0,
+          90,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "globe",
+    "name": "Zeměkoule",
+    "icon": "🌍",
+    "cat": "roll",
+    "desc": "Točí se celý svět. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.5,
+      "accel": 7
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#1e88e5",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.5
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#43a047",
+        "pos": [
+          0.25,
+          0.2,
+          0.3
+        ],
+        "size": [
+          0.3
+        ],
+        "scale": [
+          1,
+          0.8,
+          0.5
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#43a047",
+        "pos": [
+          -0.3,
+          -0.1,
+          0.38
+        ],
+        "size": [
+          0.2
+        ],
+        "scale": [
+          1,
+          0.8,
+          0.4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hay",
+    "name": "Balík sena",
+    "icon": "🌾",
+    "cat": "roll",
+    "desc": "Válí se jako kolo. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.5,
+      "accel": 6
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#e6c35c",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.8
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          0.2
+        ],
+        "size": [
+          0.5,
+          0.03
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          -0.2
+        ],
+        "size": [
+          0.5,
+          0.03
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cannonball",
+    "name": "Dělová koule",
+    "icon": "⚫",
+    "cat": "roll",
+    "desc": "Malá, ale těžká. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "roll",
+    "params": {
+      "r": 0.3,
+      "accel": 11
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#263238",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.3
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "marble",
+    "name": "Obří kulička",
+    "icon": "🔮",
+    "cat": "roll",
+    "desc": "Skleněná kulička. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.5,
+      "accel": 7
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#4dd0e1",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.5
+        ],
+        "emissive": "#006064",
+        "opacity": 0.85
+      },
+      {
+        "shape": "sphere",
+        "color": "#e91e63",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.22
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rollingpin",
+    "name": "Válec",
+    "icon": "🥖",
+    "cat": "roll",
+    "desc": "Válí se jako válec na těsto. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.2,
+      "accel": 8
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#d7b98e",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.2,
+          0.2,
+          1.0
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          0.65
+        ],
+        "size": [
+          0.07,
+          0.07,
+          0.4
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          -0.65
+        ],
+        "size": [
+          0.07,
+          0.07,
+          0.4
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cabledrum",
+    "name": "Cívka kabelu",
+    "icon": "🧵",
+    "cat": "roll",
+    "desc": "Velká dřevěná cívka. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "roll",
+    "params": {
+      "r": 0.45,
+      "accel": 6
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#a1887f",
+        "pos": [
+          0,
+          0,
+          0.35
+        ],
+        "size": [
+          0.45,
+          0.45,
+          0.1
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#a1887f",
+        "pos": [
+          0,
+          0,
+          -0.35
+        ],
+        "size": [
+          0.45,
+          0.45,
+          0.1
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#e65100",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.6
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear",
+    "name": "Ozubené kolo",
+    "icon": "⚙️",
+    "cat": "roll",
+    "desc": "Točí se a drtí. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.5,
+      "accel": 7
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.4,
+          0.4,
+          0.18
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0.45,
+          0.0,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0.3183247211252399,
+          0.3180713314974147,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          45
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0.0003583470198299685,
+          0.44999985731932557,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          -0.3178177401690023,
+          0.3185779088917945,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          135
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          -0.4499994292773928,
+          0.0007166938124190727,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          180
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          -0.31883089463652275,
+          -0.31756394730081455,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          225
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          -0.0010750401505266924,
+          -0.4499987158744731,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          270
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0.3173099530537903,
+          -0.3190836781989976,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          315
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "donut",
+    "name": "Obří kobliha",
+    "icon": "🍩",
+    "cat": "roll",
+    "desc": "Sladká a těžká. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.55,
+      "accel": 7
+    },
+    "items": [
+      {
+        "shape": "torus",
+        "color": "#d7a15b",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.4,
+          0.17
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#f48fb1",
+        "pos": [
+          0,
+          0,
+          0.03
+        ],
+        "size": [
+          0.4,
+          0.19
+        ],
+        "scale": [
+          1,
+          1,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hamsterball",
+    "name": "Křeččí koule",
+    "icon": "🐹",
+    "cat": "roll",
+    "desc": "Průhledná koule s křečkem. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.45,
+      "accel": 8
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#b3e5fc",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.45
+        ],
+        "opacity": 0.35
+      },
+      {
+        "shape": "sphere",
+        "color": "#ffcc80",
+        "pos": [
+          0,
+          -0.25,
+          0
+        ],
+        "size": [
+          0.18
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza",
+    "icon": "🍕",
+    "cat": "roll",
+    "desc": "Kutálí se jako kolo. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.5,
+      "accel": 8
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ffb74d",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.06
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.42,
+          0.42,
+          0.07
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff59d",
+        "pos": [
+          0.1,
+          0.1,
+          0.04
+        ],
+        "size": [
+          0.08
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff59d",
+        "pos": [
+          -0.2,
+          -0.1,
+          0.04
+        ],
+        "size": [
+          0.08
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coin",
+    "name": "Obří mince",
+    "icon": "🪙",
+    "cat": "roll",
+    "desc": "Zlatá mince se řítí. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.45,
+      "accel": 8
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ffc107",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.45,
+          0.45,
+          0.1
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ],
+        "metal": true
+      },
+      {
+        "shape": "torus",
+        "color": "#ff8f00",
+        "pos": [
+          0,
+          0,
+          0.06
+        ],
+        "size": [
+          0.38,
+          0.02
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "sled",
+    "name": "Sáňky",
+    "icon": "🛷",
+    "cat": "slide",
+    "desc": "Rozjedou se jako po sněhu. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.12,
+      "accel": 8,
+      "spin": false,
+      "orient": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#c62828",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.9,
+          0.06,
+          0.4
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          -0.06,
+          0.18
+        ],
+        "size": [
+          0.9,
+          0.03,
+          0.06
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          -0.06,
+          -0.18
+        ],
+        "size": [
+          0.9,
+          0.03,
+          0.06
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wheelbarrow",
+    "name": "Kolečko",
+    "icon": "🛞",
+    "cat": "slide",
+    "desc": "Plné kamení. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "roll",
+    "params": {
+      "r": 0.3,
+      "accel": 6,
+      "spin": false,
+      "orient": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#43a047",
+        "pos": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          0.8,
+          0.3,
+          0.55
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#757575",
+        "pos": [
+          0,
+          0.3,
+          0
+        ],
+        "size": [
+          0.15
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0.45,
+          -0.05,
+          0
+        ],
+        "size": [
+          0.2
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          -0.7,
+          0.1,
+          0.2
+        ],
+        "size": [
+          0.7,
+          0.05,
+          0.05
+        ]
+      }
+    ]
+  },
+  {
+    "id": "puck",
+    "name": "Hokejový puk",
+    "icon": "🏒",
+    "cat": "slide",
+    "desc": "Klouže strašně rychle. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.06,
+      "accel": 12,
+      "spin": false,
+      "orient": true
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#111111",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.12
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toycar",
+    "name": "Autíčko",
+    "icon": "🚗",
+    "cat": "slide",
+    "desc": "Pípá a jede. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.12,
+      "accel": 9,
+      "spin": false,
+      "orient": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.8,
+          0.2,
+          0.4
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#ef9a9a",
+        "pos": [
+          -0.05,
+          0.18,
+          0
+        ],
+        "size": [
+          0.4,
+          0.17,
+          0.36
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          -0.28,
+          -0.1,
+          -0.2
+        ],
+        "size": [
+          0.1
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          -0.28,
+          -0.1,
+          0.2
+        ],
+        "size": [
+          0.1
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0.28,
+          -0.1,
+          -0.2
+        ],
+        "size": [
+          0.1
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0.28,
+          -0.1,
+          0.2
+        ],
+        "size": [
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iron",
+    "name": "Žehlička",
+    "icon": "♨️",
+    "cat": "slide",
+    "desc": "Horká žehlička. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.08,
+      "accel": 7,
+      "spin": false,
+      "orient": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.7,
+          0.12,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#212121",
+        "pos": [
+          -0.1,
+          0.13,
+          0
+        ],
+        "size": [
+          0.3,
+          0.14,
+          0.2
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0.2,
+          0
+        ],
+        "size": [
+          0.1,
+          0.05,
+          0.2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crate",
+    "name": "Bedna",
+    "icon": "📦",
+    "cat": "slide",
+    "desc": "Klouže po zemi. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "roll",
+    "params": {
+      "r": 0.3,
+      "accel": 5,
+      "spin": false,
+      "orient": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#a1887f",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.7,
+          0.6,
+          0.7
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.2,
+          0
+        ],
+        "size": [
+          0.72,
+          0.06,
+          0.72
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          -0.2,
+          0
+        ],
+        "size": [
+          0.72,
+          0.06,
+          0.72
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iceblock",
+    "name": "Ledový blok",
+    "icon": "🧊",
+    "cat": "slide",
+    "desc": "Kluzký a těžký. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.25,
+      "accel": 8,
+      "spin": false,
+      "orient": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#b3e5fc",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.8,
+          0.5,
+          0.6
+        ],
+        "emissive": "#29b6f6",
+        "opacity": 0.85
+      }
+    ]
+  },
+  {
+    "id": "tray",
+    "name": "Podnos",
+    "icon": "🍽️",
+    "cat": "slide",
+    "desc": "Skluzavka s podnosem. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "roll",
+    "params": {
+      "r": 0.05,
+      "accel": 9,
+      "spin": false,
+      "orient": false
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#cfd8dc",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.45,
+          0.45,
+          0.04
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          0.12
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fdd835",
+        "pos": [
+          0.2,
+          0.08,
+          0.1
+        ],
+        "size": [
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tomato",
+    "name": "Rajče",
+    "icon": "🍅",
+    "cat": "lob",
+    "desc": "Rozplácne se. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.7,
+      "arc": 1.3,
+      "flight": 0.45,
+      "splat": true,
+      "spin": 5
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.25
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#2e7d32",
+        "pos": [
+          0,
+          0.24,
+          0
+        ],
+        "size": [
+          0.1,
+          0.08
+        ]
+      }
+    ]
+  },
+  {
+    "id": "egg",
+    "name": "Vejce",
+    "icon": "🥚",
+    "cat": "lob",
+    "desc": "Prásk, žloutek. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.7,
+      "arc": 1.2,
+      "flight": 0.45,
+      "splat": true,
+      "spin": 6
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#fff8e1",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.18
+        ],
+        "scale": [
+          0.8,
+          1.1,
+          0.8
+        ]
+      }
+    ]
+  },
+  {
+    "id": "waterballoon",
+    "name": "Vodní balonek",
+    "icon": "🎈",
+    "cat": "lob",
+    "desc": "Plesk a mokro. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.4,
+      "flight": 0.5,
+      "spin": 4
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#29b6f6",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.28
+        ],
+        "opacity": 0.85
+      },
+      {
+        "shape": "cone",
+        "color": "#29b6f6",
+        "pos": [
+          0,
+          -0.3,
+          0
+        ],
+        "size": [
+          0.05,
+          0.1
+        ],
+        "rot": [
+          180,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boot",
+    "name": "Holínka",
+    "icon": "👢",
+    "cat": "lob",
+    "desc": "Letí a plácne. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.9,
+      "arc": 1.2,
+      "flight": 0.5,
+      "spin": 7
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#2e7d32",
+        "pos": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          0.18,
+          0.2,
+          0.5
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#2e7d32",
+        "pos": [
+          0.15,
+          -0.2,
+          0
+        ],
+        "size": [
+          0.5,
+          0.18,
+          0.25
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plunger",
+    "name": "Zvon na WC",
+    "icon": "🪠",
+    "cat": "lob",
+    "desc": "Přisaje se. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.2,
+      "flight": 0.5,
+      "spin": 8
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0.2,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.6
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#e53935",
+        "pos": [
+          0,
+          -0.2,
+          0
+        ],
+        "size": [
+          0.2,
+          0.05,
+          0.18
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pillow",
+    "name": "Polštář",
+    "icon": "🛏️",
+    "cat": "lob",
+    "desc": "Měkký, ale rozmáchlý. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.5,
+      "flight": 0.55,
+      "spin": 4,
+      "splat": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#e1bee7",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.7,
+          0.25,
+          0.5
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#ce93d8",
+        "pos": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          0.72,
+          0.03,
+          0.52
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cabbage",
+    "name": "Zelí",
+    "icon": "🥬",
+    "cat": "lob",
+    "desc": "Těžké zelí. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.2,
+      "flight": 0.5,
+      "spin": 5
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#8bc34a",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.3
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#7cb342",
+        "pos": [
+          0.05,
+          0.05,
+          0.1
+        ],
+        "size": [
+          0.25
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hammer",
+    "name": "Kladivo",
+    "icon": "🔨",
+    "cat": "lob",
+    "desc": "Vržené kladivo. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.9,
+      "arc": 1.1,
+      "flight": 0.45,
+      "spin": 12
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.04,
+          0.04,
+          0.7
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#546e7a",
+        "pos": [
+          0,
+          0.35,
+          0
+        ],
+        "size": [
+          0.15,
+          0.15,
+          0.35
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "axe",
+    "name": "Sekera",
+    "icon": "🪓",
+    "cat": "lob",
+    "desc": "Letící sekera. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "lob",
+    "params": {
+      "y0": 0.9,
+      "arc": 1.1,
+      "flight": 0.5,
+      "spin": 10
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.04,
+          0.04,
+          0.8
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0.3,
+          0.1
+        ],
+        "size": [
+          0.05,
+          0.3,
+          0.3
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "frisbee",
+    "name": "Frisbee",
+    "icon": "🥏",
+    "cat": "lob",
+    "desc": "Točí se vzduchem. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.9,
+      "arc": 0.5,
+      "flight": 0.5,
+      "spin": 16
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ff7043",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.04
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#ffab91",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.05
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tennisball",
+    "name": "Tenisák",
+    "icon": "🎾",
+    "cat": "lob",
+    "desc": "Skáče a bouchne. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.0,
+      "flight": 0.4,
+      "spin": 6
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#cddc39",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.2
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.2,
+          0.01
+        ],
+        "rot": [
+          0,
+          90,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pudding",
+    "name": "Puding",
+    "icon": "🍮",
+    "cat": "lob",
+    "desc": "Žluté lepkavé překvapení. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.2,
+      "flight": 0.5,
+      "splat": true,
+      "spin": 4
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ffb74d",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.22,
+          0.3,
+          0.3
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.17,
+          0
+        ],
+        "size": [
+          0.22,
+          0.22,
+          0.05
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dumpling",
+    "name": "Knedlík",
+    "icon": "🥟",
+    "cat": "lob",
+    "desc": "Obrovský houskový knedlík. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "lob",
+    "params": {
+      "y0": 0.9,
+      "arc": 1.5,
+      "flight": 0.6,
+      "spin": 4
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#fff3e0",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.28,
+          0.28,
+          0.7
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#ffe0b2",
+        "pos": [
+          0,
+          0,
+          0.2
+        ],
+        "size": [
+          0.28,
+          0.02
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#ffe0b2",
+        "pos": [
+          0,
+          0,
+          -0.2
+        ],
+        "size": [
+          0.28,
+          0.02
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glove",
+    "name": "Boxerská rukavice",
+    "icon": "🥊",
+    "cat": "lob",
+    "desc": "Pěstí do nosu. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 0.8,
+      "flight": 0.4,
+      "spin": 3
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#d32f2f",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.3
+        ],
+        "scale": [
+          1.2,
+          1,
+          1
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#fafafa",
+        "pos": [
+          -0.35,
+          0,
+          0
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.18
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sponge",
+    "name": "Houba",
+    "icon": "🧽",
+    "cat": "lob",
+    "desc": "Nasákne a plácne. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.2,
+      "flight": 0.5,
+      "spin": 5,
+      "splat": true
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#fdd835",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.5,
+          0.25,
+          0.35
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#43a047",
+        "pos": [
+          0,
+          0.16,
+          0
+        ],
+        "size": [
+          0.5,
+          0.07,
+          0.35
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mudball",
+    "name": "Hliněná koule",
+    "icon": "🟤",
+    "cat": "lob",
+    "desc": "Špína. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.7,
+      "arc": 1.2,
+      "flight": 0.45,
+      "splat": true,
+      "spin": 5
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#5d4037",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.28
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slipper",
+    "name": "Pantofel",
+    "icon": "🩴",
+    "cat": "lob",
+    "desc": "Klasika od babičky. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.9,
+      "arc": 1.0,
+      "flight": 0.45,
+      "spin": 9
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#f48fb1",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.55,
+          0.1,
+          0.25
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#f06292",
+        "pos": [
+          0.15,
+          0.08,
+          0
+        ],
+        "size": [
+          0.2,
+          0.12,
+          0.25
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cheesecake",
+    "name": "Tvarohový koláč",
+    "icon": "🥧",
+    "cat": "lob",
+    "desc": "Dort č. 2: těžký koláč. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "lob",
+    "params": {
+      "y0": 0.8,
+      "arc": 1.3,
+      "flight": 0.5,
+      "splat": true,
+      "spin": 4
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ffcc80",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.15
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#fff9c4",
+        "pos": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          0.27,
+          0.27,
+          0.05
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulderbag",
+    "name": "Pytel písku",
+    "icon": "🏖️",
+    "cat": "lob",
+    "desc": "Těžký pytel. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "lob",
+    "params": {
+      "y0": 1.0,
+      "arc": 1.6,
+      "flight": 0.6,
+      "spin": 3,
+      "splat": true
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#bcaaa4",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.35
+        ],
+        "scale": [
+          1,
+          0.8,
+          1
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.3,
+          0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spear",
+    "name": "Oštěp",
+    "icon": "🔱",
+    "cat": "fly",
+    "desc": "Dlouhý oštěp. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 0.9,
+      "speed": 14,
+      "windup": 0.3
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.025,
+          0.025,
+          1.4
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          0.8,
+          0,
+          0
+        ],
+        "size": [
+          0.06,
+          0.25
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "harpoon",
+    "name": "Harpuna",
+    "icon": "🎣",
+    "cat": "fly",
+    "desc": "Háčkovitá harpuna. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "fly",
+    "params": {
+      "h": 0.9,
+      "speed": 13,
+      "windup": 0.35
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#546e7a",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          1.2
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#b0bec5",
+        "pos": [
+          0.7,
+          0,
+          0
+        ],
+        "size": [
+          0.1,
+          0.3
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#b0bec5",
+        "pos": [
+          0.45,
+          0,
+          0.1
+        ],
+        "size": [
+          0.05,
+          0.15
+        ],
+        "rot": [
+          0,
+          0,
+          -150
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "shuriken",
+    "name": "Šuriken",
+    "icon": "✴️",
+    "cat": "fly",
+    "desc": "Točivá hvězdice. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 0.9,
+      "speed": 16,
+      "windup": 0.2,
+      "spin": 25
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.5,
+          0.03,
+          0.12
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.12,
+          0.03,
+          0.5
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "bolt",
+    "name": "Šíp z kuše",
+    "icon": "➴",
+    "cat": "fly",
+    "desc": "Krátký a rychlý. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 0.8,
+      "speed": 19,
+      "windup": 0.2
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#5d4037",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.6
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#9e9e9e",
+        "pos": [
+          0.35,
+          0,
+          0
+        ],
+        "size": [
+          0.05,
+          0.15
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "javelin",
+    "name": "Kopí",
+    "icon": "🗡️",
+    "cat": "fly",
+    "desc": "Slavnostní kopí. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 1.0,
+      "speed": 12,
+      "windup": 0.35
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ffd54f",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          1.6
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#eceff1",
+        "pos": [
+          0.9,
+          0,
+          0
+        ],
+        "size": [
+          0.07,
+          0.3
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ],
+        "metal": true
+      }
+    ]
+  },
+  {
+    "id": "paperplane",
+    "name": "Papírové letadlo",
+    "icon": "✈️",
+    "cat": "fly",
+    "desc": "Letí tiše a zrádně. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 1.1,
+      "speed": 7,
+      "windup": 0.3
+    },
+    "items": [
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.1,
+          0,
+          0
+        ],
+        "size": [
+          0.15,
+          0.6
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ],
+        "scale": [
+          1,
+          1,
+          2.2
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#e0e0e0",
+        "pos": [
+          -0.1,
+          0,
+          0
+        ],
+        "size": [
+          0.3,
+          0.02,
+          0.5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "duck",
+    "name": "Kachna",
+    "icon": "🦆",
+    "cat": "fly",
+    "desc": "Letí kachna. Kvak! Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 1.0,
+      "speed": 8,
+      "windup": 0.3
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#fdd835",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.2
+        ],
+        "scale": [
+          1.4,
+          1,
+          1
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fdd835",
+        "pos": [
+          0.2,
+          0.15,
+          0
+        ],
+        "size": [
+          0.12
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#ff6f00",
+        "pos": [
+          0.35,
+          0.15,
+          0
+        ],
+        "size": [
+          0.04,
+          0.1
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fafafa",
+        "pos": [
+          0.24,
+          0.2,
+          0.08
+        ],
+        "size": [
+          0.05
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drone",
+    "name": "Dron",
+    "icon": "🚁",
+    "cat": "fly",
+    "desc": "Vrčící dron. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "fly",
+    "params": {
+      "h": 1.2,
+      "speed": 9,
+      "windup": 0.4
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#37474f",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.35,
+          0.1,
+          0.35
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#90a4ae",
+        "pos": [
+          -0.3,
+          0.08,
+          -0.3
+        ],
+        "size": [
+          0.12,
+          0.015
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#90a4ae",
+        "pos": [
+          -0.3,
+          0.08,
+          0.3
+        ],
+        "size": [
+          0.12,
+          0.015
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#90a4ae",
+        "pos": [
+          0.3,
+          0.08,
+          -0.3
+        ],
+        "size": [
+          0.12,
+          0.015
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#90a4ae",
+        "pos": [
+          0.3,
+          0.08,
+          0.3
+        ],
+        "size": [
+          0.12,
+          0.015
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#ff1744",
+        "pos": [
+          0.18,
+          0,
+          0
+        ],
+        "size": [
+          0.05
+        ],
+        "emissive": "#ff1744"
+      }
+    ]
+  },
+  {
+    "id": "cork",
+    "name": "Špunt",
+    "icon": "🍾",
+    "cat": "fly",
+    "desc": "Vystřelí jako z lahve. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 0.8,
+      "speed": 17,
+      "windup": 0.25
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#d7b98e",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.1,
+          0.12,
+          0.2
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      }
+    ]
+  },
+  {
+    "id": "laserbeam",
+    "name": "Laserový paprsek",
+    "icon": "🔴",
+    "cat": "fly",
+    "desc": "Rudý svištící paprsek. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 1.0,
+      "speed": 24,
+      "windup": 0.3
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#ff1744",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          1.0
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "emissive": "#ff1744"
+      },
+      {
+        "shape": "sphere",
+        "color": "#ffcdd2",
+        "pos": [
+          0.5,
+          0,
+          0
+        ],
+        "size": [
+          0.06
+        ],
+        "emissive": "#ff8a80"
+      }
+    ]
+  },
+  {
+    "id": "ufo",
+    "name": "UFO",
+    "icon": "🛸",
+    "cat": "fly",
+    "desc": "Mimozemský talíř. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "fly",
+    "params": {
+      "h": 1.3,
+      "speed": 9,
+      "windup": 0.4
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#90caf9",
+        "pos": [
+          0,
+          0.12,
+          0
+        ],
+        "size": [
+          0.2
+        ],
+        "opacity": 0.8
+      },
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.45,
+          0.45,
+          0.1
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#76ff03",
+        "pos": [
+          0.3,
+          -0.02,
+          0
+        ],
+        "size": [
+          0.05
+        ],
+        "emissive": "#76ff03"
+      },
+      {
+        "shape": "sphere",
+        "color": "#76ff03",
+        "pos": [
+          -0.3,
+          -0.02,
+          0
+        ],
+        "size": [
+          0.05
+        ],
+        "emissive": "#76ff03"
+      }
+    ]
+  },
+  {
+    "id": "missile",
+    "name": "Střela",
+    "icon": "🧨",
+    "cat": "fly",
+    "desc": "Naváděná střela. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "fly",
+    "params": {
+      "h": 0.9,
+      "speed": 13,
+      "windup": 0.45
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#cfd8dc",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          1.0
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#e53935",
+        "pos": [
+          0.6,
+          0,
+          0
+        ],
+        "size": [
+          0.1,
+          0.3
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#ff9800",
+        "pos": [
+          -0.65,
+          0,
+          0
+        ],
+        "size": [
+          0.08,
+          0.4
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "emissive": "#ff6d00"
+      }
+    ]
+  },
+  {
+    "id": "bat",
+    "name": "Netopýr",
+    "icon": "🦇",
+    "cat": "fly",
+    "desc": "Netopýr v letu. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 1.1,
+      "speed": 10,
+      "windup": 0.3,
+      "spin": 0
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.15
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#37474f",
+        "pos": [
+          0,
+          0,
+          0.28
+        ],
+        "size": [
+          0.05,
+          0.02,
+          0.5
+        ],
+        "rot": [
+          0,
+          0,
+          15
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#37474f",
+        "pos": [
+          0,
+          0,
+          -0.28
+        ],
+        "size": [
+          0.05,
+          0.02,
+          0.5
+        ],
+        "rot": [
+          0,
+          0,
+          -15
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bee",
+    "name": "Včela",
+    "icon": "🐝",
+    "cat": "fly",
+    "desc": "Žihadlo! Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "fly",
+    "params": {
+      "h": 0.9,
+      "speed": 11,
+      "windup": 0.25
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#fdd835",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.1
+        ],
+        "scale": [
+          1.5,
+          1,
+          1
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#212121",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.04,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#e0e0e0",
+        "pos": [
+          0,
+          0.1,
+          0.1
+        ],
+        "size": [
+          0.1
+        ],
+        "scale": [
+          1,
+          0.2,
+          1.5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bomb",
+    "name": "Bomba",
+    "icon": "💣",
+    "cat": "blast",
+    "desc": "Klasická černá bomba. Dosah odhození 104 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.8,
+      "y0": 0.3,
+      "color": "#ff9800"
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#212121",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.3
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0.38,
+          0
+        ],
+        "size": [
+          0.02,
+          0.02,
+          0.2
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#ff9800",
+        "pos": [
+          0,
+          0.5,
+          0
+        ],
+        "size": [
+          0.04
+        ],
+        "emissive": "#ff6d00"
+      }
+    ],
+    "radius": 2.6,
+    "blast": true
+  },
+  {
+    "id": "gascan",
+    "name": "Kanystr s benzínem",
+    "icon": "⛽",
+    "cat": "blast",
+    "desc": "Hořlavý. Velký výbuch. Dosah odhození 120 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.9,
+      "y0": 0.3,
+      "color": "#ff6d00"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.4,
+          0.5,
+          0.2
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#212121",
+        "pos": [
+          0.1,
+          0.3,
+          0
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.1
+        ]
+      }
+    ],
+    "radius": 3.0,
+    "blast": true
+  },
+  {
+    "id": "nuke",
+    "name": "Atomovka",
+    "icon": "☢️",
+    "cat": "blast",
+    "desc": "Obrovský výbuch. Dosah odhození 176 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 1.2,
+      "y0": 0.3,
+      "color": "#ffeb3b"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#546e7a",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.2,
+          0.2,
+          0.9
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#37474f",
+        "pos": [
+          0.6,
+          0,
+          0
+        ],
+        "size": [
+          0.2,
+          0.3
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#fdd835",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.1,
+          0.12,
+          0.38
+        ]
+      }
+    ],
+    "radius": 4.4,
+    "blast": true
+  },
+  {
+    "id": "cola",
+    "name": "Cola s mentosem",
+    "icon": "🥤",
+    "cat": "blast",
+    "desc": "Gejzír: malý výbuch. Dosah odhození 56 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.5,
+      "y0": 0.25,
+      "color": "#6d4c41"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#4e342e",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.12,
+          0.15,
+          0.5
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.13,
+          0.13,
+          0.2
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.3,
+          0
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.06
+        ]
+      }
+    ],
+    "radius": 1.4,
+    "blast": true
+  },
+  {
+    "id": "fireworkbox",
+    "name": "Krabice ohňostroje",
+    "icon": "🎆",
+    "cat": "blast",
+    "desc": "Barevná pálící krabice. Dosah odhození 88 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.8,
+      "y0": 0.25,
+      "color": "#e040fb"
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#7b1fa2",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.6,
+          0.4,
+          0.5
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#ff1744",
+        "pos": [
+          -0.15,
+          0.35,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.3
+        ],
+        "emissive": "#ff1744"
+      },
+      {
+        "shape": "cylinder",
+        "color": "#ffeb3b",
+        "pos": [
+          0,
+          0.35,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.3
+        ],
+        "emissive": "#ffeb3b"
+      },
+      {
+        "shape": "cylinder",
+        "color": "#2979ff",
+        "pos": [
+          0.15,
+          0.35,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.3
+        ],
+        "emissive": "#2979ff"
+      }
+    ],
+    "radius": 2.2,
+    "blast": true
+  },
+  {
+    "id": "pipebomb",
+    "name": "Trubková bomba",
+    "icon": "🔩",
+    "cat": "blast",
+    "desc": "Potrubí plné prachu. Dosah odhození 76 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.6,
+      "y0": 0.2,
+      "color": "#ff9800"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#757575",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.6
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#bdbdbd",
+        "pos": [
+          0.3,
+          0,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.05
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#bdbdbd",
+        "pos": [
+          -0.3,
+          0,
+          0
+        ],
+        "size": [
+          0.14,
+          0.14,
+          0.05
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ],
+        "metal": true
+      }
+    ],
+    "radius": 1.9,
+    "blast": true
+  },
+  {
+    "id": "fuelbarrel",
+    "name": "Sud s palivem",
+    "icon": "🛢️",
+    "cat": "blast",
+    "desc": "Rudý sud. Pořádný výbuch. Dosah odhození 136 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 1.0,
+      "y0": 0.4,
+      "color": "#ff3d00"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#c62828",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.35,
+          0.35,
+          0.8
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#7f0000",
+        "pos": [
+          0,
+          0.2,
+          0
+        ],
+        "size": [
+          0.35,
+          0.03
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "torus",
+        "color": "#7f0000",
+        "pos": [
+          0,
+          -0.2,
+          0
+        ],
+        "size": [
+          0.35,
+          0.03
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      }
+    ],
+    "radius": 3.4,
+    "blast": true
+  },
+  {
+    "id": "sparkler",
+    "name": "Prskavka",
+    "icon": "✨",
+    "cat": "blast",
+    "desc": "Jiskřičky: nepatrný výbuch. Dosah odhození 40 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.3,
+      "y0": 0.25,
+      "color": "#fff176"
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#9e9e9e",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.01,
+          0.01,
+          0.5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff176",
+        "pos": [
+          0,
+          0.28,
+          0
+        ],
+        "size": [
+          0.06
+        ],
+        "emissive": "#ffee58"
+      }
+    ],
+    "radius": 1.0,
+    "blast": true
+  },
+  {
+    "id": "clusterbomb",
+    "name": "Kazetová bomba",
+    "icon": "🔮",
+    "cat": "blast",
+    "desc": "Střední výbuch s kovovou skořápkou. Dosah odhození 112 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.8,
+      "y0": 0.3,
+      "color": "#ff9800"
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#455a64",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.3
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#ff7043",
+        "pos": [
+          0.28,
+          0.1,
+          0.0
+        ],
+        "size": [
+          0.08
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#ff7043",
+        "pos": [
+          -0.28,
+          0.1,
+          0.0
+        ],
+        "size": [
+          0.08
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#ff7043",
+        "pos": [
+          0.0,
+          0.1,
+          0.28
+        ],
+        "size": [
+          0.08
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#ff7043",
+        "pos": [
+          0.0,
+          0.1,
+          -0.28
+        ],
+        "size": [
+          0.08
+        ]
+      }
+    ],
+    "radius": 2.8,
+    "blast": true
+  },
+  {
+    "id": "balloonbomb",
+    "name": "Balón s plynem",
+    "icon": "🎈",
+    "cat": "blast",
+    "desc": "Splaskne ve velkém třesku. Dosah odhození 80 cm. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "blast",
+    "params": {
+      "fuse": 0.6,
+      "y0": 0.8,
+      "color": "#ff8a80"
+    },
+    "items": [
+      {
+        "shape": "sphere",
+        "color": "#ff5252",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.35
+        ],
+        "scale": [
+          1,
+          1.2,
+          1
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#ff5252",
+        "pos": [
+          0,
+          -0.45,
+          0
+        ],
+        "size": [
+          0.06,
+          0.1
+        ],
+        "rot": [
+          180,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#9e9e9e",
+        "pos": [
+          0,
+          -0.7,
+          0
+        ],
+        "size": [
+          0.01,
+          0.01,
+          0.4
+        ]
+      }
+    ],
+    "radius": 2.0,
+    "blast": true
+  },
+  {
+    "id": "spikes",
+    "name": "Hřebíky",
+    "icon": "📌",
+    "cat": "step",
+    "desc": "Nášlapné: hřebíky vyskočí ze země. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "pop",
+      "rise": 0.4,
+      "impact": 0.12
+    },
+    "items": [
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          -0.3,
+          0.2,
+          -0.3
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          -0.3,
+          0.2,
+          0
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          -0.3,
+          0.2,
+          0.3
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          0,
+          0.2,
+          -0.3
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          0,
+          0.2,
+          0
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          0,
+          0.2,
+          0.3
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          0.3,
+          0.2,
+          -0.3
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          0.3,
+          0.2,
+          0
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#cfd8dc",
+        "pos": [
+          0.3,
+          0.2,
+          0.3
+        ],
+        "size": [
+          0.06,
+          0.4
+        ],
+        "metal": true
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "boxingpop",
+    "name": "Boxerská pěst",
+    "icon": "🥊",
+    "cat": "step",
+    "desc": "Nášlapné: pěst na pružině. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "pop",
+      "rise": 0.9,
+      "impact": 0.12
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#9e9e9e",
+        "pos": [
+          0,
+          0.3,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.6
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#d32f2f",
+        "pos": [
+          0,
+          0.75,
+          0
+        ],
+        "size": [
+          0.28
+        ],
+        "scale": [
+          1.1,
+          1,
+          1
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "jackbox",
+    "name": "Šašek z krabičky",
+    "icon": "🤡",
+    "cat": "step",
+    "desc": "Nášlapné: šašek vyskočí. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "pop",
+      "rise": 1.3,
+      "impact": 0.14
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#7e57c2",
+        "pos": [
+          0,
+          0.2,
+          0
+        ],
+        "size": [
+          0.5,
+          0.4,
+          0.5
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#e0e0e0",
+        "pos": [
+          0,
+          0.7,
+          0
+        ],
+        "size": [
+          0.04,
+          0.04,
+          0.7
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fff59d",
+        "pos": [
+          0,
+          1.15,
+          0
+        ],
+        "size": [
+          0.28
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#e53935",
+        "pos": [
+          0,
+          1.15,
+          0.27
+        ],
+        "size": [
+          0.07
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "cactus",
+    "name": "Kaktus",
+    "icon": "🌵",
+    "cat": "step",
+    "desc": "Nášlapné: kaktus vyroste. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "pop",
+      "rise": 1.0,
+      "impact": 0.18
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#2e7d32",
+        "pos": [
+          0,
+          0.45,
+          0
+        ],
+        "size": [
+          0.2,
+          0.25,
+          0.9
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#2e7d32",
+        "pos": [
+          0.3,
+          0.55,
+          0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.4
+        ],
+        "rot": [
+          0,
+          0,
+          45
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#e91e63",
+        "pos": [
+          0,
+          0.92,
+          0
+        ],
+        "size": [
+          0.06
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "geyser",
+    "name": "Gejzír",
+    "icon": "🌊",
+    "cat": "step",
+    "desc": "Nášlapné: gejzír vody. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "pop",
+      "rise": 1.3,
+      "impact": 0.2
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#81d4fa",
+        "pos": [
+          0,
+          0.6,
+          0
+        ],
+        "size": [
+          0.1,
+          0.25,
+          1.2
+        ],
+        "emissive": "#0288d1",
+        "opacity": 0.7
+      },
+      {
+        "shape": "sphere",
+        "color": "#b3e5fc",
+        "pos": [
+          0,
+          1.2,
+          0
+        ],
+        "size": [
+          0.3
+        ],
+        "opacity": 0.7
+      }
+    ],
+    "base": [
+      {
+        "shape": "cylinder",
+        "color": "#455a64",
+        "pos": [
+          0,
+          0.03,
+          0
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.05
+        ],
+        "metal": true
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "uppercut",
+    "name": "Železná pěst",
+    "icon": "👊",
+    "cat": "step",
+    "desc": "Nášlapné: zespodu zasáhne pěst. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "step",
+    "params": {
+      "mech": "pop",
+      "rise": 1.2,
+      "impact": 0.1
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0.45,
+          0
+        ],
+        "size": [
+          0.15,
+          0.15,
+          0.9
+        ],
+        "metal": true
+      },
+      {
+        "shape": "sphere",
+        "color": "#78909c",
+        "pos": [
+          0,
+          1.0,
+          0
+        ],
+        "size": [
+          0.3
+        ],
+        "metal": true
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "vines",
+    "name": "Liány",
+    "icon": "🌿",
+    "cat": "step",
+    "desc": "Nášlapné: liány ji chytnou. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "pop",
+      "rise": 1.1,
+      "impact": 0.2
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#388e3c",
+        "pos": [
+          -0.2,
+          0.5,
+          -0.2
+        ],
+        "size": [
+          0.05,
+          0.08,
+          1.0
+        ],
+        "rot": [
+          -6.666666666666667,
+          0,
+          6.666666666666667
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#388e3c",
+        "pos": [
+          0.2,
+          0.5,
+          -0.2
+        ],
+        "size": [
+          0.05,
+          0.08,
+          1.0
+        ],
+        "rot": [
+          -6.666666666666667,
+          0,
+          -6.666666666666667
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#388e3c",
+        "pos": [
+          0.2,
+          0.5,
+          0.2
+        ],
+        "size": [
+          0.05,
+          0.08,
+          1.0
+        ],
+        "rot": [
+          6.666666666666667,
+          0,
+          -6.666666666666667
+        ]
+      },
+      {
+        "shape": "cylinder",
+        "color": "#388e3c",
+        "pos": [
+          -0.2,
+          0.5,
+          0.2
+        ],
+        "size": [
+          0.05,
+          0.08,
+          1.0
+        ],
+        "rot": [
+          6.666666666666667,
+          0,
+          6.666666666666667
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#e91e63",
+        "pos": [
+          0,
+          1.0,
+          0
+        ],
+        "size": [
+          0.1
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "mousetrap",
+    "name": "Obří myší past",
+    "icon": "🐭",
+    "cat": "step",
+    "desc": "Nášlapné: obří pružina sklapne. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "snap",
+      "gap": 0.4,
+      "open": 1.4,
+      "impact": 0.1
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0.03,
+          -0.2
+        ],
+        "size": [
+          0.9,
+          0.05,
+          0.12
+        ],
+        "metal": true
+      },
+      {
+        "shape": "box",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0.08,
+          -0.2
+        ],
+        "size": [
+          0.9,
+          0.05,
+          0.12
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#d7b98e",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.05,
+          0.95
+        ]
+      },
+      {
+        "shape": "sphere",
+        "color": "#fdd835",
+        "pos": [
+          0.3,
+          0.1,
+          0
+        ],
+        "size": [
+          0.08
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "clam",
+    "name": "Obří škeble",
+    "icon": "🐚",
+    "cat": "step",
+    "desc": "Nášlapné: škeble se zavře. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "snap",
+      "gap": 0.45,
+      "open": 1.2,
+      "impact": 0.15
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#f8bbd0",
+        "pos": [
+          0,
+          0.1,
+          -0.22
+        ],
+        "size": [
+          0.9,
+          0.12,
+          0.45
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "sphere",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          0.1
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "flytrap",
+    "name": "Masožravka",
+    "icon": "🪴",
+    "cat": "step",
+    "desc": "Nášlapné: masožravka klapne. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "snap",
+      "gap": 0.4,
+      "open": 1.4,
+      "impact": 0.14
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#388e3c",
+        "pos": [
+          0,
+          0.03,
+          -0.2
+        ],
+        "size": [
+          0.9,
+          0.06,
+          0.1
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#c8e6c9",
+        "pos": [
+          -0.39,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#c8e6c9",
+        "pos": [
+          -0.195,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#c8e6c9",
+        "pos": [
+          0.0,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#c8e6c9",
+        "pos": [
+          0.19499999999999995,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#c8e6c9",
+        "pos": [
+          0.39,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      }
+    ],
+    "base": [
+      {
+        "shape": "cylinder",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.05,
+          0
+        ],
+        "size": [
+          0.3,
+          0.3,
+          0.1
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "crocodile",
+    "name": "Krokodýl",
+    "icon": "🐊",
+    "cat": "step",
+    "desc": "Nášlapné: krokodýl zacvaká. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "step",
+    "params": {
+      "mech": "snap",
+      "gap": 0.45,
+      "open": 1.3,
+      "impact": 0.14
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#558b2f",
+        "pos": [
+          0,
+          0.03,
+          -0.2
+        ],
+        "size": [
+          1.0,
+          0.06,
+          0.1
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          -0.44,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          -0.264,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          -0.08800000000000002,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.08800000000000002,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.26399999999999996,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.4400000000000001,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#7cb342",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.2
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "sharkjaw",
+    "name": "Žraločí čelisti",
+    "icon": "🦈",
+    "cat": "step",
+    "desc": "Nášlapné: čelisti ze země. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "snap",
+      "gap": 0.4,
+      "open": 1.5,
+      "impact": 0.12
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#78909c",
+        "pos": [
+          0,
+          0.03,
+          -0.2
+        ],
+        "size": [
+          1.0,
+          0.06,
+          0.1
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          -0.44,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          -0.29333333333333333,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          -0.14666666666666667,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.0,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.14666666666666667,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.2933333333333334,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#fafafa",
+        "pos": [
+          0.44,
+          0.12,
+          -0.2
+        ],
+        "size": [
+          0.04,
+          0.16
+        ],
+        "metal": true
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#0277bd",
+        "pos": [
+          0,
+          0.015,
+          0
+        ],
+        "size": [
+          1.0,
+          0.03,
+          0.9
+        ],
+        "opacity": 0.8
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "seesaw",
+    "name": "Houpačka",
+    "icon": "⚖️",
+    "cat": "step",
+    "desc": "Nášlapné: houpačka vymrští prkno. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "swing",
+      "pivot": [
+        -0.4,
+        0.1,
+        0
+      ],
+      "angle": 70,
+      "impact": 0.2
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#a1887f",
+        "pos": [
+          0.9,
+          0.03,
+          0
+        ],
+        "size": [
+          1.8,
+          0.06,
+          0.5
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "cone",
+        "color": "#6d4c41",
+        "pos": [
+          -0.4,
+          0.1,
+          0
+        ],
+        "size": [
+          0.25,
+          0.2
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "batpad",
+    "name": "Pálka",
+    "icon": "⚾",
+    "cat": "step",
+    "desc": "Nášlapné: pálka vyletí. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "swing",
+      "pivot": [
+        -0.5,
+        0.05,
+        0
+      ],
+      "angle": 90,
+      "impact": 0.18
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#d7b98e",
+        "pos": [
+          0.7,
+          0.04,
+          0
+        ],
+        "size": [
+          0.04,
+          0.09,
+          1.4
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "broom",
+    "name": "Koště",
+    "icon": "🧹",
+    "cat": "step",
+    "desc": "Nášlapné: koště přes obličej. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "swing",
+      "pivot": [
+        -0.5,
+        0.04,
+        0
+      ],
+      "angle": 85,
+      "impact": 0.2
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0.8,
+          0.03,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          1.6
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#fbc02d",
+        "pos": [
+          -0.1,
+          0.03,
+          0
+        ],
+        "size": [
+          0.25,
+          0.04,
+          0.5
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "hammerlever",
+    "name": "Kladivo na páce",
+    "icon": "🔧",
+    "cat": "step",
+    "desc": "Nášlapné: kladivo praští. Dva údery. Pokládá se na cestu.",
+    "hits": 2,
+    "kind": "step",
+    "params": {
+      "mech": "swing",
+      "pivot": [
+        -0.5,
+        0.05,
+        0
+      ],
+      "angle": 80,
+      "impact": 0.22
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0.7,
+          0.04,
+          0
+        ],
+        "size": [
+          0.04,
+          0.04,
+          1.4
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#546e7a",
+        "pos": [
+          1.4,
+          0.12,
+          0
+        ],
+        "size": [
+          0.35,
+          0.3,
+          0.3
+        ],
+        "metal": true
+      }
+    ],
+    "base": [
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0,
+          0.02,
+          0
+        ],
+        "size": [
+          1.0,
+          0.04,
+          0.95
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "gate",
+    "name": "Vrátka",
+    "icon": "🚪",
+    "cat": "step",
+    "desc": "Nášlapné: vrátka se rozlétnou. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "swing",
+      "pivot": [
+        -0.5,
+        0.03,
+        0
+      ],
+      "angle": 88,
+      "impact": 0.2
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#a1887f",
+        "pos": [
+          0.7,
+          0.03,
+          0
+        ],
+        "size": [
+          1.4,
+          0.06,
+          0.9
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0.7,
+          0.07,
+          -0.3
+        ],
+        "size": [
+          1.4,
+          0.03,
+          0.05
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0.7,
+          0.07,
+          0
+        ],
+        "size": [
+          1.4,
+          0.03,
+          0.05
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#6d4c41",
+        "pos": [
+          0.7,
+          0.07,
+          0.3
+        ],
+        "size": [
+          1.4,
+          0.03,
+          0.05
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "rakebig",
+    "name": "Obří hrábě",
+    "icon": "🌾",
+    "cat": "step",
+    "desc": "Nášlapné: větší, hrubší hrábě. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "swing",
+      "pivot": [
+        -0.5,
+        0.06,
+        0
+      ],
+      "angle": 85,
+      "impact": 0.22
+    },
+    "items": [
+      {
+        "shape": "box",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.12,
+          0.05,
+          1.1
+        ]
+      },
+      {
+        "shape": "cone",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0.1,
+          -0.45
+        ],
+        "size": [
+          0.03,
+          0.15
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0.1,
+          -0.22
+        ],
+        "size": [
+          0.03,
+          0.15
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0.1,
+          0
+        ],
+        "size": [
+          0.03,
+          0.15
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0.1,
+          0.22
+        ],
+        "size": [
+          0.03,
+          0.15
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cone",
+        "color": "#b0bec5",
+        "pos": [
+          0,
+          0.1,
+          0.45
+        ],
+        "size": [
+          0.03,
+          0.15
+        ],
+        "metal": true
+      },
+      {
+        "shape": "cylinder",
+        "color": "#a1887f",
+        "pos": [
+          1.1,
+          0.04,
+          0
+        ],
+        "size": [
+          0.035,
+          0.035,
+          2.2
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      }
+    ],
+    "step": true
+  },
+  {
+    "id": "paddle",
+    "name": "Pádlo",
+    "icon": "🛶",
+    "cat": "step",
+    "desc": "Nášlapné: pádlo plácne. Pokládá se na cestu.",
+    "hits": 1,
+    "kind": "step",
+    "params": {
+      "mech": "swing",
+      "pivot": [
+        -0.5,
+        0.04,
+        0
+      ],
+      "angle": 85,
+      "impact": 0.2
+    },
+    "items": [
+      {
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0.6,
+          0.04,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          1.2
+        ],
+        "rot": [
+          0,
+          0,
+          90
+        ]
+      },
+      {
+        "shape": "box",
+        "color": "#d7b98e",
+        "pos": [
+          1.35,
+          0.04,
+          0
+        ],
+        "size": [
+          0.4,
+          0.05,
+          0.35
         ]
       }
     ],

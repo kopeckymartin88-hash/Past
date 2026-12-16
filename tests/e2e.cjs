@@ -17,6 +17,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   const requested = []; p.on('request', (r) => requested.push(r.url()));
   await p.goto('http://localhost:8766/'); await p.waitForFunction('window.__ready', null, { timeout: 30000 });
   const G = (fn, arg) => p.evaluate(fn, arg);
+  const tool = async (id) => { const cat = await G((i) => __game.partDefs.find((d) => d.id === i).cat, id); await p.click(`.tab[data-cat="${cat}"]`); await p.click(`.tool[data-id="${id}"]`); };
   await G(() => { __game.config.notice.chance = 0; __game.config.notice.perLevel = 0; });   // běžné testy: žádná všímavá vydra (náhoda)
 
   check(['main.js', 'otter.js', 'parts.js', 'config.json', 'skins.json', 'parts.json'].every((f) => requested.some((u) => u.includes(f + '?v='))), 'soubory hry se načítají s číslem verze (po aktualizaci žádná stará cache)');
@@ -24,15 +25,15 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check(await G(() => !!__game.getBait() && __game.getBait().position.z === 0), 'návnada je nachystaná na cestě');
   check((await p.$$('.tool[data-id="bait"]')).length === 0, 'návnada není v liště nástrojů (pokládat se nedá)');
   // 1) ovládání jen myší: díly se pokládají na cestu
-  await p.click('.tool[data-id="anvil"]');
+  await tool('anvil');
   const s = await G(() => __game.worldToScreen(-4, 0, 0)); await p.mouse.move(s.x, s.y); await p.mouse.click(s.x, s.y);
   check((await G(() => __game.state.parts.length)) === 1, 'klik myší na cestu položí kovadlinu');
-  await p.click('.tool[data-id="ball"]');
+  await tool('ball');
   const off = await G(() => __game.worldToScreen(-3, 0, 3.5)); await p.mouse.click(off.x, off.y);
   check((await G(() => __game.state.parts.length)) === 1, 'mimo cestu se díl položit nedá');
   const sa = await G(() => __game.worldToScreen(-4, 1.0, 0.75)); await p.mouse.click(sa.x, sa.y, { button: 'right' });
   check((await G(() => __game.state.parts.length)) === 0, 'pravé tlačítko smaže díl');
-  await p.mouse.click(s.x, s.y); await p.click('.tool[data-id="spring"]'); await p.mouse.click((await G(() => __game.worldToScreen(5, 0, 0))).x, s.y);
+  await p.mouse.click(s.x, s.y); await tool('spring'); await p.mouse.click((await G(() => __game.worldToScreen(5, 0, 0))).x, s.y);
   check((await G(() => __game.state.parts.length)) === 2, 'na cestu jde položit víc dílů');
 
   // 2) vydra stoupne na návnadu: zastaví se, křičí, omdlí a hráč dostane 100
@@ -64,9 +65,9 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await p.click('#again').catch(() => {});
   await G(() => { __game.restart(); });
   await p.click('#start'); await G(() => { __game.state.nextSpawn = 999; });
-  await p.click('.tool[data-id="anvil"]');
+  await tool('anvil');
   await p.mouse.click((await G(() => __game.worldToScreen(-4, 0, 0))).x, (await G(() => __game.worldToScreen(-4, 0, 0))).y);
-  await p.click('.tool[data-id="spring"]');
+  await tool('spring');
   await p.mouse.click((await G(() => __game.worldToScreen(5, 0, 0))).x, (await G(() => __game.worldToScreen(5, 0, 0))).y);
   // 2c) kotva opravdu padá: výška klesá se zrychlením a úder přijde až po dopadu
   await G(() => { __game.state.timeScale = 0.15; __game.spawnOtter().root.position.x = 0.6; });
@@ -83,9 +84,9 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
 
   // 2d) nášlapná deska + síť
   await G(() => { __game.clearParts(); });
-  await p.click('.tool[data-id="plate"]');
+  await tool('plate');
   await p.mouse.click((await G(() => __game.worldToScreen(-5, 0, 0))).x, (await G(() => __game.worldToScreen(-5, 0, 0))).y);
-  await p.click('.tool[data-id="net"]');
+  await tool('net');
   await p.mouse.click((await G(() => __game.worldToScreen(-2, 0, 0))).x, (await G(() => __game.worldToScreen(-2, 0, 0))).y);
   check((await G(() => __game.state.parts.map((q) => q.userData.partId).join())) === 'plate,net', 'deska i síť jdou položit');
   await G(() => { __game.state.timeScale = 1; __game.spawnOtter().root.position.x = -6.5; });
@@ -219,7 +220,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   // 4f) všech 30 nových pastí z dat: každá se položí, spustí a dá správný počet úderů (blast: odhodí vydru)
   await G(() => { window.__mh = 0; setInterval(() => { const o = __game.state.otters[0]; if (o) window.__mh = Math.max(window.__mh, o.hits); }, 30); });
   const newDefs = await G(() => __game.partDefs.filter((d) => d.kind));
-  check(newDefs.length >= 30, `v datech je ${newDefs.length} nových pastí (aspoň 30)`);
+  check(newDefs.length >= 130, `v datech je ${newDefs.length} pastí z dat (aspoň 130)`);
   for (const d of newDefs) {
     await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
     await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 5; window.__mh = 0; __game.clearParts(); });
@@ -231,7 +232,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
     await p.waitForFunction('__game.state.firing.length === 0', null, { timeout: 30000 }).catch(() => {});
   }
   await G(() => { __game.restart(); __game.clearParts(); __game.state.timeScale = 1; });
-  await G((ids) => { ids.forEach((id, i) => __game.placePart(id, -9 + (i % 15) * 1.25, i < 15 ? -0.5 : 0.5)); }, newDefs.map((d) => d.id));
+  await G((ids) => { ids.forEach((id, i) => __game.placePart(id, -9 + (i % 15) * 1.25, i < 15 ? -0.5 : 0.5)); }, newDefs.slice(0, 30).map((d) => d.id));
   await p.screenshot({ path: path.join(out, 'hra-6-pasti.png') });
   await G(() => { __game.clearParts(); });
 

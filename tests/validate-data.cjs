@@ -44,6 +44,7 @@ const checkItems = (id, list, label) => { for (const it of list || []) {
   if (!Array.isArray(it.pos) || it.pos.length !== 3 || !it.pos.every(Number.isFinite)) fail(`díl ${id}: pos (${label})`);
 } };
 for (const p of parts) {
+  if (!p.fixed && !['drop', 'roll', 'slide', 'lob', 'fly', 'blast', 'step'].includes(p.cat)) fail(`díl ${p.id}: neplatná kategorie cat`);
   if (p.kind) {
     if (!(p.kind in KINDS)) fail(`díl ${p.id}: neznámý druh pohybu ${p.kind}`);
     if (!p.items || !p.items.length) fail(`díl ${p.id}: chybí items`);
@@ -52,7 +53,7 @@ for (const p of parts) {
     if (p.kind === 'blast' && !(p.blast && p.radius > 0)) fail(`díl ${p.id}: výbušnina potřebuje blast:true a radius`);
   } else if (!new RegExp(`\\b${p.id}\\s*\\(\\)\\s*\\{`).test(partsCode)) fail(`díl ${p.id} nemá builder v js/parts.js ani kind v datech`);
 }
-if (parts.filter((p) => !p.fixed).length < 37) fail('očekává se alespoň 37 dílů pasti');
+if (parts.filter((p) => !p.fixed).length < 137) fail('očekává se alespoň 137 dílů pasti');
 const fixed = parts.filter((p) => p.fixed);
 if (fixed.length !== 1 || fixed[0].id !== 'bait') fail('musí existovat právě jedna pevná návnada (bait, fixed)');
 if (!(config.bait.x > config.path.start && config.bait.x < config.path.end)) fail('config.bait.x musí ležet na cestě');
