@@ -10,7 +10,7 @@ const sfx = createSfx();
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => sfx.unlock());   // prohlížeč povolí zvuk až po kliknutí
 
 const load = (n) => fetch(`data/${n}.json${V}`, { cache: 'no-store' }).then((r) => r.json());
-const [config, skins, partDefs, worldData] = await Promise.all([load('config'), load('skins'), load('parts'), load('worlds')]);
+const [config, skins, partDefs, worldData, hats] = await Promise.all([load('config'), load('skins'), load('parts'), load('worlds'), load('hats')]);
 const worldFor = (level) => worldData.worlds[(level - 1) % worldData.worlds.length];   // každý level se odehrává jinde
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -20,12 +20,12 @@ const easeOut = (u) => 1 - (1 - u) * (1 - u);
 const SAVE_KEY = 'vydry-save-v1';
 let save = {}; try { save = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch { /* bez uložení */ }
 const state = {
-  coins: save.coins || 0, owned: save.owned || ['classic'], level: save.level || 1, craters: [],
+  coins: save.coins || 0, owned: save.owned || ['classic'], hats: save.hats || [], level: save.level || 1, craters: [],
   caught: 0, spawned: 0, status: 'idle', paused: false, timeScale: 1,
   nextSpawn: 0, otters: [], parts: [], firing: [], fx: [], tool: null,
 };
 sfx.muted = !!save.muted;
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned, level: state.level, muted: sfx.muted })); } catch { /* ignore */ } };
+const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned, hats: state.hats, level: state.level, muted: sfx.muted })); } catch { /* ignore */ } };
 
 // ---------- scéna ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -103,14 +103,15 @@ const bait = createPart('bait'); bait.position.set(config.bait.x, 0, 0); scene.a
 // ---------- vydry ----------
 // Životy vydry rostou s každým levelem: base + (level − 1) · perLevel úderů do omdlení (data/config.json → life)
 const lifeFor = (level) => config.life.base + (level - 1) * config.life.perLevel;
-function spawnOtter(forceSkin) {
+function spawnOtter(forceSkin, forceHat) {
   const skin = forceSkin || state.owned[Math.floor(Math.random() * state.owned.length)];
-  const wrap = createOtter({ skin, look: skins.find((s) => s.id === skin)?.look });
+  const pool = [null, ...state.hats], hatId = forceHat !== undefined ? forceHat : pool[Math.floor(Math.random() * pool.length)];   // vydra může mít koupenou čepičku
+  const wrap = createOtter({ skin, look: skins.find((s) => s.id === skin)?.look, hat: hats.find((h) => h.id === hatId) });
   const root = new THREE.Group(); root.add(wrap); root.rotation.y = Math.PI / 2; root.scale.setScalar(1.2);
   root.position.set(P.start, 0, 0); scene.add(root);
   const speed = Math.min(config.speed.max, config.speed.base + state.spawned * config.speed.step);
   state.spawned++;
-  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, bubble: null, triggered: false, stepped: new Set(), need: lifeFor(state.level), sharp: Math.random() < Math.min(config.notice.max, config.notice.chance + (state.level - 1) * config.notice.perLevel), noticed: false, guard: false, hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
+  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, hat: hatId || null, bubble: null, triggered: false, stepped: new Set(), need: lifeFor(state.level), sharp: Math.random() < Math.min(config.notice.max, config.notice.chance + (state.level - 1) * config.notice.perLevel), noticed: false, guard: false, hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
   o.ud.setEyes(1); state.otters.push(o); updateHint(); return o;
 }
 const setArms = (o, rx, ry) => o.ud.arms.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.x = rx(i); a.rotation.y = s * ry(i); });
@@ -473,27 +474,44 @@ const previews = {};
 function renderPreviews() {
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); r.setSize(180, 230);
   const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 180 / 230, 0.1, 50);
-  cam.position.set(0, 1.9, 7.5); cam.lookAt(0, 1.3, 0);
   s.add(new THREE.HemisphereLight(0xffffff, 0x886644, 1.2)); const l = new THREE.DirectionalLight(0xffffff, 1.4); l.position.set(3, 5, 6); s.add(l);
+  cam.position.set(0, 1.9, 7.5); cam.lookAt(0, 1.3, 0);
   for (const sk of skins) {
     const o = createOtter({ skin: sk.id, look: sk.look }); o.rotation.y = 0.5; o.userData.update(1); s.add(o);
     r.render(s, cam); previews[sk.id] = r.domElement.toDataURL(); s.remove(o);
   }
+  cam.position.set(0, 2.6, 4.2); cam.lookAt(0, 2.15, 0);                                  // čepičky: detail hlavy
+  for (const h of hats) {
+    const o = createOtter({ skin: 'classic', hat: h }); o.rotation.y = 0.5; o.userData.update(1); s.add(o);
+    r.render(s, cam); previews['hat:' + h.id] = r.domElement.toDataURL(); s.remove(o);
+  }
   r.dispose();
 }
 renderPreviews();
+let shopTab = 'skins';
 function renderShop() {
   $('#shop-coins').textContent = state.coins;
+  $('#shopTabs').innerHTML = '';
+  for (const [id, label] of [['skins', '🦦 Vzhledy'], ['hats', '🎩 Čepičky']]) {
+    const t = document.createElement('button'); t.className = 'tab' + (shopTab === id ? ' on' : ''); t.dataset.shoptab = id; t.textContent = label;
+    t.onclick = () => { shopTab = id; renderShop(); }; $('#shopTabs').appendChild(t);
+  }
   $('#cards').innerHTML = '';
-  for (const sk of skins) {
-    const owned = state.owned.includes(sk.id), can = state.coins >= sk.price;
+  const hatsTab = shopTab === 'hats', list = hatsTab ? hats : skins, ownedList = hatsTab ? state.hats : state.owned;
+  for (const sk of list) {
+    const owned = ownedList.includes(sk.id), can = state.coins >= sk.price;
     const c = document.createElement('div'); c.className = 'card' + (owned ? ' owned' : '');
-    c.innerHTML = `<img src="${previews[sk.id]}" alt=""><b>${sk.name}</b><small>${sk.desc}</small>`;
-    const b = document.createElement('button'); b.dataset.skin = sk.id;
+    c.innerHTML = `<img src="${previews[(hatsTab ? 'hat:' : '') + sk.id]}" alt=""><b>${sk.name}</b><small>${sk.desc}</small>`;
+    const b = document.createElement('button'); b.dataset[hatsTab ? 'hat' : 'skin'] = sk.id;
     b.textContent = owned ? 'Máš ✔' : `Koupit za ${sk.price} 🪙`; b.disabled = owned || !can;
-    b.onclick = () => { if (buy(sk.id)) renderShop(); };
+    b.onclick = () => { if ((hatsTab ? buyHat : buy)(sk.id)) renderShop(); };
     c.appendChild(b); $('#cards').appendChild(c);
   }
+}
+function buyHat(id) {
+  const h = hats.find((x) => x.id === id);
+  if (!h || state.hats.includes(id) || state.coins < h.price) return false;
+  state.coins -= h.price; state.hats.push(id); persist(); refreshHud(); return true;
 }
 function buy(id) {
   const sk = skins.find((s) => s.id === id);
@@ -508,7 +526,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 setWorld(worldFor(state.level)); updateHint();
 // pro automatické testy
 window.__game = {
-  sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
+  hats, hatIds: hats.map((h) => h.id), buyHat, sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
   skinCount: skins.length, partDefs, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };

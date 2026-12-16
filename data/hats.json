@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "tophat",
+    "name": "Cylindr",
+    "price": 80,
+    "desc": "Elegantní černý cylindr s rudou stuhou.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#1b1b1b",
+        "pos": [
+          0,
+          0.58,
+          0
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.04
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#1b1b1b",
+        "pos": [
+          0,
+          0.84,
+          0
+        ],
+        "size": [
+          0.3,
+          0.32,
+          0.5
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#b71c1c",
+        "pos": [
+          0,
+          0.68,
+          0
+        ],
+        "size": [
+          0.325,
+          0.325,
+          0.08
+        ]
+      }
+    ]
+  },
+  {
+    "id": "party",
+    "name": "Párty čepice",
+    "price": 60,
+    "desc": "Pruhovaná kuželová čepice s bambulí.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#e91e63",
+        "pos": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "torus",
+        "color": "#ffeb3b",
+        "pos": [
+          0,
+          0.75,
+          0
+        ],
+        "size": [
+          0.26,
+          0.03
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#4fc3f7",
+        "pos": [
+          0,
+          1.27,
+          0
+        ],
+        "size": [
+          0.07
+        ]
+      }
+    ]
+  },
+  {
+    "id": "propeller",
+    "name": "Vrtulka",
+    "price": 120,
+    "desc": "Barevná čepice s vrtulkou na špici.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#42a5f5",
+        "pos": [
+          0,
+          0.6,
+          0
+        ],
+        "size": [
+          0.38
+        ],
+        "scale": [
+          1,
+          0.55,
+          1
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.88,
+          0
+        ],
+        "size": [
+          0.02,
+          0.02,
+          0.2
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "box",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0.98,
+          0
+        ],
+        "size": [
+          0.7,
+          0.03,
+          0.12
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "box",
+        "color": "#fdd835",
+        "pos": [
+          0,
+          0.99,
+          0
+        ],
+        "size": [
+          0.12,
+          0.03,
+          0.7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crown",
+    "name": "Koruna",
+    "price": 500,
+    "desc": "Zlatá koruna s drahokamy.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#ffc107",
+        "pos": [
+          0,
+          0.66,
+          0
+        ],
+        "size": [
+          0.32,
+          0.28,
+          0.16
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#ffc107",
+        "pos": [
+          0.3,
+          0.84,
+          0.0
+        ],
+        "size": [
+          0.06,
+          0.2
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#ffc107",
+        "pos": [
+          0.15005132237912103,
+          0.84,
+          0.25977798338634683
+        ],
+        "size": [
+          0.06,
+          0.2
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#ffc107",
+        "pos": [
+          -0.14989733768184726,
+          0.84,
+          0.25986686621401783
+        ],
+        "size": [
+          0.06,
+          0.2
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#ffc107",
+        "pos": [
+          -0.29999994731425994,
+          0.84,
+          0.00017779606652983617
+        ],
+        "size": [
+          0.06,
+          0.2
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#ffc107",
+        "pos": [
+          -0.15020525437262833,
+          0.84,
+          -0.25968900931470706
+        ],
+        "size": [
+          0.06,
+          0.2
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#ffc107",
+        "pos": [
+          0.14974330033489228,
+          0.84,
+          -0.2599556577665011
+        ],
+        "size": [
+          0.06,
+          0.2
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0.68,
+          0.3
+        ],
+        "size": [
+          0.05
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#1e88e5",
+        "pos": [
+          0.28,
+          0.68,
+          0.1
+        ],
+        "size": [
+          0.05
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cowboy",
+    "name": "Kovbojský klobouk",
+    "price": 150,
+    "desc": "Široký klobouk z Divokého západu.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0.6,
+          0
+        ],
+        "size": [
+          0.62,
+          0.62,
+          0.05
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#8d6e63",
+        "pos": [
+          0,
+          0.78,
+          0
+        ],
+        "size": [
+          0.3,
+          0.38,
+          0.32
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "torus",
+        "color": "#5d4037",
+        "pos": [
+          0,
+          0.65,
+          0
+        ],
+        "size": [
+          0.37,
+          0.025
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wizard",
+    "name": "Kouzelnický klobouk",
+    "price": 200,
+    "desc": "Špičatý klobouk plný hvězd.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#4527a0",
+        "pos": [
+          0,
+          0.6,
+          0
+        ],
+        "size": [
+          0.6,
+          0.6,
+          0.04
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#4527a0",
+        "pos": [
+          0,
+          1.05,
+          0
+        ],
+        "size": [
+          0.38,
+          0.9
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#ffd600",
+        "pos": [
+          0.1,
+          0.85,
+          0.3
+        ],
+        "size": [
+          0.05
+        ],
+        "emissive": "#ffab00"
+      }
+    ]
+  },
+  {
+    "id": "beanie",
+    "name": "Zimní čepice",
+    "price": 70,
+    "desc": "Pletená čepice s bambulí.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#e53935",
+        "pos": [
+          0,
+          0.6,
+          0
+        ],
+        "size": [
+          0.4
+        ],
+        "scale": [
+          1,
+          0.7,
+          1
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "torus",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.55,
+          0
+        ],
+        "size": [
+          0.38,
+          0.07
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.95,
+          0
+        ],
+        "size": [
+          0.12
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sombrero",
+    "name": "Sombrero",
+    "price": 180,
+    "desc": "Obrovské mexické sombrero.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#f9a825",
+        "pos": [
+          0,
+          0.58,
+          0
+        ],
+        "size": [
+          0.9,
+          0.9,
+          0.04
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#f9a825",
+        "pos": [
+          0,
+          0.78,
+          0
+        ],
+        "size": [
+          0.25,
+          0.4,
+          0.3
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "torus",
+        "color": "#c62828",
+        "pos": [
+          0,
+          0.66,
+          0
+        ],
+        "size": [
+          0.34,
+          0.035
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flowerpot",
+    "name": "Květináč",
+    "price": 90,
+    "desc": "Květináč s růžovou kytkou.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#bf6a3b",
+        "pos": [
+          0,
+          0.72,
+          0
+        ],
+        "size": [
+          0.3,
+          0.22,
+          0.35
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#5d4037",
+        "pos": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          0.28,
+          0.28,
+          0.04
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#388e3c",
+        "pos": [
+          0,
+          1.05,
+          0
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.3
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#f06292",
+        "pos": [
+          0,
+          1.25,
+          0
+        ],
+        "size": [
+          0.16
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cone",
+    "name": "Dopravní kužel",
+    "price": 110,
+    "desc": "Oranžový výstražný kužel.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#ff6d00",
+        "pos": [
+          0,
+          0.97,
+          0
+        ],
+        "size": [
+          0.32,
+          0.8
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "torus",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.95,
+          0
+        ],
+        "size": [
+          0.2,
+          0.04
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "box",
+        "color": "#ff6d00",
+        "pos": [
+          0,
+          0.58,
+          0
+        ],
+        "size": [
+          0.7,
+          0.05,
+          0.7
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bunny",
+    "name": "Králičí uši",
+    "price": 130,
+    "desc": "Dlouhé měkké uši.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#f8bbd0",
+        "pos": [
+          0.17,
+          1.05,
+          0
+        ],
+        "size": [
+          0.14
+        ],
+        "scale": [
+          0.6,
+          2.6,
+          0.4
+        ],
+        "mirror": true
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#fafafa",
+        "pos": [
+          0.17,
+          1.0,
+          0
+        ],
+        "size": [
+          0.17
+        ],
+        "scale": [
+          0.6,
+          2.6,
+          0.4
+        ],
+        "mirror": true
+      }
+    ]
+  },
+  {
+    "id": "devil",
+    "name": "Ďáblíci",
+    "price": 140,
+    "desc": "Malé rudé rohy.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#d32f2f",
+        "pos": [
+          0.2,
+          0.78,
+          0.05
+        ],
+        "size": [
+          0.09,
+          0.35
+        ],
+        "rot": [
+          0,
+          0,
+          -15
+        ],
+        "mirror": true,
+        "emissive": "#7f0000"
+      }
+    ]
+  },
+  {
+    "id": "halo",
+    "name": "Svatozář",
+    "price": 250,
+    "desc": "Zářící svatozář nad hlavou.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "torus",
+        "color": "#fff176",
+        "pos": [
+          0,
+          1.0,
+          0
+        ],
+        "size": [
+          0.3,
+          0.04
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ],
+        "emissive": "#ffee58"
+      }
+    ]
+  },
+  {
+    "id": "catears",
+    "name": "Kočičí uši",
+    "price": 100,
+    "desc": "Špičaté ouška s čelenkou.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "torus",
+        "color": "#424242",
+        "pos": [
+          0,
+          0.55,
+          0
+        ],
+        "size": [
+          0.4,
+          0.03
+        ],
+        "rot": [
+          90,
+          0,
+          0
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#424242",
+        "pos": [
+          0.22,
+          0.8,
+          0
+        ],
+        "size": [
+          0.13,
+          0.28
+        ],
+        "mirror": true
+      }
+    ]
+  },
+  {
+    "id": "umbrella",
+    "name": "Deštníček",
+    "price": 160,
+    "desc": "Malý barevný deštník na čepici.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#fdd835",
+        "pos": [
+          0,
+          0.8,
+          0
+        ],
+        "size": [
+          0.02,
+          0.02,
+          0.45
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#e53935",
+        "pos": [
+          0,
+          1.1,
+          0
+        ],
+        "size": [
+          0.6,
+          0.3
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#1e88e5",
+        "pos": [
+          0,
+          1.2,
+          0
+        ],
+        "size": [
+          0.4,
+          0.2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pancake",
+    "name": "Palačinky",
+    "price": 60,
+    "desc": "Hromádka palačinek s javorovým sirupem.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#e0a458",
+        "pos": [
+          0,
+          0.62,
+          0
+        ],
+        "size": [
+          0.38,
+          0.38,
+          0.08
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#d99a4e",
+        "pos": [
+          0,
+          0.7,
+          0
+        ],
+        "size": [
+          0.36,
+          0.36,
+          0.08
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#e0a458",
+        "pos": [
+          0,
+          0.78,
+          0
+        ],
+        "size": [
+          0.34,
+          0.34,
+          0.08
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#8d4b12",
+        "pos": [
+          0,
+          0.86,
+          0
+        ],
+        "size": [
+          0.12
+        ],
+        "scale": [
+          1,
+          0.5,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pirateh",
+    "name": "Pirátská trojcípka",
+    "price": 220,
+    "desc": "Černý trojcípý klobouk s lebkou.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "box",
+        "color": "#212121",
+        "pos": [
+          0,
+          0.64,
+          0
+        ],
+        "size": [
+          0.9,
+          0.12,
+          0.6
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.66,
+          0.32
+        ],
+        "size": [
+          0.07
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viking",
+    "name": "Vikingská helma",
+    "price": 170,
+    "desc": "Kovová helma s rohy.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#9e9e9e",
+        "pos": [
+          0,
+          0.5,
+          0
+        ],
+        "size": [
+          0.44
+        ],
+        "scale": [
+          1,
+          0.6,
+          1
+        ],
+        "metal": true
+      },
+      {
+        "on": "head",
+        "shape": "cone",
+        "color": "#f5f5dc",
+        "pos": [
+          0.42,
+          0.72,
+          0
+        ],
+        "size": [
+          0.08,
+          0.4
+        ],
+        "rot": [
+          0,
+          0,
+          -35
+        ],
+        "mirror": true
+      }
+    ]
+  },
+  {
+    "id": "cherry",
+    "name": "Višnička",
+    "price": 50,
+    "desc": "Malá červená višnička na hlavě.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#c62828",
+        "pos": [
+          0,
+          0.7,
+          0
+        ],
+        "size": [
+          0.16
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#388e3c",
+        "pos": [
+          0,
+          0.9,
+          0
+        ],
+        "size": [
+          0.01,
+          0.01,
+          0.25
+        ],
+        "rot": [
+          0,
+          0,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chefhat",
+    "name": "Kuchařská čepice",
+    "price": 100,
+    "desc": "Vysoká bílá kuchařská čepice.",
+    "items": [
+      {
+        "on": "head",
+        "shape": "cylinder",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.7,
+          0
+        ],
+        "size": [
+          0.33,
+          0.3,
+          0.3
+        ]
+      },
+      {
+        "on": "head",
+        "shape": "sphere",
+        "color": "#fafafa",
+        "pos": [
+          0,
+          0.95,
+          0
+        ],
+        "size": [
+          0.38
+        ],
+        "scale": [
+          1,
+          0.7,
+          1
+        ]
+      }
+    ]
+  }
+]

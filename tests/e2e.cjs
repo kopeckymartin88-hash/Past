@@ -295,6 +295,18 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check(await G(() => __game.state.owned.includes('scientist') && __game.state.coins === __game.state.coins), 'koupený vědec je ve sbírce');
   check((await G(() => __game.state.coins)) === coins - 200, 'nákup stál 200 penízků');
   await p.click('#shopClose');
+  // 5b) čepičky v obchodě
+  await G(() => { __game.addCoins(2000); __game.state.timeScale = 1; });
+  await p.click('#shopBtn'); await p.waitForSelector('#cards .card'); await p.click('button[data-shoptab="hats"]');
+  check((await p.$$('#cards .card')).length === (await G(() => __game.hatIds.length)) && (await G(() => __game.hatIds.length)) >= 20, 'v obchodě je záložka Čepičky se všemi čepičkami (aspoň 20)');
+  await p.screenshot({ path: path.join(out, 'hra-15-cepicky.png') });
+  const c5 = await G(() => __game.state.coins), pr = await G(() => __game.hats.find((h) => h.id === 'crown').price);
+  await p.click('button[data-hat="crown"]');
+  check(await G((x) => __game.state.hats.includes('crown') && __game.state.coins === x[0] - x[1], [c5, pr]), 'koupená koruna je ve sbírce a stála svou cenu');
+  await p.click('#shopClose');
+  await G(() => { __game.restart(); });
+  check(await G(() => { const o = __game.spawnOtter('classic', 'crown'); return o.hat === 'crown'; }), 'vydra se může objevit s koupenou čepičkou');
+  await G(() => { __game.restart(); });
   // 6) všechny vzhledy se dají vykreslit
   await G(() => { __game.addCoins(9000); __game.restart(); __game.state.timeScale = 0.0001; });
   await G(() => { const ids = __game.skinIds; ids.forEach((s) => __game.buy(s));

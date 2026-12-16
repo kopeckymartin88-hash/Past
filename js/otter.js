@@ -5,7 +5,7 @@ import * as THREE from '../vendor/three.module.js';
 export const HELMET_COLOR = 0x8fd3ff;
 export const HEAD_BASE = 1.15; // základní náklon hlavy (vydra stojí vzpřímeně)
 
-export function createOtter({ skin = 'classic', look = null } = {}) {
+export function createOtter({ skin = 'classic', look = null, hat = null } = {}) {
   const g = new THREE.Group();
   const fur = new THREE.MeshStandardMaterial({ color: 0x8a5a33, roughness: 0.9 });
   const belly = new THREE.MeshStandardMaterial({ color: 0xd9b48a, roughness: 0.9 });
@@ -186,13 +186,12 @@ export function createOtter({ skin = 'classic', look = null } = {}) {
   }
 
   // ---- obecný vzhled z dat: skin.look = { coat, items:[{on, shape, color, pos, size, rot, scale, mirror, metal, emissive, opacity}] } ----
-  if (look) {
-    const frames = { head, body: bodyFrame };
-    if (look.coat) coat(parseInt(look.coat.replace('#', ''), 16));
-    const geo = { sphere: (z) => new THREE.SphereGeometry(z[0], 16, 12), cone: (z) => new THREE.ConeGeometry(z[0], z[1], 16),
-      cylinder: (z) => new THREE.CylinderGeometry(z[0], z[1], z[2], 18), box: (z) => new THREE.BoxGeometry(z[0], z[1], z[2]),
-      torus: (z) => new THREE.TorusGeometry(z[0], z[1], 8, 24), ring: (z) => new THREE.TorusGeometry(z[0], z[1], 8, 24) };
-    for (const it of look.items || []) {
+  const frames = { head, body: bodyFrame };
+  const geo = { sphere: (z) => new THREE.SphereGeometry(z[0], 16, 12), cone: (z) => new THREE.ConeGeometry(z[0], z[1], 16),
+    cylinder: (z) => new THREE.CylinderGeometry(z[0], z[1], z[2], 18), box: (z) => new THREE.BoxGeometry(z[0], z[1], z[2]),
+    torus: (z) => new THREE.TorusGeometry(z[0], z[1], 8, 24), ring: (z) => new THREE.TorusGeometry(z[0], z[1], 8, 24) };
+  const place = (items) => {
+    for (const it of items || []) {
       for (const sgn of it.mirror ? [1, -1] : [1]) {
         const m = new THREE.MeshStandardMaterial({ color: parseInt(it.color.replace('#', ''), 16), roughness: it.metal ? 0.3 : 0.7, metalness: it.metal ? 0.8 : 0,
           transparent: it.opacity != null, opacity: it.opacity ?? 1, emissive: it.emissive ? parseInt(it.emissive.replace('#', ''), 16) : 0x000000 });
@@ -204,7 +203,9 @@ export function createOtter({ skin = 'classic', look = null } = {}) {
         frames[it.on || 'head'].add(mesh);
       }
     }
-  }
+  };
+  if (look) { if (look.coat) coat(parseInt(look.coat.replace('#', ''), 16)); place(look.items); }
+  if (hat) place(hat.items);                                            // čepička (obchod, data/hats.json) leží navíc na helmě
 
   // vzpřímit: tělo svisle, hlava dopředu
   const wrap = new THREE.Group();

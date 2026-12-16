@@ -61,6 +61,10 @@ for (const p of parts.filter((x) => !x.fixed)) if (!(p.hits >= 1)) fail(`díl ${
 if (parts.filter((x) => !x.fixed).reduce((n, p) => n + p.hits, 0) < config.life.base) fail('dílů pasti je dohromady méně než config.life.base');
 if (parts.filter((p) => !p.fixed).length < 1) fail('musí existovat alespoň jeden díl pasti k pokládání');
 
+const hats = read('data/hats.json');
+if (hats.length < 20) fail('data/hats.json: aspoň 20 čepiček');
+if (new Set(hats.map((h) => h.id)).size !== hats.length) fail('čepičky: duplicitní id');
+for (const h of hats) { if (!(h.price > 0)) fail(`čepička ${h.id}: cena`); if (!h.items?.length) fail(`čepička ${h.id}: items`); checkItems(h.id, h.items, 'čepička'); }
 const worlds = read('data/worlds.json'), hexRe = /^#[0-9a-f]{6}$/i;
 if (!worlds.worlds || worlds.worlds.length < 8) fail('data/worlds.json: aspoň 8 světů');
 for (const w of worlds.worlds || []) {
