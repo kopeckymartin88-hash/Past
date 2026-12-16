@@ -35,3 +35,6 @@ Screenshoty z testů se ukládají do `docs/`.
 
 ### Nové vzhledy z dat
 Vzhled může být popsán čistě v `data/skins.json` přes `look` (`coat` + seznam `items` z tvarů sphere/cone/cylinder/box/torus/ring na hlavě nebo těle) – bez zásahu do kódu. Granát vybuchuje tam, kde leží (dosah odhození = `radius` v `data/parts.json`).
+
+### Pasti z dat (38 dílů)
+Díl v `data/parts.json` může mít `kind` (drop, roll, lob, fly, blast, step), `params`, `items` (tvary) a `base` (pevné části) – nová past se tak přidá bez kódu. Nášlapné díly mají `step:true` + `params.mech` (pop/snap/swing), výbušniny `blast:true` + `radius`. `hits` = počet úderů (těžké díly 2).

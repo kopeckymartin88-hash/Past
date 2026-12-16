@@ -205,6 +205,26 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await p.waitForFunction('__game.state.otters.length === 0', null, { timeout: 60000 });
   await G(() => { __game.restart(); });
 
+
+  // 4f) všech 30 nových pastí z dat: každá se položí, spustí a dá správný počet úderů (blast: odhodí vydru)
+  await G(() => { window.__mh = 0; setInterval(() => { const o = __game.state.otters[0]; if (o) window.__mh = Math.max(window.__mh, o.hits); }, 30); });
+  const newDefs = await G(() => __game.partDefs.filter((d) => d.kind));
+  check(newDefs.length >= 30, `v datech je ${newDefs.length} nových pastí (aspoň 30)`);
+  for (const d of newDefs) {
+    await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
+    await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 5; window.__mh = 0; __game.clearParts(); });
+    const px = d.blast ? 0.8 : -1;
+    await G(([id, x]) => { __game.placePart(id, x, 0); __game.spawnOtter().root.position.x = -3; }, [d.id, px]);
+    await p.waitForFunction(d.blast ? '__game.state.caught >= 1' : `window.__mh >= ${d.hits}`, null, { timeout: 40000 }).catch(() => {});
+    const ok = await G((dd) => dd.blast ? __game.state.caught >= 1 : window.__mh === dd.hits, d);
+    check(ok, `past „${d.name}“ (${d.kind}${d.step ? ', nášlapná' : ''}): ${d.blast ? 'odhodila vydru' : d.hits + ' úder(y)'}`);
+    await p.waitForFunction('__game.state.firing.length === 0', null, { timeout: 30000 }).catch(() => {});
+  }
+  await G(() => { __game.restart(); __game.clearParts(); __game.state.timeScale = 1; });
+  await G((ids) => { ids.forEach((id, i) => __game.placePart(id, -9 + (i % 15) * 1.25, i < 15 ? -0.5 : 0.5)); }, newDefs.map((d) => d.id));
+  await p.screenshot({ path: path.join(out, 'hra-6-pasti.png') });
+  await G(() => { __game.clearParts(); });
+
   // 5) obchod: nákup nového vzhledu za penízky
   await G(() => { __game.state.timeScale = 1; });
   const coins = await G(() => __game.state.coins); check(coins >= 800, `po zastavených vydrách je ${coins} penízků`);

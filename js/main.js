@@ -262,7 +262,7 @@ function constrain(def, x, z) {
 function placePart(id, x, z) {
   const def = partDefs.find((p) => p.id === id); if (!def) return null;
   const pos = constrain(def, x, z); if (!pos) return null;
-  const part = createPart(id); part.position.set(pos.x, 0, pos.z); part.userData.snap = snapshot(part); scene.add(part); state.parts.push(part);
+  const part = createPart(id, def); part.position.set(pos.x, 0, pos.z); part.userData.snap = snapshot(part); scene.add(part); state.parts.push(part);
   updateHint(); return part;
 }
 function disposeObj(obj) { scene.remove(obj); obj.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }
@@ -358,7 +358,7 @@ renderer.domElement.addEventListener('pointermove', (e) => {
   if (!pos) { if (ghost) ghost.visible = false; renderer.domElement.style.cursor = 'not-allowed'; return; }
   renderer.domElement.style.cursor = 'crosshair';
   if (!ghost) {
-    ghost = createPart(state.tool);
+    ghost = createPart(state.tool, def);
     ghost.traverse((m) => { if (m.material) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = 0.5; m.castShadow = false; } });
     scene.add(ghost);
   }
@@ -425,7 +425,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 refreshHud(); updateHint();
 // pro automatické testy
 window.__game = {
-  skinCount: skins.length, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
+  skinCount: skins.length, partDefs, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };
 window.__ready = true;

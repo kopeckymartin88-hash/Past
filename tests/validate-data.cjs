@@ -36,7 +36,23 @@ for (const s of skins) {
   } else if (s.id !== 'classic' && !src('js/otter.js').includes(`skin === '${s.id}'`)) fail(`skin ${s.id} nemá ani look, ani kód v js/otter.js`);
 }
 const partsCode = src('js/parts.js');
-for (const p of parts) if (!new RegExp(`\\b${p.id}\\s*\\(\\)\\s*\\{`).test(partsCode)) fail(`díl ${p.id} nemá builder v js/parts.js`);
+const KINDS = { drop: 0, roll: 0, lob: 0, fly: 0, blast: 0, step: 0 }, SIZES = { sphere: 1, cone: 2, cylinder: 3, box: 3, torus: 2 };
+const checkItems = (id, list, label) => { for (const it of list || []) {
+  if (!SIZES[it.shape]) fail(`díl ${id}: neznámý tvar ${it.shape} (${label})`);
+  else if (!Array.isArray(it.size) || it.size.length !== SIZES[it.shape] || !it.size.every(Number.isFinite)) fail(`díl ${id}: ${it.shape} chce ${SIZES[it.shape]} čísla size (${label})`);
+  if (!/^#[0-9a-f]{6}$/i.test(it.color || '')) fail(`díl ${id}: color (${label})`);
+  if (!Array.isArray(it.pos) || it.pos.length !== 3 || !it.pos.every(Number.isFinite)) fail(`díl ${id}: pos (${label})`);
+} };
+for (const p of parts) {
+  if (p.kind) {
+    if (!(p.kind in KINDS)) fail(`díl ${p.id}: neznámý druh pohybu ${p.kind}`);
+    if (!p.items || !p.items.length) fail(`díl ${p.id}: chybí items`);
+    checkItems(p.id, p.items, 'items'); checkItems(p.id, p.base, 'base');
+    if (p.kind === 'step' && (!p.step || !['pop', 'snap', 'swing'].includes(p.params?.mech))) fail(`díl ${p.id}: nášlapný díl potřebuje step:true a params.mech pop/snap/swing`);
+    if (p.kind === 'blast' && !(p.blast && p.radius > 0)) fail(`díl ${p.id}: výbušnina potřebuje blast:true a radius`);
+  } else if (!new RegExp(`\\b${p.id}\\s*\\(\\)\\s*\\{`).test(partsCode)) fail(`díl ${p.id} nemá builder v js/parts.js ani kind v datech`);
+}
+if (parts.filter((p) => !p.fixed).length < 37) fail('očekává se alespoň 37 dílů pasti');
 const fixed = parts.filter((p) => p.fixed);
 if (fixed.length !== 1 || fixed[0].id !== 'bait') fail('musí existovat právě jedna pevná návnada (bait, fixed)');
 if (!(config.bait.x > config.path.start && config.bait.x < config.path.end)) fail('config.bait.x musí ležet na cestě');

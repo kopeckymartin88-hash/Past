@@ -206,8 +206,167 @@ export const BUILDERS = {
   },
 };
 
-export function createPart(id) {
-  const g = BUILDERS[id]();
+
+// ---------- Díly z dat (data/parts.json: kind + params + items) ----------
+// Díl je popsán daty: `items` (tvary: sphere[r] cone[r,h] cylinder[rTop,rBot,h] box[w,h,d] torus[R,tube]), `base` (pevné části) a `params`.
+// Druhy pohybu (kind): drop (padá a rázová vlna), roll (kutálí/klouže po zemi), lob (letí obloukem), fly (letí rovně),
+// blast (vybuchne na místě), step (nášlapný: pop / snap / swing). Poloha dílu nikdy nerozhoduje, jestli past funguje.
+const hex = (c) => parseInt(c.replace('#', ''), 16);
+const SHAPES = {
+  sphere: (z) => new THREE.SphereGeometry(z[0], 16, 12), cone: (z) => new THREE.ConeGeometry(z[0], z[1], 14),
+  cylinder: (z) => new THREE.CylinderGeometry(z[0], z[1], z[2], 18), box: (z) => new THREE.BoxGeometry(z[0], z[1], z[2]),
+  torus: (z) => new THREE.TorusGeometry(z[0], z[1], 8, 24),
+};
+function build(parent, list = []) {                      // vrací materiály (kvůli blikání výbušnin)
+  const mats = [];
+  for (const it of list) {
+    const m = new THREE.MeshStandardMaterial({ color: hex(it.color), roughness: it.metal ? 0.3 : 0.7, metalness: it.metal ? 0.8 : 0,
+      emissive: it.emissive ? hex(it.emissive) : 0x000000, transparent: it.opacity != null, opacity: it.opacity ?? 1 });
+    mats.push(m);
+    for (const sgn of it.mirror ? [1, -1] : [1]) {
+      const mesh = mk(SHAPES[it.shape](it.size), m, 0, 0, 0, parent);
+      const p = it.pos || [0, 0, 0], r = (it.rot || [0, 0, 0]).map((d) => d * Math.PI / 180);
+      mesh.position.set(p[0], p[1], p[2] * sgn); mesh.rotation.set(r[0] * sgn, r[1] * sgn, r[2]);
+      if (it.scale) mesh.scale.set(...it.scale);
+    }
+  }
+  return mats;
+}
+const waveRing = (g, color = 0xffffff) => {
+  const w = new THREE.Mesh(new THREE.RingGeometry(0.93, 1, 48), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+  w.rotation.x = -Math.PI / 2; w.position.y = 0.06; w.visible = false; g.add(w); return w;
+};
+const yaw = (d) => Math.atan2(-d.z, d.x);                // předmět míří po ose +x → natočit k vydře
+
+const KINDS = {
+  drop(d) {
+    const p = d.params || {}, g = new THREE.Group(); build(g, d.base);
+    const H = p.height ?? 2, Tf = Math.sqrt((2 * H) / GRAV), SPEED = p.wave ?? 7;
+    let rope = null;
+    if (p.gallows) { gallows(g, H + 1); rope = mk(new THREE.CylinderGeometry(0.02, 0.02, 0.8, 6), mat(0x444444), 0, H + 0.6, 0, g); }
+    const a = new THREE.Group(); a.position.y = H; g.add(a); build(a, d.items);
+    if (!p.gallows) {                                    // padá z nebe: v klidu je vidět jen značka dopadu
+      a.visible = false;
+      const mark = mk(new THREE.CylinderGeometry(0.4, 0.4, 0.02, 24), mat(0x37474f, { transparent: true, opacity: 0.55 }), 0, 0.01, 0, g);
+      mark.castShadow = false; mk(new THREE.TorusGeometry(0.25, 0.03, 6, 20), mat(0xffb300), 0, 0.03, 0, g).rotation.x = Math.PI / 2;
+    }
+    const wave = waveRing(g, p.waveColor ? hex(p.waveColor) : 0xffffff);
+    g.userData.impact = (c) => Tf + c.dist / SPEED;
+    g.userData.fire = (t, c) => {
+      if (rope) rope.visible = t < 0.08;
+      if (!p.gallows) a.visible = true;
+      if (t < Tf) { a.position.y = H - 0.5 * GRAV * t * t; a.rotation.z = Math.sin(t * 18) * 0.05 * (1 - t / Tf); return; }
+      const tb = t - Tf, k = Math.exp(-tb * 12);
+      a.position.y = Math.abs(Math.sin(tb * 11)) * 0.25 * Math.exp(-tb * 5.5); a.rotation.z = 0; a.scale.set(1 + 0.15 * k, 1 - 0.22 * k, 1);
+      const r = SPEED * tb, R = c.dist + 1.2;
+      wave.visible = r < R; wave.scale.setScalar(Math.max(0.01, r)); wave.material.opacity = Math.max(0, 0.85 * (1 - r / R));
+    };
+    return g;
+  },
+
+  roll(d) {                                              // kutálí se (spin) nebo klouže (spin:false, orient:true) k vydře a po nárazu odskočí
+    const p = d.params || {}, g = new THREE.Group(); build(g, d.base);
+    const r = p.r ?? 0.45, A = p.accel ?? 7, reach = p.reach ?? 0.8, spin = p.spin !== false;
+    const b = new THREE.Group(); b.position.y = r; g.add(b); build(b, d.items);
+    const stop = (c) => Math.max(c.dist - reach, 0.01);
+    g.userData.impact = (c) => Math.sqrt((2 * stop(c)) / A);
+    g.userData.fire = (t, c) => {
+      const base = baseOf(g), S = stop(c), T = Math.sqrt((2 * S) / A), dd = c.dir;
+      const s = t < T ? 0.5 * A * t * t : S - 0.5 * (1 - Math.exp(-(t - T) * 5));
+      g.position.set(base.x + dd.x * s, base.y, base.z + dd.z * s);
+      b.position.y = r + (t > T ? Math.abs(Math.sin((t - T) * 10)) * 0.35 * Math.exp(-(t - T) * 5) : 0);
+      const q = new THREE.Quaternion();
+      if (spin) q.setFromAxisAngle(new THREE.Vector3(dd.z, 0, -dd.x), s / r);
+      if (p.orient) q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw(dd)));
+      b.quaternion.copy(q);
+    };
+    return g;
+  },
+
+  lob(d) {                                               // odmrští se a letí obloukem k vydře
+    const p = d.params || {}, g = new THREE.Group(); build(g, d.base);
+    const y0 = p.y0 ?? 0.7, arc = p.arc ?? 1.2, Tw = p.windup ?? 0.3, rest = p.rest ?? 0.2, flight = (c) => (p.flight ?? 0.55) + 0.04 * c.dist;
+    const top = new THREE.Group(); top.position.y = y0; g.add(top); build(top, d.items);
+    g.userData.impact = (c) => Tw + flight(c);
+    g.userData.fire = (t, c) => {
+      if (t < Tw) { const k = Math.sin((t / Tw) * Math.PI / 2); top.scale.y = 1 - 0.2 * k; top.position.y = y0 - 0.08 * k; return; }
+      top.scale.set(1, 1, 1);
+      const tf = t - Tw, F = flight(c), u = clamp01(tf / F);
+      if (u < 1) { top.position.set(c.dx * u, y0 * (1 - u) + 0.9 * u + arc * 4 * u * (1 - u), c.dz * u); top.rotation.set(tf * (p.spin ?? 6), tf * (p.spin ?? 6) * 0.5, 0); }
+      else {
+        const tb = tf - F; top.position.set(c.dx, Math.max(rest, 0.9 - 6 * tb * tb), c.dz); top.rotation.set(0, 0, 0);
+        if (p.splat) top.scale.set(1.35, 0.45, 1.35);
+      }
+    };
+    return g;
+  },
+
+  fly(d) {                                               // letí rovně nízko nad zemí (předmět míří po +x), po zásahu spadne
+    const p = d.params || {}, g = new THREE.Group(); build(g, d.base);
+    const h = p.h ?? 0.9, V = p.speed ?? 12, T0 = p.windup ?? 0.25, reach = p.reach ?? 0.6;
+    const b = new THREE.Group(); b.position.y = h; g.add(b); const inner = new THREE.Group(); b.add(inner); build(inner, d.items);
+    const stop = (c) => Math.max(c.dist - reach, 0.01);
+    g.userData.impact = (c) => T0 + stop(c) / V;
+    g.userData.fire = (t, c) => {
+      const S = stop(c), T = S / V, dd = c.dir; b.rotation.y = yaw(dd);
+      if (t < T0) { b.position.set(0, h, 0); inner.position.x = -0.12 * Math.sin((t / T0) * Math.PI / 2); return; }
+      const tf = t - T0, s = Math.min(S, V * tf), u = S ? s / S : 1;
+      b.position.set(dd.x * s, h * (1 - u) + 0.9 * u, dd.z * s); inner.position.x = 0;
+      if (p.spin) inner.rotation.y = tf * p.spin;
+      if (tf > T) { const tb = tf - T; b.position.y = Math.max(0.1, 0.9 - 6 * tb * tb); b.rotation.z = -Math.min(1.2, tb * 4); }
+    };
+    return g;
+  },
+
+  blast(d) {                                             // vybuchne na svém místě (jako granát): díra + odhození v dosahu d.radius
+    const p = d.params || {}, g = new THREE.Group(); build(g, d.base);
+    const FUSE = p.fuse ?? 0.7, R = d.radius ?? 2.4, y0 = p.y0 ?? 0.3, col = p.color ? hex(p.color) : 0xff9800;
+    const b = new THREE.Group(); b.position.y = y0; g.add(b); const mats = build(b, d.items);
+    const fire = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, depthWrite: false }));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff59d, transparent: true, opacity: 0, depthWrite: false }));
+    const blast = waveRing(g); fire.position.y = core.position.y = 0.9;
+    for (const o of [fire, core]) { o.visible = false; g.add(o); }
+    g.userData.impact = () => FUSE;
+    g.userData.fire = (t, c) => {
+      const tb = t - FUSE;
+      if (tb < 0) { b.position.y = y0 + Math.abs(Math.sin(t * 9)) * 0.04; b.rotation.z = Math.sin(t * 30) * 0.06; mats.forEach((m) => m.emissive.setHex(t > 0.1 && Math.floor(t * 14) % 2 ? 0xff1100 : 0x000000)); return; }
+      b.visible = false;
+      const e = easeOut(clamp01(tb / 0.3)), fade = Math.max(0, 1 - tb / 0.6), sc = R * 0.8;
+      fire.visible = core.visible = fade > 0; blast.visible = fade > 0;
+      fire.scale.setScalar(Math.max(0.01, sc * e)); fire.material.opacity = 0.85 * fade;
+      core.scale.setScalar(Math.max(0.01, sc * 0.8 * e)); core.material.opacity = fade;
+      blast.scale.setScalar(Math.max(0.01, (c.blastR || R) * e)); blast.material.opacity = 0.8 * fade;
+    };
+    return g;
+  },
+
+  step(d) {                                              // nášlapný díl: spustí se sám, když na něj vydra stoupne (mech: pop | snap | swing)
+    const p = d.params || {}, g = new THREE.Group(); build(g, d.base);
+    g.userData.step = true;
+    const T = p.impact ?? 0.15;
+    if (p.mech === 'pop') {                              // vyskočí ze země
+      const up = new THREE.Group(); up.position.y = -(p.rise ?? 0.8); g.add(up); build(up, d.items);
+      g.userData.impact = () => T;
+      g.userData.fire = (t) => { const k = t < T ? easeOut(t / T) : 1 - clamp01((t - 0.55) / 0.4); up.position.y = -(p.rise ?? 0.8) * (1 - k); };
+    } else if (p.mech === 'snap') {                      // dvě čelisti se sklapnou (druhá je zrcadlově obrácená)
+      const gap = p.gap ?? 0.4, open = p.open ?? 1.3;
+      const A = new THREE.Group(); A.position.z = gap; g.add(A); build(A, d.items);
+      const B = new THREE.Group(); B.position.z = -gap; B.scale.z = -1; g.add(B); build(B, d.items);
+      A.rotation.x = open; B.rotation.x = -open;
+      g.userData.impact = () => T;
+      g.userData.fire = (t) => { const k = t < T ? 1 - easeOut(t / T) : Math.abs(Math.sin((t - T) * 12)) * 0.1 * Math.exp(-(t - T) * 5); A.rotation.x = open * k; B.rotation.x = -open * k; };
+    } else {                                             // swing: rameno (hrábě) se překlopí kolem čepu
+      const arm = new THREE.Group(); arm.position.set(...(p.pivot || [0, 0.05, 0])); g.add(arm); build(arm, d.items);
+      const ang = (p.angle ?? 80) * Math.PI / 180;
+      g.userData.impact = () => T;
+      g.userData.fire = (t) => { arm.rotation.z = t < T ? ang * easeOut(t / T) ** 2 : ang * (1 + 0.08 * Math.sin((t - T) * 14) * Math.exp(-(t - T) * 4)); };
+    }
+    return g;
+  },
+};
+
+export function createPart(id, def) {
+  const g = BUILDERS[id] ? BUILDERS[id]() : KINDS[def.kind](def);
   g.userData.partId = id;
   return g;
 }
