@@ -83,7 +83,7 @@ function spawnOtter(forceSkin) {
   root.position.set(P.start, 0, 0); scene.add(root);
   const speed = Math.min(config.speed.max, config.speed.base + state.spawned * config.speed.step);
   state.spawned++;
-  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, bubble: null, triggered: false, stepped: new Set(), need: lifeFor(state.level), hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
+  const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, bubble: null, triggered: false, stepped: new Set(), need: lifeFor(state.level), sharp: Math.random() < Math.min(config.notice.max, config.notice.chance + (state.level - 1) * config.notice.perLevel), noticed: false, guard: false, hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
   o.ud.setEyes(1); state.otters.push(o); updateHint(); return o;
 }
 const setArms = (o, rx, ry) => o.ud.arms.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.x = rx(i); a.rotation.y = s * ry(i); });
@@ -102,6 +102,10 @@ function updateOtter(o, dt, time) {
     setArms(o, (i) => Math.sin(o.phase + i * Math.PI) * 0.5, () => 0.15);
     const x = o.root.position.x, hole = state.craters[0];
     if (hole && Math.abs(x - hole.x) < hole.r - 0.15) { startFall(o, hole); return; }                // spadla do díry
+    if (o.sharp && !o.noticed) {                                                                    // všímavá vydra zpozoruje past před sebou
+      const ahead = state.parts.find((p) => p.position.x - x > 0 && p.position.x - x < config.notice.range);
+      if (ahead) { o.noticed = true; o.guard = true; o.state = 'notice'; o.t = 0; o.stepped = new Set([...o.stepped, ...state.parts.filter((p) => p.userData.step)]); say(o, 'Hej! To je past!'); coinPopup(o.root.position, '❗', 'hit'); return; }
+    }
     const plate = state.parts.find((p) => p.userData.step && !p.userData.busy && !o.stepped.has(p) && Math.abs(x - p.position.x) < 0.3);   // nášlapná deska
     if (plate) stepOn(o, plate);
     else if (!o.triggered && x >= bait.position.x - 0.05) {                                         // návnada
@@ -109,6 +113,10 @@ function updateOtter(o, dt, time) {
       if (state.parts.some((p) => !p.userData.step && !p.userData.busy)) trigger(o);                                   // samotná návnada není past: bez dílů se nic nestane
     }
     else if (x >= P.end) gameOver();
+  } else if (o.state === 'notice') {                      // všimla si pasti: zastaví se, rozhlédne a pokračuje obezřetně (nášlapné díly přeskočí, první úder vykryje)
+    o.root.position.y = 0; w.rotation.z = Math.sin(o.t * 6) * 0.04; ud.setMouth(0.3); ud.setEyes(1);
+    ud.head.rotation.x = HEAD_BASE - 0.2; ud.head.rotation.y = Math.sin(o.t * 7) * 0.5; setArms(o, () => 0.2, () => 0.5);
+    if (o.t >= config.notice.pause) { ud.head.rotation.y = 0; o.state = 'walk'; o.t = 0; o.sayT = 1.2; }
   } else if (o.state === 'react') {                       // zastavená: křičí (past) nebo se zakymácí (deska)
     const t = o.t, scream = o.mode === 'scream';
     o.root.position.y = Math.abs(Math.sin(t * 13)) * (scream ? 0.12 : 0.05); w.rotation.z = Math.sin(t * 31) * (scream ? 0.1 : 0.04);
@@ -117,7 +125,9 @@ function updateOtter(o, dt, time) {
     else setArms(o, () => 0.3, (i) => 0.9 + 0.3 * Math.sin(t * 20 + i));
     ud.head.rotation.x = HEAD_BASE - 0.35 + Math.sin(t * 9) * 0.1;
     while (o.hitPlan.length && t >= o.hitPlan[0].t) {                       // úder dopadl na vydru
-      const h = o.hitPlan.shift(); o.hits += h.n;
+      const h = o.hitPlan.shift();
+      if (o.guard && h.n > 0 && !h.blast) { o.guard = false; h.n -= 1; coinPopup(o.root.position, '🛡️ vykryla', 'hit'); }   // všímavá vydra první úder vykryje
+      o.hits += h.n;
       if (h.hole) blastHole(h.hole.x, h.hole.z);                           // granát vybuchl tam, kde leží: díra
       if (h.blast) { o.kick = 1; startFly(o, h.dir); return; }              // vydra v dosahu výbuchu odletí
       if (h.n > 0) { o.kick = 1; coinPopup(o.root.position, `💥 ${Math.min(o.hits, o.need)}/${o.need}`, 'hit'); }

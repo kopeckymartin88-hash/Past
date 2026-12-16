@@ -17,6 +17,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   const requested = []; p.on('request', (r) => requested.push(r.url()));
   await p.goto('http://localhost:8766/'); await p.waitForFunction('window.__ready', null, { timeout: 30000 });
   const G = (fn, arg) => p.evaluate(fn, arg);
+  await G(() => { __game.config.notice.chance = 0; __game.config.notice.perLevel = 0; });   // běžné testy: žádná všímavá vydra (náhoda)
 
   check(['main.js', 'otter.js', 'parts.js', 'config.json', 'skins.json', 'parts.json'].every((f) => requested.some((u) => u.includes(f + '?v='))), 'soubory hry se načítají s číslem verze (po aktualizaci žádná stará cache)');
   check((await G(() => __game.state.coins)) === 0, 'hra začíná s 0 penízky');
@@ -205,6 +206,15 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await p.waitForFunction('__game.state.otters.length === 0', null, { timeout: 60000 });
   await G(() => { __game.restart(); });
 
+
+  // 4e2) všímavá vydra: pasti si všimne, nášlapnou desku přeskočí a první úder vykryje (běžné testy ji vypínají: notice.chance = 0)
+  await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
+  await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 5; __game.clearParts(); __game.placePart('plate', -1, 0); __game.placePart('ball', -5, 0); const o = __game.spawnOtter(); o.root.position.x = -3; o.sharp = true; });
+  await p.waitForFunction("__game.state.otters.some(o => o.noticed)", null, { timeout: 30000 });
+  check(await G(() => __game.state.otters[0].guard === true), 'všímavá vydra si všimla pasti (zastavila se a je ve střehu)');
+  await p.waitForFunction("__game.state.firing.length === 0 && __game.state.otters[0].triggered && __game.state.otters[0].state === 'walk'", null, { timeout: 40000 });
+  check(await G(() => __game.state.otters[0].hits === 0 && __game.state.otters[0].guard === false), 'nášlapnou desku přeskočila a úder koule vykryla (0 úderů)');
+  await G(() => { __game.restart(); });
 
   // 4f) všech 30 nových pastí z dat: každá se položí, spustí a dá správný počet úderů (blast: odhodí vydru)
   await G(() => { window.__mh = 0; setInterval(() => { const o = __game.state.otters[0]; if (o) window.__mh = Math.max(window.__mh, o.hits); }, 30); });

@@ -38,3 +38,6 @@ Vzhled může být popsán čistě v `data/skins.json` přes `look` (`coat` + se
 
 ### Pasti z dat (38 dílů)
 Díl v `data/parts.json` může mít `kind` (drop, roll, lob, fly, blast, step), `params`, `items` (tvary) a `base` (pevné části) – nová past se tak přidá bez kódu. Nášlapné díly mají `step:true` + `params.mech` (pop/snap/swing), výbušniny `blast:true` + `radius`. `hits` = počet úderů (těžké díly 2).
+
+### Všímavé vydry
+Část vyder si pasti všimne (`config.json → notice`: šance 25 % + 10 % za level, max 85 %, dosah 3,5). Taková vydra se na 0,7 s zastaví ("Hej! To je past!"), nášlapné díly přeskočí a první úder vykryje (výbuch ale nevykryje).

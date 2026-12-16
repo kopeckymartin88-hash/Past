@@ -29,5 +29,12 @@
     "unitCm": 40,
     "startCm": 30,
     "growCm": 5
+  },
+  "notice": {
+    "chance": 0.25,
+    "perLevel": 0.1,
+    "max": 0.85,
+    "range": 3.5,
+    "pause": 0.7
   }
 }
