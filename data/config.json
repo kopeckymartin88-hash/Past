@@ -41,5 +41,9 @@
     "time": 0.45,
     "stepTime": 0.3,
     "holeTime": 0.55
+  },
+  "uses": {
+    "limit": 5,
+    "renewLevels": 2
   }
 }

@@ -46,3 +46,6 @@ Díl v `data/parts.json` může mít `kind` (drop, roll, lob, fly, blast, step),
 - `data/worlds.json`: každý level se odehrává jinde (zahrada, kuchyně, poušť, Arktida, Měsíc, džungle, sopka, pod vodou) – kulisy, barvy, světlo a `mods` (kutálení, klouzání, gravitace, oblouky, let, výbuchy), které mění chování všech pastí; díly se přebarvují podle prostředí.
 - Pasti (kromě nášlapných) se pokládají kamkoli na hřiště a vždy se otočí k návnadě.
 - Vydra se na hrozbu nejdřív podívá (zvedne hlavu / otočí se, `config.look`) a teprve potom se rozkřičí; zvuky se syntetizují v `js/audio.js` (tlačítko 🔊 je vypíná).
+
+### Limit použití pastí
+Každý druh pasti jde použít jen `config.uses.limit` (5) krát. Po pátém spuštění past zmizí a zamkne se; obnoví se, až hráč dosáhne levelu `renewLevels` (2) po tom, kdy se vyčerpala. Jednotlivé díly mohou mít vlastní `limit` / `renew` v `data/parts.json`. Počítadla se ukládají v prohlížeči.

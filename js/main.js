@@ -20,12 +20,12 @@ const easeOut = (u) => 1 - (1 - u) * (1 - u);
 const SAVE_KEY = 'vydry-save-v1';
 let save = {}; try { save = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch { /* bez uložení */ }
 const state = {
-  coins: save.coins || 0, owned: save.owned || ['classic'], hats: save.hats || [], level: save.level || 1, craters: [],
+  coins: save.coins || 0, owned: save.owned || ['classic'], hats: save.hats || [], uses: save.uses || {}, level: save.level || 1, craters: [],
   caught: 0, spawned: 0, status: 'idle', paused: false, timeScale: 1,
   nextSpawn: 0, otters: [], parts: [], firing: [], fx: [], tool: null,
 };
 sfx.muted = !!save.muted;
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned, hats: state.hats, level: state.level, muted: sfx.muted })); } catch { /* ignore */ } };
+const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: state.coins, owned: state.owned, hats: state.hats, uses: state.uses, level: state.level, muted: sfx.muted })); } catch { /* ignore */ } };
 
 // ---------- scéna ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -89,11 +89,43 @@ const tintPart = (part) => {                                                    
   const tc = new THREE.Color(w.tint);
   part.traverse((o) => { const mt = o.material; if (mt && mt.isMeshStandardMaterial && !mt.userData.tinted) { mt.color.lerp(tc, w.tintAmount); mt.userData.tinted = true; } });
 };
+function banner(html, ms = 5000) {
+  const bn = $('#banner'); if (!bn) return;
+  bn.innerHTML = html; bn.classList.add('show'); clearTimeout(banner.t); banner.t = setTimeout(() => bn.classList.remove('show'), ms);
+}
+// ---------- omezené použití pastí: každý druh jde použít jen `limit`×, pak se zamkne, dokud hráč nedosáhne dostatečného levelu ----------
+const defOf = (id) => partDefs.find((d) => d.id === id);
+const limitOf = (id) => defOf(id)?.limit ?? config.uses.limit;
+const renewOf = (id) => defOf(id)?.renew ?? config.uses.renewLevels;
+const usedOf = (id) => state.uses[id]?.n || 0;
+const isSpent = (id) => usedOf(id) >= limitOf(id);
+const unlockLevel = (id) => (state.uses[id]?.since ?? state.level) + renewOf(id);
+function useUp(part) {                                       // past se spustila: jedno použití
+  const id = part.userData.partId, rec = (state.uses[id] ||= { n: 0, since: null });
+  rec.n++;
+  if (rec.n >= limitOf(id)) { rec.since = state.level; part.userData.spent = true; banner(`⛔ <b>${defOf(id).name}</b> je vyčerpaná (${limitOf(id)}×)<br>Znovu ji budeš moct použít od levelu ${unlockLevel(id)}.`, 4500); }
+  persist(); refreshTools();
+}
+function renewUses() {                                       // dostatečný level: limit vyprší a past je zase k dispozici
+  const back = [];
+  for (const [id, rec] of Object.entries(state.uses)) if (rec.n >= limitOf(id) && state.level >= unlockLevel(id)) { rec.n = 0; rec.since = null; back.push(defOf(id)?.name || id); }
+  if (back.length) { banner(`🔓 Zase k dispozici: <b>${back.slice(0, 4).join(', ')}${back.length > 4 ? ' …' : ''}</b>`, 4500); persist(); }
+  refreshTools();
+}
+function refreshTools() {
+  document.querySelectorAll('.tool').forEach((b) => {
+    const id = b.dataset.id, spent = isSpent(id), badge = b.querySelector('.uses');
+    b.disabled = spent; b.classList.toggle('spent', spent);
+    badge.textContent = spent ? `⛔ od lvl ${unlockLevel(id)}` : `${limitOf(id) - usedOf(id)}/${limitOf(id)}`;
+    b.title = spent ? `Vyčerpáno – obnoví se od levelu ${unlockLevel(id)}` : defOf(id).desc;
+  });
+  if (state.tool && isSpent(state.tool)) setTool(state.tool);
+}
 function setWorld(w) {
   state.world = w; ENVMODS = { roll: 1, slide: 1, gravity: 1, lob: 1, fly: 1, blast: 1, ...w.mods }; setEnv(w.mods); buildWorld(w);
   const old = state.parts.map((p) => [p.userData.partId, p.position.x, p.position.z]);          // díly se postaví znovu, aby se řídily novým prostředím
   clearParts(); old.forEach(([id, x, z]) => placePart(id, x, z));
-  const bn = $('#banner'); if (bn) { bn.innerHTML = `<b>${w.icon} ${w.name}</b><br>${w.text}`; bn.classList.add('show'); clearTimeout(setWorld.t); setWorld.t = setTimeout(() => bn.classList.remove('show'), 5000); }
+  banner(`<b>${w.icon} ${w.name}</b><br>${w.text}`);
   refreshHud();
 }
 
@@ -274,8 +306,8 @@ const isBlast = (p) => !!partDefs.find((d) => d.id === p.userData.partId)?.blast
 function trigger(o) {                                       // vydra stoupla na návnadu: spustí se všechny díly (kromě nášlapné desky)
   o.state = 'react'; o.mode = 'scream'; o.t = 0; o.root.position.y = 0; o.voiced = false; o.look = config.look.time;
   const target = o.root.position.clone().setY(0), bp = bait.position;
-  const fired = state.parts.filter((p) => !p.userData.step && !p.userData.busy);               // pasti se nerozpadají, jen se po spuštění znovu natáhnou
-  fired.forEach((p) => { p.userData.busy = true; });
+  const fired = state.parts.filter((p) => !p.userData.step && !p.userData.busy && !p.userData.spent);               // pasti se nerozpadají, jen se po spuštění znovu natáhnou
+  fired.forEach((p) => { p.userData.busy = true; useUp(p); });
   const entries = fired.map((p) => ({ obj: p, ctx: ctxFor(p, target), delay: o.look + Math.min(0.5, Math.hypot(bp.x - p.position.x, bp.z - p.position.z) * 0.05) }));
   o.hitPlan = entries.map((e) => {
     const t = e.delay + e.obj.userData.impact(e.ctx);
@@ -291,7 +323,7 @@ function trigger(o) {                                       // vydra stoupla na 
   updateHint(); refreshHud();
 }
 function stepOn(o, plate) {                                 // vydra šlápla na nášlapnou desku: kladivo, jeden úder
-  o.stepped.add(plate); plate.userData.busy = true;
+  o.stepped.add(plate); plate.userData.busy = true; useUp(plate);
   const ctx = ctxFor(plate, o.root.position.clone().setY(0));
   o.state = 'react'; o.mode = 'flinch'; o.t = 0; o.root.position.y = 0; o.voiced = false; o.look = config.look.stepTime;
   lookAt(o, plate.position, 'ground', o.look); sfx.gasp({ why: 'step' });
@@ -331,6 +363,7 @@ const FIELD = { x: 15.5, z: 6.5 };
 const faceBait = (part) => part.userData.setFace(Math.atan2(-(bait.position.z - part.position.z), bait.position.x - part.position.x));   // vždy čelem k návnadě
 function placePart(id, x, z) {
   const def = partDefs.find((p) => p.id === id); if (!def) return null;
+  if (isSpent(id)) return null;                                                       // vyčerpaná past (limit použití)
   const pos = constrain(def, x, z); if (!pos) return null;
   const part = createPart(id, def); part.position.set(pos.x, 0, pos.z); faceBait(part); tintPart(part); part.userData.snap = snapshot(part); scene.add(part); state.parts.push(part);
   updateHint(); return part;
@@ -378,7 +411,7 @@ function step(dt) {
         if (u < 1) blend(snap, tr.from[i], u);
         else { restore(snap); delete p.obj.userData.base; p.obj.userData.busy = false; }
       });
-      if (u >= 1) state.firing = state.firing.filter((x) => x !== tr);
+      if (u >= 1) { state.firing = state.firing.filter((x) => x !== tr); tr.parts.forEach((p) => { if (p.obj.userData.spent) removePart(p.obj); }); }   // vyčerpaná past po posledním použití zmizí
     }
   }
   for (const c of state.craters) { c.shown += (c.r - c.shown) * Math.min(1, dt * 6); c.obj.scale.setScalar(Math.max(0.01, c.shown / 0.95)); }   // díra plynule roste
@@ -428,9 +461,10 @@ for (const [cat, label] of CATS) {
 }
 for (const d of partDefs.filter((p) => !p.fixed)) {
   const b = document.createElement('button'); b.className = 'tool'; b.dataset.id = d.id; b.dataset.cat = d.cat; b.title = d.desc;
-  b.innerHTML = `<span>${d.icon}</span>${d.name}`; b.onclick = () => setTool(d.id); bar.appendChild(b);
+  b.innerHTML = `<span>${d.icon}</span>${d.name}<small class="uses"></small>`; b.onclick = () => setTool(d.id); bar.appendChild(b);
 }
 showCat('drop');
+renewUses();
 renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 renderer.domElement.addEventListener('pointermove', (e) => {
   if (!state.tool || state.paused) return;
@@ -463,6 +497,7 @@ $('#againWon').onclick = () => { state.level++; persist(); restart(); };      //
 function restart() {
   [...state.otters].forEach(removeOtter); clearParts();
   if (state.world !== worldFor(state.level)) setWorld(worldFor(state.level));                  // nový level = nové místo
+  renewUses();
   state.firing.forEach((tr) => tr.parts.forEach((p) => disposeObj(p.obj))); state.firing = [];
   state.craters.forEach((c) => disposeObj(c.obj)); state.craters = [];
   state.caught = 0; state.spawned = 0; state.status = 'idle'; state.nextSpawn = 0;
@@ -526,7 +561,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 setWorld(worldFor(state.level)); updateHint();
 // pro automatické testy
 window.__game = {
-  hats, hatIds: hats.map((h) => h.id), buyHat, sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
+  uses: () => state.uses, isSpent, renewUses, refreshTools, hats, hatIds: hats.map((h) => h.id), buyHat, sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
   skinCount: skins.length, partDefs, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };

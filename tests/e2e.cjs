@@ -18,7 +18,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await p.goto('http://localhost:8766/'); await p.waitForFunction('window.__ready', null, { timeout: 30000 });
   const G = (fn, arg) => p.evaluate(fn, arg);
   const tool = async (id) => { const cat = await G((i) => __game.partDefs.find((d) => d.id === i).cat, id); await p.click(`.tab[data-cat="${cat}"]`); await p.click(`.tool[data-id="${id}"]`); };
-  await G(() => { __game.config.notice.chance = 0; __game.config.notice.perLevel = 0; });   // běžné testy: žádná všímavá vydra (náhoda)
+  await G(() => { __game.config.notice.chance = 0; __game.config.notice.perLevel = 0; __game.config.uses.limit = 1e9; });   // běžné testy: žádná všímavá vydra (náhoda)
 
   check(['main.js', 'otter.js', 'parts.js', 'config.json', 'skins.json', 'parts.json'].every((f) => requested.some((u) => u.includes(f + '?v='))), 'soubory hry se načítají s číslem verze (po aktualizaci žádná stará cache)');
   check((await G(() => __game.state.coins)) === 0, 'hra začíná s 0 penízky');
@@ -284,6 +284,26 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   const o2 = await G(() => __game.sfx.log.map((s) => s.name));
   check(o2.indexOf('gasp', o2.indexOf('boom')) > o2.indexOf('boom') && o2.lastIndexOf('gasp') < o2.indexOf('fall'), 'u díry se vydra nejdřív zastaví a podívá, pak padá se zvukem (' + o2.join(' → ') + ')');
   await G(() => { __game.restart(); });
+
+  // 4j) limit použití: každá past jen 5×, pak se zamkne, dokud level nestačí (config.uses)
+  await G(() => { __game.config.uses.limit = 5; __game.config.uses.renewLevels = 2; __game.state.uses = {}; __game.state.level = 3; __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
+  for (let i = 1; i <= 5; i++) {
+    await G(() => { __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');
+    await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 6; __game.clearParts(); __game.placePart('bowling', -1, 0); __game.spawnOtter().root.position.x = -3; });
+    await p.waitForFunction(`(__game.uses().bowling?.n || 0) >= ${i} && __game.state.firing.length === 0`, null, { timeout: 40000 });
+  }
+  check(await G(() => __game.uses().bowling.n === 5 && __game.isSpent('bowling')), 'bowlingová koule byla použita 5× a je vyčerpaná');
+  check(await G(() => __game.state.parts.length === 0), 'vyčerpaná past po posledním použití zmizí z hřiště');
+  check(await G(() => __game.placePart('bowling', 0, 0) === null), 'vyčerpanou past už nejde položit');
+  await G(() => { __game.restart(); });
+  await p.click('.tab[data-cat="roll"]');
+  check(await G(() => document.querySelector('.tool[data-id="bowling"]').disabled && document.querySelector('.tool[data-id="bowling"] .uses').textContent.includes('od lvl 5')), 'v liště je past zamčená s informací, od kterého levelu se obnoví');
+  check(await G(() => !__game.isSpent('anvil') && __game.placePart('anvil', -2, 0) !== null), 'ostatní pasti jsou stále k dispozici');
+  await G(() => { __game.state.level = 4; __game.restart(); });
+  check(await G(() => __game.isSpent('bowling')), 'level 4 ještě nestačí (obnoví se od levelu 5)');
+  await G(() => { __game.state.level = 5; __game.restart(); });
+  check(await G(() => !__game.isSpent('bowling') && __game.uses().bowling.n === 0 && __game.placePart('bowling', 0, 0) !== null), 'od levelu 5 limit vyprší a past je zase k dispozici');
+  await G(() => { __game.config.uses.limit = 1e9; __game.state.level = 2; __game.restart(); });
 
   // 5) obchod: nákup nového vzhledu za penízky
   await G(() => { __game.state.timeScale = 1; });
