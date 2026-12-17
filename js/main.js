@@ -183,7 +183,8 @@ function updateOtter(o, dt, time) {
       const ahead = state.parts.find((p) => p.position.x - x > 0 && p.position.x - x < config.notice.range);
       if (ahead) { o.noticed = true; o.guard = true; o.state = 'notice'; o.t = 0; lookAt(o, ahead.position, lookModeFor(ahead.userData.partId), config.notice.pause); sfx.gasp({ why: 'trap' }); o.stepped = new Set([...o.stepped, ...state.parts.filter((p) => p.userData.step)]); say(o, 'Hej! To je past!'); coinPopup(o.root.position, '❗', 'hit'); return; }
     }
-    const plate = state.parts.find((p) => p.userData.step && !p.userData.busy && !o.stepped.has(p) && Math.abs(x - p.position.x) < 0.3);   // nášlapná deska
+    const x0 = x - o.speed * dt;                                                                    // nášlapná deska se hlídá po celé ušlé dráze (i při velkém skoku snímku)
+    const plate = state.parts.find((p) => p.userData.step && !p.userData.busy && !o.stepped.has(p) && p.position.x > x0 - 0.3 && p.position.x < x + 0.3);   // nášlapná deska
     if (plate) stepOn(o, plate);
     else if (!o.triggered && x >= bait.position.x - 0.05) {                                         // návnada
       o.triggered = true;                                                                          // každá vydra přes ni jde jednou
@@ -319,7 +320,7 @@ function trigger(o) {                                       // vydra stoupla na 
   const first = entries.reduce((a, e) => (a && a.t <= e.delay + e.obj.userData.impact(e.ctx) ? a : { t: e.delay + e.obj.userData.impact(e.ctx), obj: e.obj }), null);   // na co se podívá: na to, co dopadne první
   if (first) lookAt(o, first.obj.position, lookModeFor(first.obj.userData.partId), o.look);
   sfx.gasp({ why: 'trigger' });
-  state.firing.push({ t: 0, baitDone: false, bait: true, parts: entries });
+  state.firing.push({ t: 0, baitDone: false, bait: true, parts: entries, rearmAt: Math.max(REARM_AT, ...o.hitPlan.map((h) => h.t)) + 0.8 });   // i pomalá past (voda, Měsíc, velká vzdálenost) dojede až k vydře
   updateHint(); refreshHud();
 }
 function stepOn(o, plate) {                                 // vydra šlápla na nášlapnou desku: kladivo, jeden úder
@@ -329,7 +330,7 @@ function stepOn(o, plate) {                                 // vydra šlápla na
   lookAt(o, plate.position, 'ground', o.look); sfx.gasp({ why: 'step' });
   const imp = o.look + plate.userData.impact(ctx);
   o.hitPlan = [{ t: imp, n: hitsOf(plate) }]; o.decideAt = imp + 0.45;
-  state.firing.push({ t: 0, bait: false, parts: [{ obj: plate, ctx, delay: o.look }] });
+  state.firing.push({ t: 0, bait: false, parts: [{ obj: plate, ctx, delay: o.look }], rearmAt: Math.max(REARM_AT, imp) + 0.8 });
   updateHint();
 }
 function victory() {
@@ -360,12 +361,18 @@ function constrain(def, x, z) {
   return { x, z };
 }
 const FIELD = { x: 15.5, z: 6.5 };
+function addRange(part, def) {                       // kruh dosahu výbuchu: zelený = vydra u návnady je v dosahu, červený = past by nic nezasáhla
+  const R = blastReach(def), ok = Math.hypot(part.position.x - bait.position.x, part.position.z - bait.position.z) <= R;
+  let ring = part.userData.range;
+  if (!ring) { ring = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 48), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.05; part.add(ring); part.userData.range = ring; }
+  ring.scale.setScalar(R); ring.material.color.set(ok ? 0x66ff88 : 0xff5252); return ok;
+}
 const faceBait = (part) => part.userData.setFace(Math.atan2(-(bait.position.z - part.position.z), bait.position.x - part.position.x));   // vždy čelem k návnadě
 function placePart(id, x, z) {
   const def = partDefs.find((p) => p.id === id); if (!def) return null;
   if (isSpent(id)) return null;                                                       // vyčerpaná past (limit použití)
   const pos = constrain(def, x, z); if (!pos) return null;
-  const part = createPart(id, def); part.position.set(pos.x, 0, pos.z); faceBait(part); tintPart(part); part.userData.snap = snapshot(part); scene.add(part); state.parts.push(part);
+  const part = createPart(id, def); part.position.set(pos.x, 0, pos.z); faceBait(part); tintPart(part); if (def.blast) addRange(part, def); part.userData.snap = snapshot(part); scene.add(part); state.parts.push(part);
   updateHint(); return part;
 }
 function disposeObj(obj) { scene.remove(obj); obj.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }
@@ -389,7 +396,7 @@ function coinPopup(pos, text, cls = '') {
 }
 
 // ---------- krok hry ----------
-const REARM_AT = 3.6, REARM_TIME = 0.6;
+const REARM_AT = 3.0, REARM_TIME = 0.6;   // past se znovu natáhne nejdřív REARM_AT s po spuštění, ale vždy až po posledním dopadu (tr.rearmAt)
 let time = 0;
 function step(dt) {
   time += dt;
@@ -402,9 +409,9 @@ function step(dt) {
   for (const tr of [...state.firing]) {
     tr.t += dt;
     if (tr.bait) { if (tr.t < 1.4) bait.userData.fire(tr.t); else if (!tr.baitDone) { bait.userData.reset(); tr.baitDone = true; } }
-    if (tr.t <= REARM_AT) for (const p of tr.parts) { const t = tr.t - p.delay; if (t >= 0) p.obj.userData.fire(t, p.ctx); }
+    if (tr.t <= tr.rearmAt) for (const p of tr.parts) { const t = tr.t - p.delay; if (t >= 0) p.obj.userData.fire(t, p.ctx); }
     else {                                     // past se znovu natáhne do výchozí polohy
-      const u = clamp((tr.t - REARM_AT) / REARM_TIME, 0, 1);
+      const u = clamp((tr.t - tr.rearmAt) / REARM_TIME, 0, 1);
       tr.from ||= tr.parts.map((p) => snapshot(p.obj));
       tr.parts.forEach((p, i) => {
         const snap = p.obj.userData.snap; if (!snap) return;
@@ -431,7 +438,9 @@ renderer.setAnimationLoop((now) => {
 // ---------- UI ----------
 function refreshHud() { if (state.world) $('#worldPill').textContent = `${state.world.icon} ${state.world.name}`; $('#level').textContent = state.level; $('#coins').textContent = state.coins; $('#caught').textContent = `${state.caught} / ${config.otters}`; }
 function addCoins(n) { state.coins += n; persist(); refreshHud(); }
-const hitsNow = () => state.parts.reduce((n, p) => n + (partDefs.find((d) => d.id === p.userData.partId)?.hits ?? 1), 0);
+const blastReach = (def) => def.radius * ENVMODS.blast;
+const inReach = (p) => { const d = defOf(p.userData.partId); return !d?.blast || Math.hypot(p.position.x - bait.position.x, p.position.z - bait.position.z) <= blastReach(d); };   // výbušnina zabere, jen když je vydra (u návnady) v dosahu
+const hitsNow = () => state.parts.reduce((n, p) => n + (inReach(p) ? (defOf(p.userData.partId)?.hits ?? 1) : 0), 0);
 function updateHint() {
   const h = $('#hint'); h.classList.remove('warn');
   const need = lifeFor(state.level), n = hitsNow(), tail = `Údery pasti: ${n} / ${need}`;
@@ -477,7 +486,7 @@ renderer.domElement.addEventListener('pointermove', (e) => {
     ghost.traverse((m) => { if (m.material) { m.material = m.material.clone(); m.material.transparent = true; m.material.opacity = 0.5; m.castShadow = false; } });
     scene.add(ghost);
   }
-  ghost.visible = true; ghost.position.set(pos.x, 0, pos.z); faceBait(ghost);
+  ghost.visible = true; ghost.position.set(pos.x, 0, pos.z); faceBait(ghost); if (def.blast) addRange(ghost, def);
 });
 renderer.domElement.addEventListener('pointerdown', (e) => {
   if (state.paused || state.status === 'over') return;
@@ -561,7 +570,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 setWorld(worldFor(state.level)); updateHint();
 // pro automatické testy
 window.__game = {
-  uses: () => state.uses, isSpent, renewUses, refreshTools, hats, hatIds: hats.map((h) => h.id), buyHat, sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
+  ctxFor, uses: () => state.uses, isSpent, renewUses, refreshTools, hats, hatIds: hats.map((h) => h.id), buyHat, sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
   skinCount: skins.length, partDefs, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };

@@ -352,7 +352,7 @@ const KINDS = {
     if (p.mech === 'pop') {                              // vyskočí ze země
       const up = new THREE.Group(); up.position.y = -(p.rise ?? 0.8); g.add(up); build(up, d.items);
       g.userData.impact = () => T;
-      g.userData.fire = (t) => { const k = t < T ? easeOut(t / T) : 1 - clamp01((t - 0.55) / 0.4); up.position.y = -(p.rise ?? 0.8) * (1 - k); };
+      g.userData.fire = (t) => { const k = t < T ? easeOut(t / T) : 1 - clamp01((t - (p.hold ?? 0.55)) / 0.4); up.position.y = -(p.rise ?? 0.8) * (1 - k); up.rotation.z = (p.wobble ?? 0) * Math.sin(t * 14) * Math.exp(-t * 2.5) * (t > T ? 1 : 0); };   // šašek se po vyskočení houpá
     } else if (p.mech === 'snap') {                      // dvě čelisti se sklapnou (druhá je zrcadlově obrácená)
       const gap = p.gap ?? 0.4, open = p.open ?? 1.3;
       const A = new THREE.Group(); A.position.z = gap; g.add(A); build(A, d.items);
