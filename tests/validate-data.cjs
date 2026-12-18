@@ -70,6 +70,9 @@ const worlds = read('data/worlds.json'), hexRe = /^#[0-9a-f]{6}$/i;
 if (!worlds.worlds || worlds.worlds.length < 8) fail('data/worlds.json: aspoň 8 světů');
 for (const w of worlds.worlds || []) {
   for (const k of ['sky', 'fog', 'ground', 'back', 'path', 'hedge']) if (!hexRe.test(w[k] || '')) fail(`svět ${w.id}: ${k} musí být #rrggbb`);
+  if (!worlds.props[w.spawn?.prop]) fail(`svět ${w.id}: chybí spawn.prop`); if (!w.spawn?.sign) fail(`svět ${w.id}: chybí spawn.sign`);
+  if (!(w.crowd || []).length || !w.crowd.some((c) => c.farter)) fail(`svět ${w.id}: chybí herci (crowd) nebo prdící herec`);
+  for (const c of w.crowd || []) { if (!skins.some((s) => s.id === c.skin)) fail(`svět ${w.id}: neznámý kostým ${c.skin}`); if (c.hat && !hats.some((h) => h.id === c.hat)) fail(`svět ${w.id}: neznámá čepička ${c.hat}`); if (!['juggle', 'dance', 'wave', 'stir'].includes(c.act)) fail(`svět ${w.id}: neznámá činnost ${c.act}`); }
   for (const d of w.decor) if (!worlds.props[d.prop] || d.at.length !== 3) fail(`svět ${w.id}: kulisa ${d.prop} nemá definici nebo pozici`);
   for (const [k, v] of Object.entries(w.mods || {})) if (!['roll', 'slide', 'gravity', 'lob', 'fly', 'blast'].includes(k) || !(v > 0)) fail(`svět ${w.id}: neplatný modifikátor ${k}`);
 }

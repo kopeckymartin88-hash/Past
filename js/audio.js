@@ -44,9 +44,29 @@ export function createSfx() {
     rec('ping', meta); if (!ready()) return; const t = ctx.currentTime;
     [880, 1318].forEach((fr, i) => { const g = ctx.createGain(); g.connect(master); env(g, t + i * 0.09, 0.005, 0.35 * sfx.volume, 0.05, 0.25); const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = fr; o.connect(g); o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.4); });
   };
+  sfx.fart = (meta = {}) => {                                  // prd: nízký drnčivý tón s kolísavou výškou + chraplavý šum
+    rec('fart', meta); if (!ready()) return; const t = ctx.currentTime, dur = meta.dur || 0.55, g = ctx.createGain(); g.connect(master); env(g, t, 0.02, 0.5 * sfx.volume, dur * 0.6, dur * 0.35);
+    const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(150, t); o.frequency.linearRampToValueAtTime(95, t + dur * 0.5); o.frequency.linearRampToValueAtTime(60, t + dur);
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.type = 'square'; lfo.frequency.value = 38; lg.gain.value = 40; lfo.connect(lg); lg.connect(o.frequency);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; o.connect(lp); lp.connect(g); o.start(t); lfo.start(t); o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
+    const n = noise(dur), nf = ctx.createBiquadFilter(), ng = ctx.createGain(); nf.type = 'bandpass'; nf.frequency.value = 400; ng.gain.value = 0.35; n.connect(nf); nf.connect(ng); ng.connect(g); n.start(t); n.stop(t + dur);
+  };
   sfx.gasp = (meta = {}) => {                                  // vydra si něčeho všimla: krátké „hm?“ nádech
     rec('gasp', meta); if (!ready()) return; const t = ctx.currentTime, g = ctx.createGain(); g.connect(master); env(g, t, 0.05, 0.25 * sfx.volume, 0.08, 0.2);
     const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(380, t); o.frequency.linearRampToValueAtTime(520, t + 0.25); o.connect(g); o.start(t); o.stop(t + 0.4);
+  };
+  // Řeč vydry: rychlé vysoké pisklavé slabiky (počet podle textu); otazník zvedá výšku na konci.
+  sfx.speak = (text = '', meta = {}) => {
+    const clean = String(text).replace(/[^\p{L}\s?!]/gu, '');
+    const syl = Math.max(2, Math.min(14, (clean.match(/[aeiouyáéíóúůýě]+/gi) || []).length));
+    const q = /\?/.test(text), ex = /!/.test(text); rec('speak', { text, syl, ...meta });
+    if (!ready()) return; const t0 = ctx.currentTime, base = 950 + Math.random() * 250, step = 0.075;
+    for (let i = 0; i < syl; i++) {
+      const t = t0 + i * step, last = i === syl - 1, f0 = base * (1 + 0.25 * Math.sin(i * 1.7 + base) + (q && last ? 0.5 : 0) + (ex ? 0.12 : 0));
+      const g = ctx.createGain(); g.connect(master); env(g, t, 0.01, 0.22 * sfx.volume, 0.025, 0.04);
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 3; f.frequency.value = 1500 + 900 * Math.abs(Math.sin(i * 2.3)); f.connect(g);
+      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * (q && last ? 1.4 : 0.88), t + step); o.connect(f); o.start(t); o.stop(t + step + 0.05);
+    }
   };
   return sfx;
 }

@@ -1707,6 +1707,1405 @@
      1.4
     ]
    }
+  ],
+  "spawn_burrow": [
+   {
+    "shape": "sphere",
+    "color": "#4e342e",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1.4
+    ],
+    "scale": [
+     1,
+     0.9,
+     1.2
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#1b120a",
+    "pos": [
+     0,
+     0.1,
+     1.3
+    ],
+    "size": [
+     0.55
+    ],
+    "scale": [
+     1,
+     1.1,
+     0.4
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#6d4c41",
+    "pos": [
+     -1.0,
+     0.1,
+     1.0
+    ],
+    "size": [
+     0.3
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#6d4c41",
+    "pos": [
+     1.0,
+     0.05,
+     1.1
+    ],
+    "size": [
+     0.25
+    ]
+   }
+  ],
+  "spawn_oven": [
+   {
+    "shape": "box",
+    "color": "#78909c",
+    "pos": [
+     0,
+     1.15,
+     0
+    ],
+    "size": [
+     2.6,
+     2.3,
+     2.0
+    ],
+    "metal": true
+   },
+   {
+    "shape": "box",
+    "color": "#455a64",
+    "pos": [
+     0,
+     2.45,
+     0
+    ],
+    "size": [
+     2.6,
+     0.5,
+     2.0
+    ],
+    "metal": true
+   },
+   {
+    "shape": "box",
+    "color": "#1b1b1b",
+    "pos": [
+     0,
+     1.0,
+     1.0
+    ],
+    "size": [
+     1.7,
+     1.2,
+     0.12
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#ff6d00",
+    "pos": [
+     0,
+     1.0,
+     1.05
+    ],
+    "size": [
+     1.5,
+     0.9,
+     0.05
+    ],
+    "emissive": "#e65100"
+   },
+   {
+    "shape": "box",
+    "color": "#b0bec5",
+    "pos": [
+     0,
+     1.75,
+     1.16
+    ],
+    "size": [
+     1.9,
+     0.12,
+     0.12
+    ],
+    "metal": true
+   },
+   {
+    "shape": "box",
+    "color": "#cfd8dc",
+    "pos": [
+     0,
+     0.55,
+     1.5
+    ],
+    "size": [
+     1.7,
+     1.1,
+     0.08
+    ],
+    "rot": [
+     -62,
+     0,
+     0
+    ],
+    "metal": true
+   },
+   {
+    "shape": "cylinder",
+    "color": "#212121",
+    "pos": [
+     -0.9,
+     2.6,
+     0.95
+    ],
+    "size": [
+     0.12,
+     0.12,
+     0.16
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#212121",
+    "pos": [
+     -0.30000000000000004,
+     2.6,
+     0.95
+    ],
+    "size": [
+     0.12,
+     0.12,
+     0.16
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#212121",
+    "pos": [
+     0.29999999999999993,
+     2.6,
+     0.95
+    ],
+    "size": [
+     0.12,
+     0.12,
+     0.16
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#212121",
+    "pos": [
+     0.8999999999999998,
+     2.6,
+     0.95
+    ],
+    "size": [
+     0.12,
+     0.12,
+     0.16
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#546e7a",
+    "pos": [
+     0.9,
+     3.5,
+     -0.5
+    ],
+    "size": [
+     0.25,
+     0.3,
+     1.4
+    ],
+    "metal": true
+   }
+  ],
+  "spawn_tent": [
+   {
+    "shape": "cylinder",
+    "color": "#e53935",
+    "pos": [
+     0,
+     0.15,
+     0
+    ],
+    "size": [
+     1.7,
+     1.75,
+     0.3
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     0.44999999999999996,
+     0
+    ],
+    "size": [
+     1.65,
+     1.7,
+     0.3
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#e53935",
+    "pos": [
+     0,
+     0.75,
+     0
+    ],
+    "size": [
+     1.5999999999999999,
+     1.65,
+     0.3
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     1.0499999999999998,
+     0
+    ],
+    "size": [
+     1.5499999999999998,
+     1.6,
+     0.3
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#e53935",
+    "pos": [
+     0,
+     1.3499999999999999,
+     0
+    ],
+    "size": [
+     1.5,
+     1.55,
+     0.3
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     1.65,
+     0
+    ],
+    "size": [
+     1.45,
+     1.5,
+     0.3
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#e53935",
+    "pos": [
+     0,
+     2.5,
+     0
+    ],
+    "size": [
+     1.95,
+     1.4
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     1.8,
+     0
+    ],
+    "size": [
+     1.5,
+     1.75,
+     0.3
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fdd835",
+    "pos": [
+     0,
+     3.5,
+     0
+    ],
+    "size": [
+     0.03,
+     0.03,
+     0.8
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#1e88e5",
+    "pos": [
+     0.25,
+     3.7,
+     0
+    ],
+    "size": [
+     0.5,
+     0.3,
+     0.03
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#1b1020",
+    "pos": [
+     0,
+     0.68,
+     1.7
+    ],
+    "size": [
+     1.0,
+     1.35,
+     0.2
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#ffb300",
+    "pos": [
+     -0.7,
+     0.7,
+     1.85
+    ],
+    "size": [
+     0.5,
+     1.4,
+     0.06
+    ],
+    "rot": [
+     0,
+     -25,
+     8
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#ffb300",
+    "pos": [
+     0.7,
+     0.7,
+     1.85
+    ],
+    "size": [
+     0.5,
+     1.4,
+     0.06
+    ],
+    "rot": [
+     0,
+     25,
+     -8
+    ]
+   }
+  ],
+  "spawn_pyramid": [
+   {
+    "shape": "cone",
+    "color": "#d9a441",
+    "pos": [
+     0,
+     1.2,
+     0
+    ],
+    "size": [
+     2.0,
+     2.4
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#2b1a0a",
+    "pos": [
+     0,
+     0.5,
+     1.05
+    ],
+    "size": [
+     0.8,
+     1.0,
+     0.2
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#ffd54f",
+    "pos": [
+     0,
+     1.05,
+     1.1
+    ],
+    "size": [
+     1.1,
+     0.1,
+     0.1
+    ],
+    "metal": true
+   }
+  ],
+  "spawn_igloo": [
+   {
+    "shape": "sphere",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     1.7
+    ],
+    "scale": [
+     1,
+     0.75,
+     1
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     0.4,
+     1.35
+    ],
+    "size": [
+     0.9,
+     0.8,
+     1.0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#263238",
+    "pos": [
+     0,
+     0.35,
+     1.8
+    ],
+    "size": [
+     0.6,
+     0.65,
+     0.2
+    ]
+   }
+  ],
+  "spawn_rocket": [
+   {
+    "shape": "cylinder",
+    "color": "#eceff1",
+    "pos": [
+     0,
+     1.4,
+     0
+    ],
+    "size": [
+     0.9,
+     1.0,
+     2.6
+    ],
+    "metal": true
+   },
+   {
+    "shape": "cone",
+    "color": "#e53935",
+    "pos": [
+     0,
+     3.25,
+     0
+    ],
+    "size": [
+     0.9,
+     1.1
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#e53935",
+    "pos": [
+     1.1,
+     0.5,
+     0.0
+    ],
+    "size": [
+     0.1,
+     1.0,
+     0.8
+    ],
+    "rot": [
+     0,
+     0.0,
+     0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#e53935",
+    "pos": [
+     -0.5553307150598433,
+     0.5,
+     0.9495303033137612
+    ],
+    "size": [
+     0.1,
+     1.0,
+     0.8
+    ],
+    "rot": [
+     0,
+     -120.33,
+     0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#e53935",
+    "pos": [
+     -0.5392869034747694,
+     0.5,
+     -0.958733349654947
+    ],
+    "size": [
+     0.1,
+     1.0,
+     0.8
+    ],
+    "rot": [
+     0,
+     -240.66,
+     0
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#263238",
+    "pos": [
+     0,
+     1.0,
+     0.98
+    ],
+    "size": [
+     0.45,
+     0.45,
+     0.1
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#80deea",
+    "pos": [
+     0,
+     1.0,
+     1.02
+    ],
+    "size": [
+     0.3,
+     0.3,
+     0.12
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "opacity": 0.7
+   }
+  ],
+  "spawn_stump": [
+   {
+    "shape": "cylinder",
+    "color": "#6d4c41",
+    "pos": [
+     0,
+     0.9,
+     0
+    ],
+    "size": [
+     1.3,
+     1.5,
+     1.8
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#8d6e63",
+    "pos": [
+     0,
+     1.8,
+     0
+    ],
+    "size": [
+     1.3,
+     1.3,
+     0.1
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#1b120a",
+    "pos": [
+     0,
+     0.6,
+     1.4
+    ],
+    "size": [
+     0.9,
+     1.1,
+     0.2
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#43a047",
+    "pos": [
+     0.9,
+     1.95,
+     0.2
+    ],
+    "size": [
+     0.5
+    ],
+    "scale": [
+     1,
+     0.3,
+     1
+    ]
+   }
+  ],
+  "spawn_lavacave": [
+   {
+    "shape": "cone",
+    "color": "#3e2723",
+    "pos": [
+     0,
+     1.3,
+     0
+    ],
+    "size": [
+     2.1,
+     2.6
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#ff6d00",
+    "pos": [
+     0,
+     0.55,
+     1.1
+    ],
+    "size": [
+     1.0,
+     1.1,
+     0.2
+    ],
+    "emissive": "#ff3d00"
+   },
+   {
+    "shape": "sphere",
+    "color": "#ff7043",
+    "pos": [
+     0.6,
+     0.2,
+     1.4
+    ],
+    "size": [
+     0.3
+    ],
+    "emissive": "#ff3d00"
+   }
+  ],
+  "spawn_shell": [
+   {
+    "shape": "sphere",
+    "color": "#f48fb1",
+    "pos": [
+     0,
+     0.3,
+     0
+    ],
+    "size": [
+     1.5
+    ],
+    "scale": [
+     1.2,
+     0.85,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#1b1020",
+    "pos": [
+     0,
+     0.5,
+     1.25
+    ],
+    "size": [
+     0.7
+    ],
+    "scale": [
+     1,
+     1,
+     0.4
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     1.6,
+     0.9
+    ],
+    "size": [
+     0.25
+    ]
+   }
+  ],
+  "bigtop": [
+   {
+    "shape": "cylinder",
+    "color": "#7e57c2",
+    "pos": [
+     0,
+     0.25,
+     0
+    ],
+    "size": [
+     3.6,
+     3.7,
+     0.5
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fff59d",
+    "pos": [
+     0,
+     0.75,
+     0
+    ],
+    "size": [
+     3.5,
+     3.6,
+     0.5
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#7e57c2",
+    "pos": [
+     0,
+     1.25,
+     0
+    ],
+    "size": [
+     3.4,
+     3.5,
+     0.5
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fff59d",
+    "pos": [
+     0,
+     1.75,
+     0
+    ],
+    "size": [
+     3.3,
+     3.4000000000000004,
+     0.5
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#7e57c2",
+    "pos": [
+     0,
+     2.25,
+     0
+    ],
+    "size": [
+     3.2,
+     3.3000000000000003,
+     0.5
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fff59d",
+    "pos": [
+     0,
+     2.75,
+     0
+    ],
+    "size": [
+     3.1,
+     3.2,
+     0.5
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#7e57c2",
+    "pos": [
+     0,
+     3.25,
+     0
+    ],
+    "size": [
+     3.0,
+     3.1,
+     0.5
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fff59d",
+    "pos": [
+     0,
+     3.75,
+     0
+    ],
+    "size": [
+     2.9,
+     3.0,
+     0.5
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#d81b60",
+    "pos": [
+     0,
+     5.2,
+     0
+    ],
+    "size": [
+     4.0,
+     2.4
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fdd835",
+    "pos": [
+     0,
+     6.9,
+     0
+    ],
+    "size": [
+     0.05,
+     0.05,
+     1.0
+    ]
+   },
+   {
+    "shape": "box",
+    "color": "#e53935",
+    "pos": [
+     0.4,
+     7.2,
+     0
+    ],
+    "size": [
+     0.8,
+     0.4,
+     0.04
+    ]
+   }
+  ],
+  "balloons": [
+   {
+    "shape": "cylinder",
+    "color": "#9e9e9e",
+    "pos": [
+     0,
+     1.0,
+     0
+    ],
+    "size": [
+     0.01,
+     0.01,
+     2.0
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#e53935",
+    "pos": [
+     0,
+     2.3,
+     0
+    ],
+    "size": [
+     0.3
+    ],
+    "scale": [
+     1,
+     1.2,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#1e88e5",
+    "pos": [
+     0.4,
+     2.1,
+     0.1
+    ],
+    "size": [
+     0.3
+    ],
+    "scale": [
+     1,
+     1.2,
+     1
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fdd835",
+    "pos": [
+     -0.4,
+     2.2,
+     -0.1
+    ],
+    "size": [
+     0.3
+    ],
+    "scale": [
+     1,
+     1.2,
+     1
+    ]
+   }
+  ],
+  "podium": [
+   {
+    "shape": "cylinder",
+    "color": "#e53935",
+    "pos": [
+     0,
+     0.3,
+     0
+    ],
+    "size": [
+     0.8,
+     0.9,
+     0.6
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fafafa",
+    "pos": [
+     0,
+     0.55,
+     0
+    ],
+    "size": [
+     0.82,
+     0.82,
+     0.1
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#fdd835",
+    "pos": [
+     0,
+     0.65,
+     0
+    ],
+    "size": [
+     0.6,
+     0.6,
+     0.1
+    ]
+   }
+  ],
+  "popcorn": [
+   {
+    "shape": "box",
+    "color": "#e53935",
+    "pos": [
+     0,
+     0.8,
+     0
+    ],
+    "size": [
+     1.3,
+     0.9,
+     0.9
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#9e9e9e",
+    "pos": [
+     -0.45,
+     0.35,
+     0.3
+    ],
+    "size": [
+     0.12,
+     0.12,
+     0.6
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#9e9e9e",
+    "pos": [
+     0.45,
+     0.35,
+     0.3
+    ],
+    "size": [
+     0.12,
+     0.12,
+     0.6
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fff8e1",
+    "pos": [
+     0,
+     1.5,
+     0
+    ],
+    "size": [
+     0.55
+    ],
+    "scale": [
+     1.1,
+     0.8,
+     0.8
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fffde7",
+    "pos": [
+     -0.4,
+     1.9,
+     0.1
+    ],
+    "size": [
+     0.12
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fffde7",
+    "pos": [
+     -0.13,
+     1.9,
+     0.1
+    ],
+    "size": [
+     0.12
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fffde7",
+    "pos": [
+     0.14,
+     1.9,
+     0.1
+    ],
+    "size": [
+     0.12
+    ]
+   },
+   {
+    "shape": "sphere",
+    "color": "#fffde7",
+    "pos": [
+     0.41000000000000003,
+     1.9,
+     0.1
+    ],
+    "size": [
+     0.12
+    ]
+   }
+  ],
+  "cannon": [
+   {
+    "shape": "cylinder",
+    "color": "#37474f",
+    "pos": [
+     0,
+     0.8,
+     0
+    ],
+    "size": [
+     0.35,
+     0.45,
+     1.5
+    ],
+    "rot": [
+     0,
+     0,
+     60
+    ],
+    "metal": true
+   },
+   {
+    "shape": "cylinder",
+    "color": "#e53935",
+    "pos": [
+     -0.4,
+     0.4,
+     0
+    ],
+    "size": [
+     0.5,
+     0.5,
+     0.2
+    ],
+    "rot": [
+     0,
+     0,
+     90
+    ]
+   }
+  ],
+  "bunting": [
+   {
+    "shape": "cylinder",
+    "color": "#8d6e63",
+    "pos": [
+     -1.6,
+     1.6,
+     0
+    ],
+    "size": [
+     0.05,
+     0.05,
+     3.2
+    ]
+   },
+   {
+    "shape": "cylinder",
+    "color": "#8d6e63",
+    "pos": [
+     1.6,
+     1.6,
+     0
+    ],
+    "size": [
+     0.05,
+     0.05,
+     3.2
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#e53935",
+    "pos": [
+     -1.3,
+     3.0,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#fdd835",
+    "pos": [
+     -0.93,
+     2.8698348782647325,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#1e88e5",
+    "pos": [
+     -0.56,
+     2.765450555259591,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     -0.19000000000000017,
+     2.7075216263454527,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#e53935",
+    "pos": [
+     0.17999999999999994,
+     2.7075216263454527,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#fdd835",
+    "pos": [
+     0.55,
+     2.765450555259591,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#1e88e5",
+    "pos": [
+     0.9199999999999997,
+     2.8698348782647325,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "cone",
+    "color": "#43a047",
+    "pos": [
+     1.2899999999999998,
+     3.0,
+     0
+    ],
+    "size": [
+     0.18,
+     0.4
+    ],
+    "rot": [
+     180,
+     0,
+     0
+    ]
+   }
   ]
  },
  "worlds": [
@@ -1804,7 +3203,41 @@
    "mods": {},
    "text": "Obyčejná zahrada: žádné zvláštní vlivy.",
    "tint": null,
-   "tintAmount": 0.2
+   "tintAmount": 0.2,
+   "spawn": {
+    "prop": "spawn_burrow",
+    "sign": "NORA",
+    "signColor": "#5d4037",
+    "fx": "dust"
+   },
+   "crowd": [
+    {
+     "skin": "beekeeper",
+     "act": "wave",
+     "at": [
+      -9,
+      -4.2
+     ]
+    },
+    {
+     "skin": "farmer",
+     "act": "dance",
+     "at": [
+      8.5,
+      -4.3
+     ],
+     "farter": true
+    },
+    {
+     "skin": "clown",
+     "act": "juggle",
+     "at": [
+      3.5,
+      -4.2
+     ],
+     "item": "ball"
+    }
+   ]
   },
   {
    "id": "kitchen",
@@ -1895,7 +3328,207 @@
    },
    "text": "Mastná podlaha: pasti kloužou a kutálí se rychleji. Plyn ze sporáku zvětšuje výbuchy o čtvrtinu.",
    "tint": "#ffb74d",
-   "tintAmount": 0.12
+   "tintAmount": 0.12,
+   "spawn": {
+    "prop": "spawn_oven",
+    "sign": "TROUBA",
+    "signColor": "#455a64",
+    "fx": "steam"
+   },
+   "crowd": [
+    {
+     "skin": "chef",
+     "act": "stir",
+     "at": [
+      -9.5,
+      -4.2
+     ]
+    },
+    {
+     "skin": "chef",
+     "act": "juggle",
+     "at": [
+      -5.5,
+      -4.0
+     ],
+     "item": "plate",
+     "hat": "chefhat"
+    },
+    {
+     "skin": "doctor",
+     "act": "wave",
+     "at": [
+      4,
+      -4.3
+     ]
+    },
+    {
+     "skin": "chef",
+     "act": "dance",
+     "at": [
+      9.5,
+      -4.2
+     ],
+     "farter": true
+    }
+   ]
+  },
+  {
+   "id": "circus",
+   "name": "Cirkus",
+   "icon": "🎪",
+   "sky": "#ede7f6",
+   "fog": "#ede7f6",
+   "ground": "#d7a86e",
+   "back": "#5e35b1",
+   "backOpacity": 1,
+   "path": "#fff3e0",
+   "hedge": "#e53935",
+   "light": {
+    "sky": "#fff8e1",
+    "ground": "#8e24aa",
+    "sun": "#ffe0b2",
+    "intensity": 1.5
+   },
+   "decor": [
+    {
+     "prop": "bigtop",
+     "at": [
+      -1,
+      0,
+      -9
+     ],
+     "s": 1.6
+    },
+    {
+     "prop": "bunting",
+     "at": [
+      -9,
+      0,
+      -4.5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "bunting",
+     "at": [
+      9,
+      0,
+      -4.5
+     ],
+     "s": 1.2
+    },
+    {
+     "prop": "balloons",
+     "at": [
+      -6,
+      0,
+      -3.8
+     ],
+     "s": 1
+    },
+    {
+     "prop": "balloons",
+     "at": [
+      5,
+      0,
+      -3.8
+     ],
+     "s": 1
+    },
+    {
+     "prop": "podium",
+     "at": [
+      -3,
+      0,
+      -4.2
+     ],
+     "s": 1
+    },
+    {
+     "prop": "popcorn",
+     "at": [
+      11,
+      0,
+      -4
+     ],
+     "s": 1
+    },
+    {
+     "prop": "cannon",
+     "at": [
+      13.5,
+      0,
+      -3.4
+     ],
+     "s": 1
+    }
+   ],
+   "mods": {
+    "lob": 1.2,
+    "roll": 1.1,
+    "fly": 1.1
+   },
+   "text": "Cirkusová aréna: trampolíny a vzduch z reflektorů zvyšují oblouky, koule se kutálí rychleji a vydry si z toho dělají legraci.",
+   "tint": "#ce93d8",
+   "tintAmount": 0.12,
+   "spawn": {
+    "prop": "spawn_tent",
+    "sign": "STAN",
+    "signColor": "#c62828",
+    "fx": "confetti"
+   },
+   "crowd": [
+    {
+     "skin": "clown",
+     "act": "juggle",
+     "at": [
+      -8,
+      -4.0
+     ],
+     "item": "cone",
+     "hat": "party"
+    },
+    {
+     "skin": "clown",
+     "act": "juggle",
+     "at": [
+      -4.5,
+      -4.2
+     ],
+     "item": "cone",
+     "hat": "propeller",
+     "farter": true
+    },
+    {
+     "skin": "clown",
+     "act": "juggle",
+     "at": [
+      3.5,
+      -4.0
+     ],
+     "item": "cone"
+    },
+    {
+     "skin": "clown",
+     "act": "dance",
+     "at": [
+      7,
+      -4.2
+     ],
+     "hat": "tophat"
+    },
+    {
+     "skin": "clown",
+     "act": "juggle",
+     "at": [
+      10.5,
+      -4.0
+     ],
+     "item": "ball",
+     "hat": "party"
+    }
+   ]
   },
   {
    "id": "desert",
@@ -2005,7 +3638,42 @@
    },
    "text": "Sypký písek brzdí kutálení i klouzání o čtvrtinu a oblouky jsou vyšší díky horkému vzduchu.",
    "tint": "#e6b86a",
-   "tintAmount": 0.18
+   "tintAmount": 0.18,
+   "spawn": {
+    "prop": "spawn_pyramid",
+    "sign": "PYRAMIDA",
+    "signColor": "#a1771f",
+    "fx": "dust"
+   },
+   "crowd": [
+    {
+     "skin": "pharaoh",
+     "act": "dance",
+     "at": [
+      -8.5,
+      -4.3
+     ]
+    },
+    {
+     "skin": "cowboy",
+     "act": "wave",
+     "at": [
+      5,
+      -4.3
+     ],
+     "hat": "sombrero"
+    },
+    {
+     "skin": "pharaoh",
+     "act": "juggle",
+     "at": [
+      9,
+      -4.2
+     ],
+     "item": "ball",
+     "farter": true
+    }
+   ]
   },
   {
    "id": "arctic",
@@ -2097,7 +3765,42 @@
    },
    "text": "Led: vše klouže a kutálí se mnohem rychleji, sníh tlumí výbuchy a studený vzduch zpomaluje létající pasti.",
    "tint": "#bbdefb",
-   "tintAmount": 0.22
+   "tintAmount": 0.22,
+   "spawn": {
+    "prop": "spawn_igloo",
+    "sign": "IGLŮ",
+    "signColor": "#0277bd",
+    "fx": "snow"
+   },
+   "crowd": [
+    {
+     "skin": "santa",
+     "act": "wave",
+     "at": [
+      -8,
+      -4.3
+     ]
+    },
+    {
+     "skin": "viking",
+     "act": "dance",
+     "at": [
+      5.5,
+      -4.3
+     ],
+     "hat": "beanie",
+     "farter": true
+    },
+    {
+     "skin": "santa",
+     "act": "juggle",
+     "at": [
+      9.5,
+      -4.2
+     ],
+     "item": "ball"
+    }
+   ]
   },
   {
    "id": "moon",
@@ -2342,7 +4045,41 @@
    },
    "text": "Nízká gravitace: padající pasti padají pomalu, oblouky jsou dlouhé a vysoké.",
    "tint": "#b0bec5",
-   "tintAmount": 0.15
+   "tintAmount": 0.15,
+   "spawn": {
+    "prop": "spawn_rocket",
+    "sign": "RAKETA",
+    "signColor": "#455a64",
+    "fx": "steam"
+   },
+   "crowd": [
+    {
+     "skin": "astronaut",
+     "act": "dance",
+     "at": [
+      -8,
+      -4.3
+     ]
+    },
+    {
+     "skin": "astronaut",
+     "act": "juggle",
+     "at": [
+      4,
+      -4.2
+     ],
+     "item": "ball",
+     "farter": true
+    },
+    {
+     "skin": "robot",
+     "act": "wave",
+     "at": [
+      9,
+      -4.3
+     ]
+    }
+   ]
   },
   {
    "id": "jungle",
@@ -2452,7 +4189,42 @@
    },
    "text": "Bláto a kořeny zpomalují klouzání, listí tlumí výbuchy, ale vlhký vzduch urychluje letící pasti.",
    "tint": "#66bb6a",
-   "tintAmount": 0.15
+   "tintAmount": 0.15,
+   "spawn": {
+    "prop": "spawn_stump",
+    "sign": "PAŘEZ",
+    "signColor": "#33691e",
+    "fx": "dust"
+   },
+   "crowd": [
+    {
+     "skin": "detective",
+     "act": "wave",
+     "at": [
+      -8.5,
+      -4.3
+     ],
+     "hat": "cowboy"
+    },
+    {
+     "skin": "pirate",
+     "act": "dance",
+     "at": [
+      4.5,
+      -4.3
+     ]
+    },
+    {
+     "skin": "clown",
+     "act": "juggle",
+     "at": [
+      10,
+      -4.1
+     ],
+     "item": "cone",
+     "farter": true
+    }
+   ]
   },
   {
    "id": "volcano",
@@ -2544,7 +4316,41 @@
    "text": "Žár a otřesy: výbuchy jsou o 40 % větší, těžké věci padají rychleji a pasti se kutálí rychleji.",
    "tint": "#ff8a65",
    "tintAmount": 0.14,
-   "backEmissive": "#bf360c"
+   "backEmissive": "#bf360c",
+   "spawn": {
+    "prop": "spawn_lavacave",
+    "sign": "JESKYNĚ",
+    "signColor": "#bf360c",
+    "fx": "steam"
+   },
+   "crowd": [
+    {
+     "skin": "firefighter",
+     "act": "wave",
+     "at": [
+      -7.5,
+      -4.3
+     ]
+    },
+    {
+     "skin": "firefighter",
+     "act": "dance",
+     "at": [
+      6.5,
+      -4.3
+     ]
+    },
+    {
+     "skin": "ninja",
+     "act": "juggle",
+     "at": [
+      10.5,
+      -4.2
+     ],
+     "item": "ball",
+     "farter": true
+    }
+   ]
   },
   {
    "id": "sea",
@@ -2656,7 +4462,42 @@
    },
    "text": "Voda: vše se děje pomalu, pasti padají, kutálí se i létají jako v rosolu a výbuchy jsou tlumené.",
    "tint": "#4dd0e1",
-   "tintAmount": 0.2
+   "tintAmount": 0.2,
+   "spawn": {
+    "prop": "spawn_shell",
+    "sign": "MUŠLE",
+    "signColor": "#ad1457",
+    "fx": "bubbles"
+   },
+   "crowd": [
+    {
+     "skin": "diver",
+     "act": "dance",
+     "at": [
+      -7,
+      -4.3
+     ]
+    },
+    {
+     "skin": "fisherman",
+     "act": "wave",
+     "at": [
+      5,
+      -4.3
+     ]
+    },
+    {
+     "skin": "diver",
+     "act": "juggle",
+     "at": [
+      9.5,
+      -4.2
+     ],
+     "item": "ball",
+     "farter": true,
+     "hat": "flowerpot"
+    }
+   ]
   }
  ]
 }

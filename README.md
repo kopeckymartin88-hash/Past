@@ -49,3 +49,9 @@ Díl v `data/parts.json` může mít `kind` (drop, roll, lob, fly, blast, step),
 
 ### Limit použití pastí
 Každý druh pasti jde použít jen `config.uses.limit` (5) krát. Po pátém spuštění past zmizí a zamkne se; obnoví se, až hráč dosáhne levelu `renewLevels` (2) po tom, kdy se vyčerpala. Jednotlivé díly mohou mít vlastní `limit` / `renew` v `data/parts.json`. Počítadla se ukládají v prohlížeči.
+
+## Zábavné pozadí a hlasy vyder
+
+- Každý svět má v `data/worlds.json` místo startu (`spawn`): vydra vylézá z nory, trouby (kuchyň), cirkusového stanu (cirkus), iglú, rakety, pařezu, sopečné jeskyně nebo mušle, s oblíčkem světa (`fx`: prach, pára, konfety, sníh, bublinky).
+- Kolem hřiště je publikum (`crowd`): vydry v kostýmech (klauni, kuchaři…) žonglují kužely/míčky/talíře, tančí, mávají nebo míchají. Jedna v každém světě (`farter`) občas prdne – zvuk, zelený obláček a hláška, ostatní reagují „Fuj!“.
+- Všechno, co se objeví v bublince nad vydrou, se čte nahlas: `sfx.speak(text)` skládá rychlé vysoké pisklavé slabiky (počet podle textu, otazník zvedá hlas).

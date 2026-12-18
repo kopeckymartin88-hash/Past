@@ -63,6 +63,10 @@ function buildWorld(w) {
   box(70, 0.3, 16, w.back, 0, -0.25, -15, { transparent: w.backOpacity < 1, opacity: w.backOpacity, ...(w.backEmissive ? { emissive: w.backEmissive } : {}) }, g);
   box(pathLen + 2, 0.06, P.halfWidth * 2 + 0.2, w.path, (P.start + P.end) / 2, 0.03, 0, {}, g);
   for (const z of [-P.halfWidth - 0.35, P.halfWidth + 0.35]) box(pathLen, 0.55, 0.4, w.hedge, (P.start + P.end) / 2, 0.27, z, {}, g);
+  const sp = new THREE.Group(); sp.position.set(P.start - 1.1, 0, 0); buildItems(sp, worldData.props[w.spawn.prop]); g.add(sp);     // nora / trouba / cirkusový stan…
+  const sg = label(w.spawn.sign, 2.2, 0.7, w.spawn.signColor); sg.position.set(P.start - 0.2, 2.3, 2.4); g.add(sg);
+  const post = box(0.15, 2.2, 0.15, 0x7b5a3a, P.start - 0.2, 1.1, 2.3, {}, g);
+  buildActors(w, g);
   for (const d of w.decor) {                                                        // kulisy: předměty z knihovny worldData.props
     const pg = new THREE.Group(); pg.position.set(d.at[0], d.at[1], d.at[2]); pg.scale.setScalar(d.s); buildItems(pg, worldData.props[d.prop]); g.add(pg);
   }
@@ -77,10 +81,75 @@ function label(text, w, h, bg = '#c62828') {
 }
 const endSign = label('KONEC ►', 3, 0.8); endSign.position.set(P.end, 2.3, 2.4); scene.add(endSign);
 box(0.15, 2.2, 0.15, 0x7b5a3a, P.end, 1.1, 2.4 - 0.1);
-const startSign = label('NORA', 2.2, 0.7, '#5d4037'); startSign.position.set(P.start - 0.2, 2.3, 2.4); scene.add(startSign);
-box(0.15, 2.2, 0.15, 0x7b5a3a, P.start - 0.2, 1.1, 2.3);
-const burrow = new THREE.Mesh(new THREE.SphereGeometry(1.4, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x4e342e }));
-burrow.position.set(P.start - 1.1, 0, 0); burrow.scale.set(1, 0.9, 1.2); scene.add(burrow);
+let startSign = null;                                                   // cedule u místa, odkud vydry vylézají (každý svět má vlastní)
+
+// ---------- herci v pozadí: vydry v kostýmech žonglují, tančí, mávají… a jedna z nich občas prdne ----------
+const ACTOR_ITEMS = {                                   // věci, které žongléři házejí
+  cone: () => { const g = new THREE.Group(); buildItems(g, [{ shape: 'cone', color: '#ff6d00', pos: [0, 0.1, 0], size: [0.16, 0.38] }, { shape: 'torus', color: '#fafafa', pos: [0, 0.1, 0], size: [0.1, 0.025], rot: [90, 0, 0] }, { shape: 'box', color: '#ff6d00', pos: [0, -0.1, 0], size: [0.36, 0.04, 0.36] }]); return g; },
+  ball: () => { const g = new THREE.Group(); buildItems(g, [{ shape: 'sphere', color: ['#e53935', '#1e88e5', '#fdd835'][Math.floor(Math.random() * 3)], pos: [0, 0, 0], size: [0.17] }]); return g; },
+  plate: () => { const g = new THREE.Group(); buildItems(g, [{ shape: 'cylinder', color: '#fafafa', pos: [0, 0, 0], size: [0.24, 0.24, 0.04] }, { shape: 'torus', color: '#42a5f5', pos: [0, 0.02, 0], size: [0.2, 0.02], rot: [90, 0, 0] }]); return g; },
+};
+let actors = [];
+function buildActors(w, group) {
+  actors.forEach((a) => a.bubble?.remove()); actors = []; state.actors = actors;
+  for (const d of w.crowd || []) {
+    const sk = skins.find((s) => s.id === d.skin), hat = hats.find((h) => h.id === d.hat);
+    const wrap = createOtter({ skin: d.skin, look: sk?.look, hat });
+    const root = new THREE.Group(); root.add(wrap); root.position.set(d.at[0], 0, d.at[1]); root.scale.setScalar(1.05); root.rotation.y = -d.at[0] * 0.02; group.add(root);
+    const a = { ...d, root, wrap, ud: wrap.userData, phase: Math.random() * 6, bubble: null, sayT: 0, jump: 0, nextFart: 4 + Math.random() * 5, things: [] };
+    if (d.act === 'juggle') for (let i = 0; i < 3; i++) { const it = ACTOR_ITEMS[d.item || 'ball'](); it.scale.setScalar(1.1); root.add(it); a.things.push(it); }
+    actors.push(a);
+  }
+}
+function actorSay(a, text, secs = 1.8) {
+  if (!a.bubble) { a.bubble = document.createElement('div'); a.bubble.className = 'bubble'; $('#overlay').appendChild(a.bubble); }
+  a.bubble.textContent = text; a.sayT = secs; sfx.speak(text, { who: a.skin, actor: true });
+}
+function greenPuff(pos) {                                // zelenavý obláček
+  for (let i = 0; i < 9; i++) {
+    const mm = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: i % 2 ? 0x9ccc65 : 0xc5e1a5, transparent: true }));
+    mm.position.set(pos.x + (Math.random() - 0.5) * 0.3, pos.y + Math.random() * 0.3, pos.z); scene.add(mm);
+    state.fx.push({ m: mm, v: new THREE.Vector3((Math.random() - 0.5) * 1.5, 0.4 + Math.random() * 0.8, -0.8 - Math.random() * 1.2), life: 0 });
+  }
+}
+function actorFart(a = actors.find((q) => q.farter)) {
+  if (!a) return false;
+  a.jump = 1; sfx.fart({ who: a.skin });
+  greenPuff(a.root.position.clone().add(new THREE.Vector3(0.1, 0.7, -0.5)));
+  actorSay(a, ['Prrrt! 💨', 'Prd! 💨', 'Bbbrrrt! 💨'][Math.floor(Math.random() * 3)], 2);
+  const others = actors.filter((q) => q !== a); if (others.length) actorSay(others[Math.floor(Math.random() * others.length)], ['Fuj!', 'Ty prase!', 'Pfuj, to smrdí!'][Math.floor(Math.random() * 3)], 2.2);
+  return true;
+}
+function updateActors(dt, t) {
+  for (const a of actors) {
+    const ud = a.ud, w = a.wrap, ph = t * 2 + a.phase, arms = ud.arms;
+    ud.update(t); ud.setEyes(Math.sin(t * 0.7 + a.phase) > 0.97 ? 0.1 : 1);
+    a.jump = Math.max(0, a.jump - dt * 2.2);
+    let y = 0; w.rotation.z = 0; w.rotation.x = 0; ud.head.rotation.y = 0;
+    if (a.act === 'juggle') {
+      const T = 1.25, hx = 0.5, hy = 1.0;                                   // ruce žongléra (v souřadnicích herce)
+      arms.forEach((r, i) => { r.rotation.x = -0.9 + Math.sin(t * 5 + i * Math.PI) * 0.25; r.rotation.y = (i ? 1 : -1) * 0.35; });
+      a.things.forEach((it, i) => {
+        const s = ((t / T) + i / 3) % 2, leg = Math.floor(s), u = s - leg, from = leg ? hx : -hx, to = leg ? -hx : hx;
+        it.position.set(from + (to - from) * u, hy + 0.55 + 4 * 0.75 * u * (1 - u) + 0.1, 0.6); it.rotation.z = t * 6 + i; it.rotation.x = 0;
+      });
+      ud.head.rotation.y = Math.sin(t * 1.5) * 0.4; ud.setMouth(0.1 + 0.1 * Math.sin(t * 3)); y = Math.abs(Math.sin(t * 5)) * 0.04;
+    } else if (a.act === 'dance') {
+      w.rotation.z = Math.sin(ph * 2) * 0.18; y = Math.abs(Math.sin(ph * 2)) * 0.15; ud.setMouth(0.4 + 0.3 * Math.sin(ph * 2));
+      arms.forEach((r, i) => { r.rotation.x = -0.4 + Math.sin(ph * 2 + i * Math.PI) * 0.5; r.rotation.y = (i ? 1 : -1) * (1.7 + 0.5 * Math.sin(ph * 2 + i)); });
+      ud.head.rotation.y = Math.sin(ph * 1.5) * 0.5;
+    } else if (a.act === 'wave') {
+      arms[1].rotation.x = -0.3; arms[1].rotation.y = 1.9 + Math.sin(t * 8) * 0.45; arms[0].rotation.x = 0.1; arms[0].rotation.y = -0.3; ud.setMouth(0.25); w.rotation.z = Math.sin(t * 1.5) * 0.03;
+    } else if (a.act === 'stir') {
+      arms.forEach((r, i) => { r.rotation.x = -0.8 + Math.sin(t * 4 + i) * 0.3; r.rotation.y = (i ? 1 : -1) * (0.4 + Math.cos(t * 4 + i) * 0.3); });
+      ud.head.rotation.x = 1.3; w.rotation.z = Math.sin(t * 4) * 0.04; ud.setMouth(0.1);
+    }
+    if (a.jump > 0) { y += Math.sin(a.jump * Math.PI) * 0.5; ud.setMouth(0.7); ud.head.rotation.y += Math.sin(t * 40) * 0.1; }   // prdnutí: vydra poskočí
+    a.root.position.y = y;
+    if (a.farter && state.status !== 'over' && (a.nextFart -= dt) <= 0) { actorFart(a); a.nextFart = 7 + Math.random() * 9; }       // občas si uprdne
+    if (a.bubble) { if ((a.sayT -= dt) <= 0) { a.bubble.remove(); a.bubble = null; } else { const s = toScreen(a.root.position.clone().setY(2.8)); a.bubble.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, -100%)`; } }
+  }
+}
 
 // ---------- svět podle levelu: kulisy + vliv na pasti (data/worlds.json) ----------
 let ENVMODS = { roll: 1, slide: 1, gravity: 1, lob: 1, fly: 1, blast: 1 };
@@ -144,11 +213,14 @@ function spawnOtter(forceSkin, forceHat) {
   const speed = Math.min(config.speed.max, config.speed.base + state.spawned * config.speed.step);
   state.spawned++;
   const o = { root, wrap, ud: wrap.userData, state: 'walk', t: 0, phase: Math.random() * 6, speed, skin, hat: hatId || null, bubble: null, triggered: false, stepped: new Set(), need: lifeFor(state.level), sharp: Math.random() < Math.min(config.notice.max, config.notice.chance + (state.level - 1) * config.notice.perLevel), noticed: false, guard: false, hits: 0, hitPlan: [], decideAt: 0, kick: 0, sayT: 0 };
-  o.ud.setEyes(1); state.otters.push(o); updateHint(); return o;
+  o.ud.setEyes(1); o.emerge = 0; state.otters.push(o);
+  { o.emerge = 0.55; root.scale.setScalar(0.05); poof(new THREE.Vector3(P.start, 0, 0.3), state.world?.spawn?.fx); }   // vyleze z trouby / stanu / nory (podle světa)
+  updateHint(); return o;
 }
 const setArms = (o, rx, ry) => o.ud.arms.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.x = rx(i); a.rotation.y = s * ry(i); });
 function say(o, text) {
   if (!o.bubble) { o.bubble = document.createElement('div'); o.bubble.className = 'bubble'; $('#overlay').appendChild(o.bubble); }
+  if (o.bubble.textContent !== text) sfx.speak(text, { who: o.skin });
   o.bubble.textContent = text;
 }
 // Vydra se na to, co letí, podívá dřív, než ji to trefí: otočí hlavu k věci (nebo ji zvedne, když to padá shora)
@@ -170,6 +242,7 @@ function updateOtter(o, dt, time) {
   ud.update(time);
   if (o.state === 'walk') {
     ud.head.rotation.x = HEAD_BASE; ud.head.rotation.y = 0; w.rotation.x = 0; ud.setMouth(0); ud.setEyes(1);
+    if (o.emerge > 0) { o.emerge = Math.max(0, o.emerge - dt); const u = 1 - o.emerge / 0.55; o.root.scale.setScalar(Math.max(0.05, 1.2 * easeOut(Math.min(1, u * 1.3)))); }
     if (o.sayT > 0 && (o.sayT -= dt) <= 0) { o.bubble?.remove(); o.bubble = null; }
     o.phase += dt * o.speed * 4.5; o.root.position.x += o.speed * dt;
     o.root.position.y = Math.abs(Math.sin(o.phase)) * 0.07; w.rotation.z = Math.sin(o.phase) * 0.07;
@@ -381,9 +454,11 @@ function clearParts() { [...state.parts].forEach(removePart); }
 
 // ---------- efekty ----------
 const puffGeo = new THREE.SphereGeometry(0.18, 8, 6);
-function poof(pos) {
+const POOF_COLORS = { dust: [0xffffff, 0xffd54f], steam: [0xffffff, 0xcfd8dc], confetti: [0xe53935, 0x1e88e5, 0xfdd835, 0x43a047, 0xe91e63], snow: [0xffffff, 0xb3e5fc], bubbles: [0xb3e5fc, 0xe1f5fe] };
+function poof(pos, kind = 'dust') {
+  const cols = POOF_COLORS[kind] || POOF_COLORS.dust;
   for (let i = 0; i < 12; i++) {
-    const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: i % 3 ? 0xffffff : 0xffd54f, transparent: true }));
+    const m = new THREE.Mesh(puffGeo, new THREE.MeshBasicMaterial({ color: cols[i % cols.length], transparent: true }));
     m.position.set(pos.x, 1 + Math.random() * 1.2, pos.z); scene.add(m);
     state.fx.push({ m, v: new THREE.Vector3((Math.random() - 0.5) * 3, 1 + Math.random() * 2, (Math.random() - 0.5) * 3), life: 0 });
   }
@@ -399,7 +474,7 @@ function coinPopup(pos, text, cls = '') {
 const REARM_AT = 3.0, REARM_TIME = 0.6;   // past se znovu natáhne nejdřív REARM_AT s po spuštění, ale vždy až po posledním dopadu (tr.rearmAt)
 let time = 0;
 function step(dt) {
-  time += dt;
+  time += dt; updateActors(dt, time);
   if (state.status === 'running') {
     state.nextSpawn -= dt;
     if (state.nextSpawn <= 0 && state.spawned < config.otters) { spawnOtter(); state.nextSpawn = config.spawn.interval; }
@@ -570,7 +645,7 @@ $('#shopClose').onclick = () => { state.paused = false; last = performance.now()
 setWorld(worldFor(state.level)); updateHint();
 // pro automatické testy
 window.__game = {
-  ctxFor, uses: () => state.uses, isSpent, renewUses, refreshTools, hats, hatIds: hats.map((h) => h.id), buyHat, sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
+  ctxFor, uses: () => state.uses, isSpent, renewUses, refreshTools, actors: () => actors, actorFart, hats, hatIds: hats.map((h) => h.id), buyHat, sfx, setWorld: (id) => setWorld(worldData.worlds.find((w) => w.id === id)), worlds: worldData.worlds, FIELD,
   skinCount: skins.length, partDefs, skinIds: skins.map((s) => s.id), state, config, bait, lifeFor, spawnOtter, placePart, getBait, buy, addCoins, restart, clearParts,
   worldToScreen: (x, y, z) => toScreen(new THREE.Vector3(x, y, z)),
 };

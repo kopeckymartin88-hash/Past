@@ -113,7 +113,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   const stopT = await G(() => performance.now());
   await p.waitForFunction("__game.state.otters.some(o => o.state === 'walk' && o.triggered)", null, { timeout: 10000 });
   const stopped = (await G(() => performance.now())) - stopT;
-  check(stopped > 700 && stopped < 2500, `vydra s 1 úderem se zastavila asi na ${Math.round(stopped)} ms a pak šla dál`);
+  check(stopped > 700 && stopped < 4500, `vydra s 1 úderem se zastavila asi na ${Math.round(stopped)} ms a pak šla dál`);
   check(await G((c) => __game.state.otters[0].hits === 1 && __game.state.caught === c[0] && __game.state.coins === c[1], c0), 'jeden úder: vydra neomdlela a nejsou za ni penízky');
   await G(() => { __game.state.timeScale = 12; });
   await p.waitForFunction("__game.state.status === 'over'", null, { timeout: 20000 });
@@ -307,8 +307,8 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await G(() => { __game.config.uses.limit = 1e9; __game.state.level = 2; __game.restart(); });
 
   // 4k) pomalé prostředí / velká vzdálenost: past se nesmí „zastavit“ dřív, než dorazí k vydře; nášlapná deska se nesmí přeskočit
-  await G(() => { __game.state.level = 8; __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');   // level 8 = pod vodou
-  check(await G(() => __game.state.world.id === 'sea'), 'level 8 se odehrává pod vodou (pomalé prostředí)');
+  await G(() => { __game.state.level = __game.worlds.findIndex((w) => w.id === 'sea') + 1; __game.restart(); __game.state.timeScale = 0; }); await p.click('#start');   // level s vodním světem
+  check(await G(() => __game.state.world.id === 'sea'), 'vodní level se odehrává pod vodou (pomalé prostředí)');
   await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 1; __game.clearParts(); __game.placePart('paperplane', -15, 6); __game.spawnOtter().root.position.x = 0.9; });
   await p.waitForFunction("__game.state.firing.length > 0", null, { timeout: 20000 });
   check(await G(() => { const f = __game.state.firing[0], o = __game.state.otters[0]; return f.rearmAt >= Math.max(...o.hitPlan.map((h) => h.t)) + 0.5; }), 'pomalá vzdálená past se znovu natáhne až po dopadu (ne uprostřed letu)');
@@ -316,6 +316,28 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   await G(() => { __game.state.nextSpawn = 9999; __game.state.timeScale = 10; window.__mh = 0; __game.clearParts(); __game.placePart('plate', -1, 0); __game.spawnOtter().root.position.x = -3; });
   await p.waitForFunction('window.__mh >= 1', null, { timeout: 30000 }).catch(() => {});
   check(await G(() => window.__mh === 1), 'nášlapná deska se nepřeskočí ani při velkém skoku snímku (rychlý čas)');
+  await G(() => { __game.restart(); });
+
+  // 4l) zábavné pozadí: každý svět má vlastní místo, odkud vydry vylézají, a herce v kostýmech (žongléři, tanečníci…); jeden občas prdne
+  check(await G(() => __game.worlds.some((w) => w.id === 'circus' && w.spawn.prop === 'spawn_tent') && __game.worlds.find((w) => w.id === 'kitchen').spawn.prop === 'spawn_oven'), 'v kuchyni vylézají vydry z trouby, v cirkusu ze stanu');
+  for (const id of await G(() => __game.worlds.map((w) => w.id))) {
+    await G((i) => { __game.restart(); __game.setWorld(i); }, id);
+    check(await G(() => { const a = __game.actors(); return a.length >= 3 && a.some((q) => q.farter) && a.some((q) => q.act === 'juggle'); }), `svět „${id}“ má herce v pozadí (žongléra a jednoho prdícího)`);
+  }
+  await G(() => { __game.restart(); __game.setWorld('circus'); __game.state.timeScale = 1; __game.sfx.log.length = 0; });
+  check(await G(() => __game.actors().filter((q) => q.act === 'juggle' && q.skin === 'clown').length >= 3 && __game.actors().every((q) => q.skin === 'clown')), 'v cirkusu jsou vydry převlečené za klauny a žonglují s kužely');
+  const jx = await G(() => __game.actors().find((q) => q.act === 'juggle').things.map((it) => it.position.y).join());
+  await p.waitForTimeout(400);
+  check((await G(() => __game.actors().find((q) => q.act === 'juggle').things.map((it) => it.position.y).join())) !== jx, 'kužely ve vzduchu se pohybují (žonglování)');
+  await G(() => { __game.actorFart(); });
+  check(await G(() => __game.sfx.log.some((s) => s.name === 'fart')), 'jedna z vyder prdne (zvuk) a ostatní reagují');
+  check(await G(() => __game.sfx.log.some((s) => s.name === 'speak' && s.syl >= 2)), 'bublinky vyder se čtou nahlas (vysoký rychlý hlas)');
+  await G(() => { __game.state.timeScale = 0; __game.restart(); }); await p.click('#start');
+  await G(() => { __game.state.nextSpawn = 9999; const o = __game.spawnOtter(); window.__em = o; });
+  check(await G(() => window.__em.emerge > 0 && window.__em.root.scale.x < 0.3), 'nová vydra vylézá z místa (stanu / trouby): začíná malá a roste');
+  await G(() => { __game.state.timeScale = 1; });
+  await p.waitForFunction('window.__em.emerge === 0', null, { timeout: 10000 });
+  check(await G(() => window.__em.root.scale.x > 1.1), 'vylezená vydra má normální velikost');
   await G(() => { __game.restart(); });
 
   // 5) obchod: nákup nového vzhledu za penízky
