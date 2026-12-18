@@ -331,7 +331,7 @@ const check = (ok, msg) => { console.log((ok ? 'OK   ' : 'FAIL ') + msg); if (!o
   check((await G(() => __game.actors().find((q) => q.act === 'juggle').things.map((it) => it.position.y).join())) !== jx, 'kužely ve vzduchu se pohybují (žonglování)');
   await G(() => { __game.actorFart(); });
   check(await G(() => __game.sfx.log.some((s) => s.name === 'fart')), 'jedna z vyder prdne (zvuk) a ostatní reagují');
-  check(await G(() => __game.sfx.log.some((s) => s.name === 'speak' && s.syl >= 2)), 'bublinky vyder se čtou nahlas (vysoký rychlý hlas)');
+  check(await G(() => __game.sfx.log.some((s) => s.name === 'speak' && s.syl >= 2)), 'bublinky vyder se čtou nahlas (normální hlas)');
   await G(() => { __game.state.timeScale = 0; __game.restart(); }); await p.click('#start');
   await G(() => { __game.state.nextSpawn = 9999; const o = __game.spawnOtter(); window.__em = o; });
   check(await G(() => window.__em.emerge > 0 && window.__em.root.scale.x < 0.3), 'nová vydra vylézá z místa (stanu / trouby): začíná malá a roste');

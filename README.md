@@ -54,4 +54,4 @@ Každý druh pasti jde použít jen `config.uses.limit` (5) krát. Po pátém sp
 
 - Každý svět má v `data/worlds.json` místo startu (`spawn`): vydra vylézá z nory, trouby (kuchyň), cirkusového stanu (cirkus), iglú, rakety, pařezu, sopečné jeskyně nebo mušle, s oblíčkem světa (`fx`: prach, pára, konfety, sníh, bublinky).
 - Kolem hřiště je publikum (`crowd`): vydry v kostýmech (klauni, kuchaři…) žonglují kužely/míčky/talíře, tančí, mávají nebo míchají. Jedna v každém světě (`farter`) občas prdne – zvuk, zelený obláček a hláška, ostatní reagují „Fuj!“.
-- Všechno, co se objeví v bublince nad vydrou, se čte nahlas: `sfx.speak(text)` skládá rychlé vysoké pisklavé slabiky (počet podle textu, otazník zvedá hlas).
+- Všechno, co se objeví v bublince nad vydrou, se čte nahlas: `sfx.speak(text)` je přečte normálním českým hlasem prohlížeče (speechSynthesis); bez něj použije náhradní syntetické slabiky.

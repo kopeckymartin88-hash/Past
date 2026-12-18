@@ -55,16 +55,26 @@ export function createSfx() {
     rec('gasp', meta); if (!ready()) return; const t = ctx.currentTime, g = ctx.createGain(); g.connect(master); env(g, t, 0.05, 0.25 * sfx.volume, 0.08, 0.2);
     const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(380, t); o.frequency.linearRampToValueAtTime(520, t + 0.25); o.connect(g); o.start(t); o.stop(t + 0.4);
   };
-  // Řeč vydry: rychlé vysoké pisklavé slabiky (počet podle textu); otazník zvedá výšku na konci.
+  // Řeč vydry: normální hlas (speechSynthesis, česky); když není, náhradní syntetické slabiky (počet podle textu).
   sfx.speak = (text = '', meta = {}) => {
     const clean = String(text).replace(/[^\p{L}\s?!]/gu, '');
     const syl = Math.max(2, Math.min(14, (clean.match(/[aeiouyáéíóúůýě]+/gi) || []).length));
     const q = /\?/.test(text), ex = /!/.test(text); rec('speak', { text, syl, ...meta });
-    if (!ready()) return; const t0 = ctx.currentTime, base = 950 + Math.random() * 250, step = 0.075;
+    if (sfx.muted) return;
+    try {                                                       // normální lidský hlas prohlížeče (česky), pokud je k dispozici
+      const ss = window.speechSynthesis;
+      if (ss && window.SpeechSynthesisUtterance && text) {
+        const u = new SpeechSynthesisUtterance(String(text).replace(/[💨🛡️❗]/gu, '').trim());
+        u.lang = 'cs-CZ'; u.volume = Math.min(1, sfx.volume * 1.6); u.rate = 1.05; u.pitch = 1.1 + (meta.actor ? 0.1 : 0);
+        const v = ss.getVoices().find((x) => /^cs/i.test(x.lang)); if (v) u.voice = v;
+        if (ss.speaking && ss.pending) ss.cancel(); ss.speak(u); sfx.log[sfx.log.length - 1].tts = true; return;
+      }
+    } catch { /* spadne na syntetický hlas */ }
+    if (!ready()) return; const t0 = ctx.currentTime, base = 230 + Math.random() * 60, step = 0.11;
     for (let i = 0; i < syl; i++) {
       const t = t0 + i * step, last = i === syl - 1, f0 = base * (1 + 0.25 * Math.sin(i * 1.7 + base) + (q && last ? 0.5 : 0) + (ex ? 0.12 : 0));
       const g = ctx.createGain(); g.connect(master); env(g, t, 0.01, 0.22 * sfx.volume, 0.025, 0.04);
-      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 3; f.frequency.value = 1500 + 900 * Math.abs(Math.sin(i * 2.3)); f.connect(g);
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 3; f.frequency.value = 500 + 700 * Math.abs(Math.sin(i * 2.3)); f.connect(g);
       const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * (q && last ? 1.4 : 0.88), t + step); o.connect(f); o.start(t); o.stop(t + step + 0.05);
     }
   };
